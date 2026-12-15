@@ -14,9 +14,9 @@ export interface TeamMember {
 }
 
 /**
- * TODO-DANIEL: poner `consentToPublish: true` para Silvia solo cuando ella haya
- * dado su consentimiento por escrito para salir en la web, y con el cargo que
- * de verdad tenga en ese momento.
+ * TODO-DANIEL: añadir aquí a cada persona del equipo. Poner `consentToPublish: true`
+ * solo cuando esa persona haya dado su consentimiento por escrito para salir en
+ * la web, y con el cargo que de verdad tenga en ese momento.
  */
 export const TEAM: TeamMember[] = [
   {
@@ -26,14 +26,6 @@ export const TEAM: TeamMember[] = [
     roleEn: 'Founder',
     roleEs: 'Fundador',
     consentToPublish: true,
-  },
-  {
-    id: 'silvia-acevedo',
-    name: 'Silvia Acevedo',
-    roleDe: 'Geschäftsführerin des Projekts',
-    roleEn: 'General Manager',
-    roleEs: 'Gerente general del proyecto',
-    consentToPublish: false,
   },
 ];
 

@@ -58,7 +58,7 @@ export const SUBSCRIPTION_PLANS: Record<PlanId, SubscriptionPlan> = {
   },
 };
 
-/** Low-cost species sold as a one-off tree at a reduced price (decided by Daniel, 15.12.2026). */
+/** Low-cost species sold as a one-off tree at a reduced price. */
 export const LOW_COST_SPECIES = ["pino", "cipres"] as const;
 export const LOW_COST_TREE_PRICE_EUR = 10;
 
