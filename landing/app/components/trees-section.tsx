@@ -8,6 +8,7 @@ import { Leaf, Plus, Minus, ShoppingCart, Check } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
 import { useCartStore } from '@/lib/cart-store';
 import { giftPriceFor } from '@/lib/plans';
+import { formatCurrency } from '@/lib/translations';
 import dynamic from 'next/dynamic';
 import { metaPixel } from '@/app/components/meta-pixel';
 
@@ -38,7 +39,7 @@ interface TreesSectionProps {
 
 export default function TreesSection({ onSelectTree, isGiftMode = false }: TreesSectionProps) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, language } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
   const addItem = useCartStore((state) => state.addItem);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -71,6 +72,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
     naranja: t('trees.naranja.impact'),
     limon: t('trees.limon.impact'),
     pino: t('trees.cactus.impact'),
+    cipres: t('trees.cipres.impact'),
   };
 
   return (
@@ -128,7 +130,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
                 {/* Price */}
                 <div className={`flex items-center gap-1 mb-2 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
                   <span className="text-sm text-gray-500">{t('trees.priceFrom')}</span>
-                  <span className="text-lg font-bold text-quetz-green">{giftPriceFor(tree.id)} €</span>
+                  <span className="text-lg font-bold text-quetz-green">{formatCurrency(giftPriceFor(tree.id), language, false)}</span>
                   <span className="text-sm text-gray-500">{t('trees.perTree')}</span>
                 </div>
                 
@@ -160,7 +162,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
                 {/* Subtotal */}
                 <div className={`flex items-center justify-between mb-4 py-2 px-3 bg-quetz-green/5 rounded-lg ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <span className="text-sm text-gray-600">{t('trees.subtotal')}</span>
-                  <span className="font-bold text-quetz-green">{((quantities[tree.id] || 1) * giftPriceFor(tree.id)).toFixed(2)} €</span>
+                  <span className="font-bold text-quetz-green">{formatCurrency((quantities[tree.id] || 1) * giftPriceFor(tree.id), language)}</span>
                 </div>
                 
                 {/* Add to Cart Button */}

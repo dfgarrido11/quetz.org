@@ -95,7 +95,7 @@ export default function FarmersSection() {
         </div>
 
         {/* What reaches the families */}
-        <div className="grid gap-4 sm:gap-6 sm:grid-cols-3 mb-12">
+        <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 max-w-3xl mx-auto mb-12">
           {stats.map(({ id, icon: Icon, value, label, hint }) => (
             <div key={id} className="bg-quetz-cream rounded-xl p-6 text-center">
               <Icon className="w-6 h-6 text-quetz-green mx-auto mb-3" />
