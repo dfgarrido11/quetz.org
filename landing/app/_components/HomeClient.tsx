@@ -16,6 +16,7 @@ import AdoptionModal from "../components/adoption-modal";
 import ChatWidget from "../components/chat-widget";
 import Footer from "../components/footer";
 import TeamSection from "../components/team-section";
+import JourneyMapSection from "../components/journey-map-section";
 import { Reveal, ScrollProgress } from "../components/flow-effects";
 import type { ImpactStats } from "@/lib/impact-stats";
 
@@ -41,6 +42,7 @@ export default function HomeClient({ stats }: { stats: ImpactStats }) {
       <HeroSection onLeadModalOpen={openLeadModal} />
       {/* Short home: value → trees with prices → Zacapa team → plans → Christmas gift → proof → FAQ.
           How-it-works, school, CSR and newsletter live on their own pages / were cut for focus. */}
+      <JourneyMapSection />
       <Reveal><TreesSection onAdopt={openAdoptionModal} /></Reveal>
       <Reveal><FarmersSection /></Reveal>
       <Reveal><GallerySection /></Reveal>
