@@ -55,7 +55,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
           priority
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-black/70" />
       </motion.div>
 
       <motion.div
@@ -77,7 +77,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.35 }}
-          className="mt-5 text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-quetz-green max-w-3xl"
+          className="mt-5 text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-emerald-300 max-w-3xl [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]"
         >
           {t('hero.subtitle')}
         </motion.p>

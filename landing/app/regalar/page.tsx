@@ -24,7 +24,12 @@ import {
 import { useCartStore } from '@/lib/cart-store';
 import { useLanguage } from '@/lib/language-context';
 import { giftPriceFor, GIFT_PLAN, LOW_COST_TREE_PRICE_EUR } from '@/lib/plans';
+import { formatCurrency } from '@/lib/translations';
 
+
+/** Translation keys that differ from the tree id (historic names in translations.ts). */
+const TKEY: Record<string, string> = { pino: 'cactus', mango: 'rambutan' };
+const tkey = (id: string) => TKEY[id] ?? id;
 
 const TREES = [
   { id: 'cafe', name: 'Café', image: '/trees/cafe.jpg', impact: '22 kg CO₂/año' },
@@ -68,7 +73,7 @@ type GiftMode = 'one-time' | 'recurring';
 function RegalarContent() {
   const searchParams = useSearchParams();
   const preselectedTree = searchParams.get('tree');
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, language } = useLanguage();
   const addItem = useCartStore((state) => state.addItem);
   const cartItems = useCartStore((state) => state.items);
   const [giftMode, setGiftMode] = useState<GiftMode>('one-time');
@@ -267,15 +272,15 @@ function RegalarContent() {
                       <Image src={tree.image} alt={tree.name} fill className="object-cover" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                       <div className="absolute bottom-3 left-3">
-                        <h3 className="text-lg font-bold text-white">{t(`trees.${tree.id}.name`) || tree.name}</h3>
+                        <h3 className="text-lg font-bold text-white">{t(`trees.${tkey(tree.id)}.name`) || tree.name}</h3>
                       </div>
                       <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg">
-                        <span className="text-sm font-bold text-quetz-green">{giftPriceFor(tree.id)} €</span>
+                        <span className="text-sm font-bold text-quetz-green">{formatCurrency(giftPriceFor(tree.id), language, false)}</span>
                       </div>
                     </div>
                     <div className="p-4">
                       <p className="text-sm text-quetz-blue font-medium mb-3">
-                        🌱 {tree.impact}
+                        🌱 {t(`trees.${tkey(tree.id)}.impact`)}
                       </p>
 
                       {/* Quantity Selector */}
@@ -302,7 +307,7 @@ function RegalarContent() {
                       <div className="flex items-center justify-between mb-3 py-2 px-3 bg-pink-50 rounded-lg">
                         <span className="text-sm text-gray-600">{t('trees.subtotal')}</span>
                         <span className="font-bold text-pink-600">
-                          {((quantities[tree.id] || 1) * giftPriceFor(tree.id)).toFixed(2)} €
+                          {formatCurrency((quantities[tree.id] || 1) * giftPriceFor(tree.id), language)}
                         </span>
                       </div>
 

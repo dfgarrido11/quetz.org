@@ -1,6 +1,6 @@
 'use client';
 
-import { Users, Coins, Sprout, MapPin, Repeat, Camera, FileSignature } from 'lucide-react';
+import { Users, Coins, Sprout } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
 import { formatCurrency, formatNumber } from '@/lib/translations';
 import { ALLOCATION_ORDER, allocationPercent, FARMER_ECONOMICS, type AllocationKey } from '@/lib/allocation';
@@ -21,12 +21,6 @@ const ALLOCATION_BAR_COLOURS: Record<AllocationKey, string> = {
   reserve: 'bg-slate-300',
 };
 
-const CO2_GUARANTEES = [
-  { key: 'land', icon: FileSignature },
-  { key: 'species', icon: Sprout },
-  { key: 'replant', icon: Repeat },
-  { key: 'monitor', icon: Camera },
-] as const;
 
 /** Substitutes {placeholders} so each language keeps its own sentence order. */
 function fill(template: string, values: Record<string, string>): string {
@@ -55,7 +49,6 @@ export default function FarmersSection() {
     payPerTreePlantedEur,
     schoolFundPerTreePlantedEur,
     carePerTreePerYearEur,
-    familiesEmployed,
     singleTreePriceEur,
   } = FARMER_ECONOMICS;
 
@@ -63,13 +56,6 @@ export default function FarmersSection() {
   const careRange = formatMoneyRange(carePerTreePerYearEur.min, carePerTreePerYearEur.max, language);
 
   const stats = [
-    {
-      id: 'families',
-      icon: Users,
-      value: formatNumber(familiesEmployed, language),
-      label: t('farmers.stat.families'),
-      hint: t('farmers.stat.familiesHint'),
-    },
     {
       id: 'planting',
       icon: Coins,
@@ -166,30 +152,6 @@ export default function FarmersSection() {
           </p>
         </div>
 
-        {/* How the carbon stays in the ground */}
-        <div className="rounded-2xl border border-gray-200 p-6 sm:p-8">
-          <div className={`flex items-center gap-3 mb-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-            <MapPin className="w-6 h-6 text-quetz-green flex-shrink-0" />
-            <h3 className="text-xl sm:text-2xl font-bold text-gray-900">{t('farmers.co2.title')}</h3>
-          </div>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">{t('farmers.co2.intro')}</p>
-
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-            {CO2_GUARANTEES.map(({ key, icon: Icon }) => (
-              <li key={key} className={`flex gap-3 ${isRTL ? 'flex-row-reverse text-right' : ''}`}>
-                <Icon className="w-5 h-5 text-quetz-green flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold text-gray-900">{t(`farmers.co2.${key}.title`)}</p>
-                  <p className="text-sm text-gray-600 leading-relaxed">{t(`farmers.co2.${key}.desc`)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-6 rounded-lg bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-900 leading-relaxed">
-            {t('farmers.co2.disclaimer')}
-          </p>
-        </div>
       </div>
     </section>
   );

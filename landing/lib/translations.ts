@@ -68,6 +68,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.cactus.desc': 'El árbol de la reforestación guatemalteca. Vital para la recuperación de los bosques de las sierras mayas.',
     'trees.cipres.name': 'Ciprés',
     'trees.cipres.desc': 'El ciprés guatemalteco: crece rápido en las laderas de Zacapa y protege el suelo de la erosión.',
+    'trees.cipres.impact': 'Protege el suelo de la erosión y da sombra durante décadas.',
     'trees.cactus.impact': 'Captura CO₂ y protege cuencas hídricas durante décadas.',
     
     // Gallery/Zacapa
@@ -641,10 +642,11 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.name': 'Zitrone',
     'trees.limon.desc': 'Frische zwischen Steinen. Vielseitige Zitrusfrucht für den täglichen Gebrauch und stetiges Einkommen.',
     'trees.limon.impact': 'Produziert 3 mal pro Jahr Früchte, konstantes Einkommen.',
-    'trees.cactus.name': 'Pino',
+    'trees.cactus.name': 'Kiefer',
     'trees.cactus.desc': 'Der Baum der guatemaltekischen Aufforstung. Unverzichtbar für die Wiederherstellung der Wälder der Maya-Berge.',
     'trees.cipres.name': 'Zypresse',
     'trees.cipres.desc': 'Die guatemaltekische Zypresse: wächst schnell an den Hängen von Zacapa und schützt den Boden vor Erosion.',
+    'trees.cipres.impact': 'Schützt den Boden vor Erosion und spendet jahrzehntelang Schatten.',
     'trees.cactus.impact': 'Speichert CO₂ und schützt jahrzehntelang Wassereinzugsgebiete.',
     
     // Gallery/Zacapa
@@ -668,7 +670,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'transparency.treesPlanted': 'Gepflanzte Bäume',
     'transparency.familiesHelped': 'Beschäftigte Familien',
     'transparency.imageAlt': 'Transparenz-Hintergrundbild',
-    'transparency.updatedNote': 'Monatlich aktualisiert. Alle Zahlen stammen aus unserer Buchhaltung und sind auf Anfrage belegbar.',
+    'transparency.updatedNote': 'Monatlich aktualisiert.',
     'footer.cookieSettings': 'Cookie-Einstellungen',
 
     // Farmers / allocation / CO2 permanence (Block 5) + testimonials (Block 6)
@@ -677,7 +679,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'farmers.stat.families': 'Familien mit Einkommen',
     'farmers.stat.familiesHint': 'Familien in Zacapa, die über Pflanzung und Pflege regelmäßig bezahlte Arbeit von uns erhalten.',
     'farmers.stat.perTree': 'Pro gepflanztem Baum',
-    'farmers.stat.perTreeHint': 'Von {price} pro Baum gehen {wage} direkt als Tagelohn an lokale Familien und {school} in den Schulfonds Zacapa.',
+    'farmers.stat.perTreeHint': 'Von {price} pro Baum gehen {wage} in Löhne, Setzlinge und Material vor Ort und {school} in den Schulfonds Zacapa (nach Abzug der Zahlungsgebühren).',
     'farmers.stat.care': 'Pflege pro Baum und Jahr',
     'farmers.stat.careHint': '{range} je nach Plan — {share} jeder Zahlung fließen in Löhne für Pflanzung und Pflege.',
     'farmers.allocation.title': 'Mittelverwendung — so verteilen wir jeden Euro',
@@ -691,7 +693,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'farmers.alloc.operations.label': 'Plattform & Betrieb',
     'farmers.alloc.operations.desc': 'Website, Zahlungsabwicklung, Versand der Zertifikate und Kommunikation.',
     'farmers.alloc.reserve.label': 'Nachpflanzungs-Reserve',
-    'farmers.alloc.reserve.desc': 'CO₂-Garantie: Jeder Baum, der eingeht, wird nachgepflanzt — auf unsere Kosten und ohne dass dein Beitrag sinkt.',
+    'farmers.alloc.reserve.desc': 'Jeder Baum, der eingeht, wird nachgepflanzt — auf unsere Kosten und ohne dass dein Beitrag sinkt.',
     'farmers.co2.title': 'Wie stellen wir sicher, dass das CO₂ gebunden bleibt?',
     'farmers.co2.intro': 'Ein Baum bindet nur dann dauerhaft Kohlenstoff, wenn er stehen bleibt. Deshalb sichern wir vier Dinge ab:',
     'farmers.co2.land.title': 'Vertraglich gesicherte Flächen',
@@ -1217,6 +1219,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.cactus.desc': 'The reforestation tree of Guatemala. Vital for the recovery of the Maya highlands forests.',
     'trees.cipres.name': 'Cypress',
     'trees.cipres.desc': 'The Guatemalan cypress: grows fast on the slopes of Zacapa and protects the soil from erosion.',
+    'trees.cipres.impact': 'Protects the soil from erosion and gives shade for decades.',
     'trees.cactus.impact': 'Captures CO₂ and protects water basins for decades.',
     
     // Gallery/Zacapa
@@ -1812,6 +1815,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.cactus.desc': "L'arbre de reboisement guatémaltèque. Essentiel pour la récupération des forêts des hauts plateaux mayas.",
     'trees.cipres.name': 'Cyprès',
     'trees.cipres.desc': "Le cyprès guatémaltèque : il pousse vite sur les pentes de Zacapa et protège le sol de l'érosion.",
+    'trees.cipres.impact': "Protège le sol de l'érosion et donne de l'ombre pendant des décennies.",
     'trees.cactus.impact': 'Capture le CO₂ et protège les bassins versants pendant des décennies.',
     
     // Gallery/Zacapa
@@ -2403,6 +2407,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.cactus.desc': 'شجرة التشجير الغواتيمالية. أساسية لاستعادة غابات المرتفعات المايا.',
     'trees.cipres.name': 'سرو',
     'trees.cipres.desc': 'السرو الغواتيمالي: ينمو بسرعة على منحدرات زاكابا ويحمي التربة من التآكل.',
+    'trees.cipres.impact': 'تحمي التربة من التآكل وتوفر الظل لعقود.',
     'trees.cactus.impact': 'يمتص ثاني أكسيد الكربون ويحمي أحواض المياه لعقود.',
     
     // Gallery/Zacapa

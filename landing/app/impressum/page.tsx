@@ -115,19 +115,20 @@ export default function ImpressumPage() {
             </p>
           </section>
 
-          <section>
-            <h2 className="text-xl font-semibold text-gray-900 mb-3">Vertreten durch</h2>
-            {isFilled(LEGAL.represented) ? (
+          {/* Sole trader without register entry: these sections only appear when filled. */}
+          {isFilled(LEGAL.represented) && (
+            <section>
+              <h2 className="text-xl font-semibold text-gray-900 mb-3">Vertreten durch</h2>
               <p>{LEGAL.represented}</p>
-            ) : (
-              <PendingConditional />
-            )}
-          </section>
+            </section>
+          )}
 
-          <section>
-            <h2 className="text-xl font-semibold text-gray-900 mb-3">Registereintrag</h2>
-            {register ? <p>{register}</p> : <PendingConditional />}
-          </section>
+          {register && (
+            <section>
+              <h2 className="text-xl font-semibold text-gray-900 mb-3">Registereintrag</h2>
+              <p>{register}</p>
+            </section>
+          )}
 
           <section>
             <h2 className="text-xl font-semibold text-gray-900 mb-3">
@@ -178,19 +179,7 @@ export default function ImpressumPage() {
             <h2 className="text-xl font-semibold text-gray-900 mb-3">
               Streitschlichtung und Verbraucherschlichtung
             </h2>
-            <p>
-              Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS)
-              bereit:{' '}
-              <a
-                href="https://ec.europa.eu/consumers/odr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-quetz-green hover:underline"
-              >
-                https://ec.europa.eu/consumers/odr/
-              </a>
-            </p>
-            <p className="mt-2">Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
+            <p>Unsere E-Mail-Adresse finden Sie oben im Impressum.</p>
             <p className="mt-2">
               Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
               Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG)
