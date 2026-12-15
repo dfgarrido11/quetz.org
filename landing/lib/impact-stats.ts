@@ -88,7 +88,7 @@ export async function getImpactStats(): Promise<ImpactStats> {
     ]);
     const paid = await prisma.adoption.aggregate({
       _sum: { amount: true, socialFundAmount: true },
-      where: { status: { in: ['paid', 'active', 'completed'] } },
+      where: { status: { in: ['paid', 'active', 'completed'] }, stripeSessionId: { not: null } },
     });
 
     return buildStats({

@@ -14,7 +14,7 @@ export async function GET() {
     // Money only from paid adoptions (traceable to Stripe), never from the hand-edited Stats row.
     const paid = await prisma.adoption.aggregate({
       _sum: { amount: true, socialFundAmount: true },
-      where: { status: { in: ['paid', 'active', 'completed'] } },
+      where: { status: { in: ['paid', 'active', 'completed'] }, stripeSessionId: { not: null } },
     });
     const socialFund = paid._sum.socialFundAmount ?? 0;
     const schoolGoal = schoolProject?.goalEur ?? 50000;
