@@ -30,7 +30,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
 
   const navItems = [
     { name: t('trees.title'), href: '#arboles' },
-    { name: t('school.title').split('.')[0], href: '#escuela' },
+    { name: 'Zacapa', href: '#agricultores' },
     { name: t('transparency.title'), href: '/transparencia' },
   ];
 
