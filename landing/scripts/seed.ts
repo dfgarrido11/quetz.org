@@ -225,7 +225,7 @@ const schoolProject = {
   name: 'Escuela en Zacapa',
   description: 'La escuela se construirá en una aldea en Zacapa. Actualmente estamos en la fase de compra del terreno. Tu donación se destina directamente a los materiales y la mano de obra local.',
   goalEur: 50000,
-  raisedEur: 1626.06,
+  raisedEur: 0,
   phase: 'terreno',
   history: [
     { date: '2025-09-15', text: 'Inicio del proyecto. Identificación del terreno.', photoUrl: null },
@@ -237,16 +237,16 @@ const schoolProject = {
 // Initial stats (synchronized with school funding)
 const initialStats = {
   id: 'main',
-  totalIncome: 5420.20,
-  socialFund: 1626.06,
+  totalIncome: 0,
+  socialFund: 0,
   // Trees, families and CO2 are counted from real adoptions by the app; never seed marketing numbers.
   treesAdopted: 0,
   treesPlanted: 0,
   familiesHelped: 0,
   co2CapturedKg: 0,
   // The school fund is the 30% social share, not total income.
-  schoolFunding: 1626.06,
-  schoolProgress: 3.25, // 1626.06 / 50000 * 100
+  schoolFunding: 0,
+  schoolProgress: 0, // only from real, documented payments
 };
 
 async function main() {

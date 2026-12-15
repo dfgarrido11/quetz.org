@@ -27,8 +27,8 @@ export interface ImpactStats {
 }
 
 export const IMPACT_FALLBACK: { totalIncome: number; socialFund: number; schoolGoal: number } = {
-  totalIncome: 5420.2,
-  socialFund: 1626.06,
+  totalIncome: 0,
+  socialFund: 0,
   schoolGoal: 50000,
 } as const;
 
@@ -44,8 +44,9 @@ function buildStats(
   raw: Partial<Record<keyof typeof IMPACT_FALLBACK | 'treesPlanted' | 'familiesHelped', number | null | undefined>>,
   dbUnreachable = false,
 ): ImpactStats {
-  const totalIncome = orFallback(raw.totalIncome, IMPACT_FALLBACK.totalIncome);
-  const socialFund = orFallback(raw.socialFund, IMPACT_FALLBACK.socialFund);
+  // Money figures come only from paid adoptions in the DB (traceable to Stripe), never padded.
+  const totalIncome = { value: raw.totalIncome ?? 0, usedFallback: false };
+  const socialFund = { value: raw.socialFund ?? 0, usedFallback: false };
   // Trees and families are never padded with a fallback: only provable numbers are shown,
   // and a 0 hides the tile (see transparency-section).
   const treesPlanted = { value: raw.treesPlanted ?? 0, usedFallback: false };
@@ -85,10 +86,14 @@ export async function getImpactStats(): Promise<ImpactStats> {
       // Counted from real adoptions with a planting date, not from a hand-edited row.
       prisma.adoption.aggregate({ _sum: { quantity: true }, where: { plantedAt: { not: null } } }),
     ]);
+    const paid = await prisma.adoption.aggregate({
+      _sum: { amount: true, socialFundAmount: true },
+      where: { status: { in: ['paid', 'active', 'completed'] } },
+    });
 
     return buildStats({
-      totalIncome: stats?.totalIncome,
-      socialFund: stats?.socialFund,
+      totalIncome: paid._sum.amount ?? 0,
+      socialFund: paid._sum.socialFundAmount ?? 0,
       treesPlanted: planted._sum.quantity ?? 0,
       // Not shown until there is a documented list of the families paid for planting work.
       familiesHelped: 0,
