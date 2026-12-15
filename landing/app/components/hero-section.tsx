@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { useLanguage } from '@/lib/language-context';
@@ -33,13 +33,20 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
   useQuetzitoScrollTrigger();
   useQuetzitoMouseTracking();
 
+  // Parallax: the photo drifts slower than the page and the text fades out as you scroll.
+  const { scrollY } = useScroll();
+  const bgY = useTransform(scrollY, [0, 800], [0, shouldReduceMotion ? 0 : 160]);
+  const bgScale = useTransform(scrollY, [0, 800], [1, shouldReduceMotion ? 1 : 1.12]);
+  const contentOpacity = useTransform(scrollY, [0, 500], [1, shouldReduceMotion ? 1 : 0]);
+  const contentY = useTransform(scrollY, [0, 500], [0, shouldReduceMotion ? 0 : -60]);
+
   return (
     <section
       id="inicio"
       className={`relative h-screen w-full overflow-hidden ${isRTL ? 'rtl' : 'ltr'}`}
       data-quetzito-section="hero"
     >
-      <div className="absolute inset-0">
+      <motion.div className="absolute inset-0 will-change-transform" style={{ y: bgY, scale: bgScale }}>
         <Image
           src="/photos/hero.jpg"
           alt="Paisaje de Zacapa, Guatemala"
@@ -49,9 +56,12 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/55" />
-      </div>
+      </motion.div>
 
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center">
+      <motion.div
+        style={{ opacity: contentOpacity, y: contentY }}
+        className="relative z-10 h-full flex flex-col items-center justify-center px-4 text-center"
+      >
         {/* H1 - Título Principal */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
@@ -128,7 +138,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
             <ChevronDown className="w-8 h-8 text-white/70" />
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Quetzito 3D - LEFT SIDE */}
       <motion.div

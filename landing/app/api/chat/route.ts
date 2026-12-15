@@ -17,7 +17,7 @@ Planes de suscripción mensual:
   - 🌱 Plan Café (€5/mes): 1 árbol al mes — IMPORTANTE: el nombre es por precio, NO por especie. Solo incluye pino y ciprés (especies de bajo coste). NO es un árbol de café/cafeto.
   - 🌿 Plan Bosque Pequeño (€12/mes): 3 árboles al mes, cualquier especie disponible
   - 🌳 Plan Bosque Grande (€35/mes): 10 árboles al mes, cualquier especie disponible
-  - También adopción única de árbol regalo a €25/árbol, cualquier especie
+  - También adopción única de árbol regalo: pino y ciprés a €10/árbol, el resto de especies a €25/árbol
 
 Especies disponibles en producción: pino, ciprés, café (cafeto), aguacate, caoba, mango, cedro, cacao (madre cacao), limón
 

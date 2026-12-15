@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 import { useCartStore } from '@/lib/cart-store';
 import { useLanguage } from '@/lib/language-context';
+import { giftPriceFor, GIFT_PLAN, LOW_COST_TREE_PRICE_EUR } from '@/lib/plans';
 
-const BASE_PRICE = 25;
 
 const TREES = [
   { id: 'cafe', name: 'Café', image: '/trees/cafe.jpg', impact: '22 kg CO₂/año' },
@@ -36,6 +36,7 @@ const TREES = [
   { id: 'naranja', name: 'Naranja', image: '/trees/naranja.jpg', impact: '18 kg CO₂/año' },
   { id: 'limon', name: 'Limón', image: '/trees/limon.jpg', impact: '18 kg CO₂/año' },
   { id: 'pino', name: 'Pino', image: '/trees/pino.jpg', impact: '5 kg CO₂/año' },
+  { id: 'cipres', name: 'Ciprés', image: '/trees/cipres.jpg', impact: '5 kg CO₂/año' },
 ];
 
 const PLANS = [
@@ -88,7 +89,7 @@ function RegalarContent() {
       treeName: tree.name,
       treeImage: tree.image,
       quantity: quantities[tree.id] || 1,
-      pricePerUnit: BASE_PRICE,
+      pricePerUnit: giftPriceFor(tree.id),
       isGift: true,
     });
     setAddedToCart((prev) => ({ ...prev, [tree.id]: true }));
@@ -211,7 +212,7 @@ function RegalarContent() {
                   <p className="text-xs text-gray-500">{t('gift.oneTimeDesc')}</p>
                 </div>
               </div>
-              <p className="text-sm font-semibold text-pink-600">€25 / {t('trees.perTree').replace('/ ', '')}</p>
+              <p className="text-sm font-semibold text-pink-600">€{LOW_COST_TREE_PRICE_EUR}–{GIFT_PLAN.priceOnce} / {t('trees.perTree').replace('/ ', '')}</p>
             </button>
 
             {/* Recurring option */}
@@ -269,7 +270,7 @@ function RegalarContent() {
                         <h3 className="text-lg font-bold text-white">{t(`trees.${tree.id}.name`) || tree.name}</h3>
                       </div>
                       <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg">
-                        <span className="text-sm font-bold text-quetz-green">{BASE_PRICE} €</span>
+                        <span className="text-sm font-bold text-quetz-green">{giftPriceFor(tree.id)} €</span>
                       </div>
                     </div>
                     <div className="p-4">
@@ -301,7 +302,7 @@ function RegalarContent() {
                       <div className="flex items-center justify-between mb-3 py-2 px-3 bg-pink-50 rounded-lg">
                         <span className="text-sm text-gray-600">{t('trees.subtotal')}</span>
                         <span className="font-bold text-pink-600">
-                          {((quantities[tree.id] || 1) * BASE_PRICE).toFixed(2)} €
+                          {((quantities[tree.id] || 1) * giftPriceFor(tree.id)).toFixed(2)} €
                         </span>
                       </div>
 

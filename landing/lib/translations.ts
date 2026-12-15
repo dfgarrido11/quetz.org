@@ -66,6 +66,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.impact': 'Produce frutos 3 veces al año, ingreso constante.',
     'trees.cactus.name': 'Pino',
     'trees.cactus.desc': 'El árbol de la reforestación guatemalteca. Vital para la recuperación de los bosques de las sierras mayas.',
+    'trees.cipres.name': 'Ciprés',
+    'trees.cipres.desc': 'El ciprés guatemalteco: crece rápido en las laderas de Zacapa y protege el suelo de la erosión.',
     'trees.cactus.impact': 'Captura CO₂ y protege cuencas hídricas durante décadas.',
     
     // Gallery/Zacapa
@@ -641,6 +643,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.impact': 'Produziert 3 mal pro Jahr Früchte, konstantes Einkommen.',
     'trees.cactus.name': 'Pino',
     'trees.cactus.desc': 'Der Baum der guatemaltekischen Aufforstung. Unverzichtbar für die Wiederherstellung der Wälder der Maya-Berge.',
+    'trees.cipres.name': 'Zypresse',
+    'trees.cipres.desc': 'Die guatemaltekische Zypresse: wächst schnell an den Hängen von Zacapa und schützt den Boden vor Erosion.',
     'trees.cactus.impact': 'Speichert CO₂ und schützt jahrzehntelang Wassereinzugsgebiete.',
     
     // Gallery/Zacapa
@@ -1211,6 +1215,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.impact': 'Produces fruit 3 times a year, constant income.',
     'trees.cactus.name': 'Pine',
     'trees.cactus.desc': 'The reforestation tree of Guatemala. Vital for the recovery of the Maya highlands forests.',
+    'trees.cipres.name': 'Cypress',
+    'trees.cipres.desc': 'The Guatemalan cypress: grows fast on the slopes of Zacapa and protects the soil from erosion.',
     'trees.cactus.impact': 'Captures CO₂ and protects water basins for decades.',
     
     // Gallery/Zacapa
@@ -1804,6 +1810,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.impact': 'Produit des fruits 3 fois par an, revenu constant.',
     'trees.cactus.name': 'Pin',
     'trees.cactus.desc': "L'arbre de reboisement guatémaltèque. Essentiel pour la récupération des forêts des hauts plateaux mayas.",
+    'trees.cipres.name': 'Cyprès',
+    'trees.cipres.desc': "Le cyprès guatémaltèque : il pousse vite sur les pentes de Zacapa et protège le sol de l'érosion.",
     'trees.cactus.impact': 'Capture le CO₂ et protège les bassins versants pendant des décennies.',
     
     // Gallery/Zacapa
@@ -2393,6 +2401,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'trees.limon.impact': 'ينتج ثماراً 3 مرات في السنة، دخل ثابت.',
     'trees.cactus.name': 'صنوبر',
     'trees.cactus.desc': 'شجرة التشجير الغواتيمالية. أساسية لاستعادة غابات المرتفعات المايا.',
+    'trees.cipres.name': 'سرو',
+    'trees.cipres.desc': 'السرو الغواتيمالي: ينمو بسرعة على منحدرات زاكابا ويحمي التربة من التآكل.',
     'trees.cactus.impact': 'يمتص ثاني أكسيد الكربون ويحمي أحواض المياه لعقود.',
     
     // Gallery/Zacapa

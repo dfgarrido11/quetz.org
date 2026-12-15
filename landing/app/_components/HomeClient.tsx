@@ -20,6 +20,8 @@ import AdoptionModal from "../components/adoption-modal";
 import DonationModal from "../components/donation-modal";
 import ChatWidget from "../components/chat-widget";
 import Footer from "../components/footer";
+import TeamSection from "../components/team-section";
+import { Reveal, ScrollProgress } from "../components/flow-effects";
 import type { ImpactStats } from "@/lib/impact-stats";
 
 export default function HomeClient({ stats }: { stats: ImpactStats }) {
@@ -42,20 +44,22 @@ export default function HomeClient({ stats }: { stats: ImpactStats }) {
 
   return (
     <>
+      <ScrollProgress />
       <Header onOpenModal={openLeadModal} />
       <HeroSection onLeadModalOpen={openLeadModal} />
-      <PlansSection />
-      <HowItWorksSection />
-      <TransparencySection stats={stats} />
-      <GallerySection />
-      <TreesSection onAdopt={openAdoptionModal} />
-      <FarmersSection />
-      <SchoolSection stats={stats} onOpenDonation={openDonationModal} />
-      <CsrTeaserSection />
-      <GiftTeaserSection />
-      <TestimonialsSection />
-      <FaqSection />
-      <NewsletterSection stats={stats} />
+      <Reveal><PlansSection /></Reveal>
+      <Reveal><HowItWorksSection /></Reveal>
+      <Reveal><TransparencySection stats={stats} /></Reveal>
+      <Reveal><GallerySection /></Reveal>
+      <Reveal><TreesSection onAdopt={openAdoptionModal} /></Reveal>
+      <Reveal><FarmersSection /></Reveal>
+      <Reveal><SchoolSection stats={stats} onOpenDonation={openDonationModal} /></Reveal>
+      <Reveal><CsrTeaserSection /></Reveal>
+      <Reveal><GiftTeaserSection /></Reveal>
+      <Reveal><TestimonialsSection /></Reveal>
+      <Reveal><TeamSection /></Reveal>
+      <Reveal><FaqSection /></Reveal>
+      <Reveal><NewsletterSection stats={stats} /></Reveal>
       <Footer />
       <LeadModal open={isLeadModalOpen} onOpenChange={closeLeadModal} />
       <AdoptionModal isOpen={isAdoptionModalOpen} onClose={closeAdoptionModal} tree={selectedTree} />

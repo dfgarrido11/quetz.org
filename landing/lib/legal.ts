@@ -67,17 +67,17 @@ export interface LegalEntity {
 
 export const LEGAL: LegalEntity = {
   brandName: 'QUETZ',
-  legalName: '',
-  legalForm: '',
-  street: '',
-  postalCode: '',
-  city: '',
-  country: '',
+  legalName: 'Daniel Fernando Garrido Liere',
+  legalForm: 'Einzelunternehmen',
+  street: 'c/o flexdienst – #22281, Kurt-Schumacher-Straße 74',
+  postalCode: '67663',
+  city: 'Kaiserslautern',
+  country: 'Deutschland',
   represented: '',
   registerCourt: '',
   registerNumber: '',
   vatId: '',
-  isSmallBusiness: false,
+  isSmallBusiness: true,
   contentResponsible: '',
   contentResponsibleAddress: '',
   email: 'admin@quetz.org',
@@ -126,7 +126,7 @@ export const PRIVACY: PrivacyConfig = {
 };
 
 /** Stand-Datum, das auf beiden Rechtsseiten angezeigt wird. */
-export const LEGAL_LAST_UPDATED = 'August 2026';
+export const LEGAL_LAST_UPDATED = 'Dezember 2026';
 
 /** Hinweis, der anstelle eines noch nicht hinterlegten Pflichtfelds erscheint. */
 export const LEGAL_PENDING_REQUIRED =

@@ -157,7 +157,7 @@ const QuetzDashboard: React.FC = () => {
             <CardContent>
               <div className="text-2xl font-bold text-green-600">{metrics.leadsGenerated}</div>
               <p className="text-xs text-gray-500">
-                {metrics.leadsQualified} calificados (Score >70)
+                {metrics.leadsQualified} calificados (Score {">"}70)
               </p>
             </CardContent>
           </Card>

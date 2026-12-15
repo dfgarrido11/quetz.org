@@ -58,6 +58,17 @@ export const SUBSCRIPTION_PLANS: Record<PlanId, SubscriptionPlan> = {
   },
 };
 
+/** Low-cost species sold as a one-off tree at a reduced price (decided by Daniel, 15.12.2026). */
+export const LOW_COST_SPECIES = ["pino", "cipres"] as const;
+export const LOW_COST_TREE_PRICE_EUR = 10;
+
+/** One-off (gift) price in EUR for a species: 10 € for pino/ciprés, otherwise GIFT_PLAN.priceOnce. */
+export function giftPriceFor(species: string | undefined | null): number {
+  return species && (LOW_COST_SPECIES as readonly string[]).includes(species)
+    ? LOW_COST_TREE_PRICE_EUR
+    : GIFT_PLAN.priceOnce;
+}
+
 export const GIFT_PLAN: GiftPlan = {
   id: "gift",
   priceOnce: 25,

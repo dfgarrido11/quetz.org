@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
-import { SUBSCRIPTION_PLANS } from "@/lib/plans"
+import { SUBSCRIPTION_PLANS, giftPriceFor } from "@/lib/plans"
 
 export async function POST(req: NextRequest) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
@@ -39,7 +39,13 @@ export async function POST(req: NextRequest) {
       const priceData: any = {
         currency: "eur",
         product_data: { name: item.name || item.planName || item.treeName || "Árbol quetz.org" },
-        unit_amount: Math.round((item.pricePerUnit || item.price || 5) * 100),
+        // One-off trees are priced on the server (10 € pino/ciprés, 25 € the rest),
+        // never from the price the browser sends.
+        unit_amount: Math.round(
+          (!isSubscription && item.treeId && !item.planId
+            ? giftPriceFor(item.treeId)
+            : item.pricePerUnit || item.price || 5) * 100
+        ),
       }
       if (isSubscription) {
         priceData.recurring = { interval: "month" }
