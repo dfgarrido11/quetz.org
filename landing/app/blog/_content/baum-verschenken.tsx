@@ -168,9 +168,9 @@ export default function BaumVerschenken() {
       </P>
 
       <Note>
-        <strong>Aktueller Stand:</strong> 847 gepflanzte Bäume, 23 Familien mit
-        bezahlter Arbeit, 5.420,20 Euro Einnahmen und ein Schulprojekt mit
-        einem Zielbudget von 50.000 Euro. Den fortlaufend aktualisierten Stand
+        <strong>Aktueller Stand:</strong> Unser Team in Zacapa forstet seit
+        Jahren auf; dazu kommt ein Schulprojekt mit einem Zielbudget von
+        50.000 Euro. Den belegten, fortlaufend aktualisierten Stand
         finden Sie auf der <A href="/transparencia">Transparenzseite</A>.
       </Note>
 

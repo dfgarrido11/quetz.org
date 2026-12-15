@@ -74,7 +74,7 @@ export default function TransparencySection({ stats }: { stats: ImpactStats }) {
     { id: 'fondo', label: t('transparency.socialFund'), value: stats.socialFund, isCurrency: true, icon: PiggyBank },
     { id: 'arboles', label: t('transparency.treesPlanted'), value: stats.treesPlanted, isCurrency: false, icon: TreePine },
     { id: 'familias', label: t('transparency.familiesHelped'), value: stats.familiesHelped, isCurrency: false, icon: Users },
-  ];
+  ].filter((m) => m.isCurrency || m.value > 0);
 
   return (
     <section id="transparencia" className={`relative py-20 sm:py-28 overflow-hidden ${isRTL ? 'rtl' : 'ltr'}`}>

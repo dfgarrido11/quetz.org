@@ -239,10 +239,11 @@ const initialStats = {
   id: 'main',
   totalIncome: 5420.20,
   socialFund: 1626.06,
-  treesAdopted: 847,
-  treesPlanted: 623,
-  familiesHelped: 23,
-  co2CapturedKg: 15575,
+  // Trees, families and CO2 are counted from real adoptions by the app; never seed marketing numbers.
+  treesAdopted: 0,
+  treesPlanted: 0,
+  familiesHelped: 0,
+  co2CapturedKg: 0,
   // The school fund is the 30% social share, not total income.
   schoolFunding: 1626.06,
   schoolProgress: 3.25, // 1626.06 / 50000 * 100

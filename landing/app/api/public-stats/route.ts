@@ -4,16 +4,21 @@ import { prisma } from '@/lib/prisma';
 
 export async function GET() {
   try {
-    const [stats, schoolProject] = await Promise.all([
+    const [stats, schoolProject, adopted, planted] = await Promise.all([
       prisma.stats.findUnique({ where: { id: 'main' } }),
       prisma.schoolProject.findUnique({ where: { id: 'zacapa' } }),
+      // Tree counts come from real adoptions, never from the hand-edited Stats row.
+      prisma.adoption.aggregate({ _sum: { quantity: true }, where: { status: { in: ['paid', 'active', 'completed'] } } }),
+      prisma.adoption.aggregate({ _sum: { quantity: true }, where: { plantedAt: { not: null } } }),
     ]);
+    const treesPlanted = planted._sum.quantity ?? 0;
 
     return NextResponse.json({
-      treesAdopted: stats?.treesAdopted ?? 0,
-      treesPlanted: stats?.treesPlanted ?? 0,
-      familiesHelped: stats?.familiesHelped ?? 0,
-      co2CapturedKg: stats?.co2CapturedKg ?? 0,
+      treesAdopted: adopted._sum.quantity ?? 0,
+      treesPlanted,
+      // Not published until there is a documented list of paid families.
+      familiesHelped: 0,
+      co2CapturedKg: 0,
       totalIncome: stats?.totalIncome ?? 0,
       socialFund: stats?.socialFund ?? 0,
       schoolFunding: stats?.schoolFunding ?? 0,
