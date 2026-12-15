@@ -610,7 +610,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'hero.subtitle': 'Adoptiere einen Baum in Guatemala – schaffe Arbeit, baue eine Schule, verändere Leben.',
     'hero.claim': 'Adoptiere einen Baum. Schaffe Arbeit. Baue eine Schule.',
     'hero.impact': 'Jeder Baum bezahlt Pflanz- und Pflegearbeit vor Ort und trägt zum Schulfonds für 120 Kinder bei – mit Foto und GPS für deinen Baum.',
-    'hero.cta': 'JETZT BAUM ADOPTIEREN – AB 5€',
+    'hero.cta': 'JETZT BAUM ADOPTIEREN – AB 5 €',
     'hero.tagline': 'Du von wo du bist, wir aus Guatemala. Gemeinsam.',
     
     // Trees

@@ -111,7 +111,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
         >
           <button
             onClick={() => onOpenModal?.()}
-            className="bg-quetz-red hover:bg-red-700 text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full text-lg sm:text-xl font-bold shadow-2xl hover:shadow-red-500/30 transition-all transform hover:scale-105"
+            className="bg-quetz-red hover:bg-red-700 text-white px-5 sm:px-12 py-4 sm:py-5 rounded-full text-base sm:text-xl font-bold shadow-2xl hover:shadow-red-500/30 transition-all transform hover:scale-105"
           >
             {t('hero.cta')}
           </button>
