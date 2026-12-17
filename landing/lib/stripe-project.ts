@@ -20,3 +20,8 @@ export function quetzPaymentIntentData(extra: Record<string, string> = {}) {
 export function quetzSubscriptionData() {
   return { metadata: { ...PROJECT_METADATA } }
 }
+
+/** True when Stripe metadata marks the object as a Quetz payment. */
+export function isQuetzMetadata(metadata: Record<string, string> | null | undefined): boolean {
+  return metadata?.project === PROJECT_METADATA.project
+}
