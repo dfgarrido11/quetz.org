@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
+import { PROJECT_METADATA, quetzPaymentIntentData } from "@/lib/stripe-project"
 import { findProduct } from '@/lib/shop-products'
 
 const MAX_QTY = 20
@@ -58,6 +59,7 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXTAUTH_URL}/shop?success=true&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXTAUTH_URL}/shop?cancelled=true`,
       metadata: {
+        ...PROJECT_METADATA,
         type: 'shop',
         totalTrees: String(totalTrees),
         items: JSON.stringify(resolved.map((i: any) => ({
@@ -70,13 +72,11 @@ export async function POST(req: NextRequest) {
           mascot: i.mascot,
         }))),
       },
-      payment_intent_data: {
-        metadata: {
-          type: 'shop_purchase',
-          source: 'quetz_shop',
-          totalTrees: String(totalTrees),
-        },
-      },
+      payment_intent_data: quetzPaymentIntentData({
+        type: 'shop_purchase',
+        source: 'quetz_shop',
+        totalTrees: String(totalTrees),
+      }),
       // Collect shipping address for Gelato fulfillment
       shipping_address_collection: {
         allowed_countries: [

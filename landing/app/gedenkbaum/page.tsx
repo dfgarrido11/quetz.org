@@ -13,7 +13,7 @@ const IMAGES = {
 
 const STRIPE_LINK =
   process.env.NEXT_PUBLIC_STRIPE_LINK_GEDENKBAUM ||
-  "https://buy.stripe.com/14AdRa0CO5T24QPgE7b7y0b";
+  "https://buy.stripe.com/bJefZjgmze8h8Xq0Y3efC04";
 
 const PRICE = "39 €";
 
