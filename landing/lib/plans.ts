@@ -192,3 +192,19 @@ export const ACTIVE_SPECIES = [
 ] as const;
 
 export type Species = (typeof ACTIVE_SPECIES)[number];
+
+/** Plan ids the UI sends today (camelCase) mapped to the canonical PlanId. */
+const PLAN_ALIASES: Record<string, PlanId> = {
+  cafe: "cafe",
+  bosque_small: "bosque_small",
+  bosquePequeno: "bosque_small",
+  bosque_grande: "bosque_grande",
+  bosqueGrande: "bosque_grande",
+};
+
+/** The plan for an id the browser sent, or undefined when it is not a real plan. */
+export function resolvePlan(planId: unknown): SubscriptionPlan | undefined {
+  if (typeof planId !== "string") return undefined;
+  const id = PLAN_ALIASES[planId];
+  return id ? SUBSCRIPTION_PLANS[id] : undefined;
+}

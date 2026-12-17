@@ -291,8 +291,9 @@ export default function DatenschutzPage() {
               5. Hosting und technische Bereitstellung
             </h2>
             <p>
-              Diese Website wird bei der <strong>Railway Corporation</strong> gehostet. Railway
-              stellt die Anwendungsserver und die PostgreSQL-Datenbank bereit, in der Ihre Konto-,
+              Diese Website wird in der <strong>Oracle Cloud Infrastructure</strong> in einem
+              Rechenzentrum in Frankfurt am Main (Deutschland) gehostet. Oracle stellt den
+              Anwendungsserver und die PostgreSQL-Datenbank bereit, in der Ihre Konto-,
               Adoptions- und Bestelldaten gespeichert werden. Vorgelagert nutzen wir{' '}
               <strong>Cloudflare, Inc.</strong> als Content Delivery Network, DNS-Anbieter sowie
               zum Schutz vor Angriffen und automatisiertem Missbrauch. Beide Anbieter verarbeiten
@@ -360,7 +361,7 @@ export default function DatenschutzPage() {
             <p>
               Einige der oben genannten Dienstleister verarbeiten Daten außerhalb der Europäischen
               Union bzw. des Europäischen Wirtschaftsraums, insbesondere in den{' '}
-              <strong>Vereinigten Staaten von Amerika</strong> (Railway, Cloudflare, Resend,
+              <strong>Vereinigten Staaten von Amerika</strong> (Cloudflare, Resend,
               Anthropic, Google, Meta, HubSpot, Stripe Inc.) und in den{' '}
               <strong>Vereinigten Arabischen Emiraten</strong> (Telegram).
             </p>

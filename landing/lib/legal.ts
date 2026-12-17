@@ -120,8 +120,9 @@ export const PRIVACY: PrivacyConfig = {
   dpoRequired: false,
   dpoName: '',
   dpoEmail: '',
-  supervisoryAuthority: '',
-  supervisoryAuthorityUrl: '',
+  supervisoryAuthority:
+    'Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz',
+  supervisoryAuthorityUrl: 'https://www.datenschutz.rlp.de',
   privacyContactEmail: 'admin@quetz.org',
 };
 
@@ -168,7 +169,7 @@ export function contentResponsibleName(entity: LegalEntity = LEGAL): string | nu
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Auftragsverarbeiter / Empfänger
-// Ermittelt aus dem tatsächlichen Code-Bestand (Dockerfile/Railway-Deployment,
+// Ermittelt aus dem tatsächlichen Code-Bestand (Dockerfile/Oracle-Deployment,
 // app/components/google-analytics.tsx, app/components/meta-pixel.tsx,
 // lib/stripe.ts, lib/email.ts (Resend), lib/hubspot.ts, app/api/chat/route.ts
 // (Anthropic), app/api/gelato/*, app/api/stripe/webhook (Telegram),
@@ -190,14 +191,15 @@ export interface Processor {
 
 export const PROCESSORS: Processor[] = [
   {
-    name: 'Railway Corporation',
+    name: 'Oracle (Oracle Cloud Infrastructure)',
     purpose:
       'Hosting der Website und der Anwendung, Betrieb der PostgreSQL-Datenbank, Server-Logfiles',
-    location: 'USA (Rechenzentrumsregion siehe Hinweis unten)',
-    thirdCountry: true,
-    safeguard: 'Auftragsverarbeitungsvertrag mit EU-Standardvertragsklauseln (SCC)',
+    location: 'Deutschland (Rechenzentrum Frankfurt am Main, Region eu-frankfurt-1)',
+    thirdCountry: false,
+    safeguard:
+      'Auftragsverarbeitungsvertrag (Oracle Cloud Data Processing Agreement) mit EU-Standardvertragsklauseln (SCC) für etwaige Zugriffe aus Drittländern',
     legalBasis: 'Art. 6 Abs. 1 lit. b und lit. f DSGVO',
-    privacyUrl: 'https://railway.com/legal/privacy',
+    privacyUrl: 'https://www.oracle.com/legal/privacy/services-privacy-policy/',
   },
   {
     name: 'Cloudflare, Inc.',
