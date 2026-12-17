@@ -4,9 +4,8 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, TreePine, Loader2, ChevronRight, Leaf, CreditCard } from 'lucide-react';
 import Image from 'next/image';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/lib/language-context';
+import { giftPriceFor } from '@/lib/plans';
 
 interface Tree {
   id: string;
@@ -21,85 +20,35 @@ interface AdoptionModalProps {
   tree: Tree | null;
 }
 
-// Country codes for pricing
-const countryCodeMap: { [key: string]: string } = {
-  'Alemania': 'DE',
-  'España': 'ES',
-  'Brasil': 'BR',
-  'India': 'IN',
-  'Guatemala': 'GT',
-  'Estados Unidos': 'US',
-  'Francia': 'FR',
-  'Reino Unido': 'GB',
-  'México': 'MX',
-  'Argentina': 'AR',
-  'Colombia': 'CO',
-  'Suiza': 'CH',
-  'Austria': 'AT',
-};
-
-const currencyDisplay: { [key: string]: { symbol: string; basePrice: number } } = {
-  'DE': { symbol: '€', basePrice: 30 },
-  'AT': { symbol: '€', basePrice: 30 },
-  'CH': { symbol: 'CHF', basePrice: 38 },
-  'ES': { symbol: '€', basePrice: 20 },
-  'FR': { symbol: '€', basePrice: 25 },
-  'US': { symbol: '$', basePrice: 28 },
-  'GB': { symbol: '£', basePrice: 24 },
-  'MX': { symbol: '$', basePrice: 230 },
-  'BR': { symbol: 'R$', basePrice: 70 },
-  'IN': { symbol: '₹', basePrice: 570 },
-  'GT': { symbol: 'Q', basePrice: 30 },
-  'DEFAULT': { symbol: '€', basePrice: 25 },
-};
-
 export default function AdoptionModal({ isOpen, onClose, tree }: AdoptionModalProps) {
-  const { data: session, status } = useSession();
-  const router = useRouter();
   const { t, isRTL } = useLanguage();
   const [selectedPackage, setSelectedPackage] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // One-off trees, priced like the cart: the server sets the real price (10 € pino/ciprés,
+  // 25 € the rest), so the modal shows that same price and offers no discount it cannot honour.
   const packages = [
     { quantity: 1, label: `1 ${t('adoption.tree')}`, discount: 0 },
-    { quantity: 3, label: `3 ${t('adoption.trees')}`, discount: 10, popular: true },
-    { quantity: 10, label: `10 ${t('adoption.trees')}`, discount: 20 },
+    { quantity: 3, label: `3 ${t('adoption.trees')}`, discount: 0, popular: true },
+    { quantity: 10, label: `10 ${t('adoption.trees')}`, discount: 0 },
   ];
-
-  // Get country code from user's country name
-  const userCountryName = (session?.user as any)?.country || '';
-  const countryCode = countryCodeMap[userCountryName] || 'ES';
-  const currency = currencyDisplay[countryCode] || currencyDisplay['DEFAULT'];
-
-  const calculatePrice = (quantity: number) => {
-    const pkg = packages.find(p => p.quantity === quantity);
-    const discount = pkg?.discount || 0;
-    const baseTotal = currency.basePrice * quantity;
-    return baseTotal - (baseTotal * discount / 100);
-  };
+  const currency = { symbol: '€' };
+  const calculatePrice = (quantity: number) => giftPriceFor(tree?.id) * quantity;
 
   const handleAdopt = async () => {
-    if (status !== 'authenticated') {
-      onClose();
-      router.push('/auth/login?redirect=/&action=adopt');
-      return;
-    }
-
     if (!tree) return;
 
     setIsLoading(true);
     setError('');
 
     try {
-      const response = await fetch('/api/checkout', {
+      // Same route as the cart: one-off trees, price set on the server.
+      const response = await fetch('/api/checkout/cart', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: 'adoption',
-          treeId: tree.id,
-          quantity: selectedPackage,
-          country: countryCode,
+          items: [{ treeId: tree.id, treeName: tree.name, quantity: selectedPackage }],
         }),
       });
 
@@ -242,18 +191,11 @@ export default function AdoptionModal({ isOpen, onClose, tree }: AdoptionModalPr
               >
                 {isLoading ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> {t('adoption.processing') || 'Procesando...'}</>
-                ) : status !== 'authenticated' ? (
-                  <><TreePine className="w-5 h-5" /> {t('auth.login')}<ChevronRight className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} /></>
                 ) : (
                   <><TreePine className="w-5 h-5" /> {t('payment.payNow') || 'Pagar ahora'} - {currency.symbol}{calculatePrice(selectedPackage).toFixed(0)}<ChevronRight className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} /></>
                 )}
               </button>
 
-              {status !== 'authenticated' && (
-                <p className="text-center text-sm text-gray-500 mt-3">
-                  {t('auth.noAccount')} <a href="/auth/registro" className="text-quetz-green hover:underline">{t('auth.registerHere')}</a>
-                </p>
-              )}
             </div>
           </motion.div>
         </motion.div>
