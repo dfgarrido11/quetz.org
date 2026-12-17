@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
+import { PROJECT_METADATA, quetzPaymentIntentData, quetzSubscriptionData } from "@/lib/stripe-project"
 import { giftPriceFor, resolvePlan } from "@/lib/plans"
 
 const MAX_QTY = 50
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
       return { price_data: priceData, quantity: Number(item.quantity ?? 1) }
     })
 
-    const metadata: Record<string, string> = {}
+    const metadata: Record<string, string> = { ...PROJECT_METADATA }
     if (language) metadata.language = language
 
     // Pass purchase details for webhook DB record creation
@@ -98,6 +99,9 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXTAUTH_URL}/mi-bosque?cart=success`,
       cancel_url: `${process.env.NEXTAUTH_URL}/carrito`,
       metadata,
+      ...(isSubscription
+        ? { subscription_data: quetzSubscriptionData() }
+        : { payment_intent_data: quetzPaymentIntentData() }),
     })
 
     return NextResponse.json({ url: session.url })

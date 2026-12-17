@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { PROJECT_METADATA, quetzSubscriptionData } from "@/lib/stripe-project";
 import { B2B_PLANS, B2bPlanId } from "@/lib/plans";
 
 export async function POST(req: NextRequest) {
@@ -45,7 +46,9 @@ export async function POST(req: NextRequest) {
           optional: true,
         },
       ],
+      subscription_data: quetzSubscriptionData(),
       metadata: {
+        ...PROJECT_METADATA,
         type: "b2b",
         plan: planId,
         interval,

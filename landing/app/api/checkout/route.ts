@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
+import { PROJECT_METADATA, quetzPaymentIntentData } from "@/lib/stripe-project"
 
 /**
  * One-off donations from the donation modal. The amount is the donor's choice,
@@ -41,7 +42,9 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXTAUTH_URL}/mi-bosque?cart=success`,
       cancel_url: `${process.env.NEXTAUTH_URL}/`,
       customer_email: typeof body.email === "string" ? body.email : undefined,
+      payment_intent_data: quetzPaymentIntentData({ type: "donation" }),
       metadata: {
+        ...PROJECT_METADATA,
         type: "donation",
         ...(typeof body.language === "string" ? { language: body.language } : {}),
       },
