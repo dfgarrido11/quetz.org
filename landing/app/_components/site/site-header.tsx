@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { Logo } from '../story/logo';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
@@ -38,8 +38,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
 export function Wordmark() {
   return (
     <Link href="/" className="flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-clay" aria-label="QUETZ – Startseite">
-      <Image src="/logo-quetz-icon.png" alt="" width={34} height={34} className="h-8 w-8 object-contain" priority />
-      <span className="font-display text-[1.35rem] font-semibold tracking-tight text-ink">quetz</span>
+      <Logo tone="light" className="h-9 w-auto" />
     </Link>
   );
 }

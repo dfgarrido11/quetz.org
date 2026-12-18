@@ -3,22 +3,29 @@
 import { useCallback, useState } from "react";
 import { useLanguage } from "@/lib/language-context";
 import { HOME_COPY, toHomeLang } from "@/lib/home-copy";
-import SiteHeader from "./site/site-header";
+import { STORY_COPY } from "@/lib/story-copy";
 import SiteFooter from "./site/site-footer";
 import AdoptSheet from "./site/adopt-sheet";
-import { Faq, GiftBand, Hero, HowItWorks, MoneySplit, Pricing, Proof, type SheetPreset } from "./site/sections";
-import JourneyMapSection from "../components/journey-map-section";
-import { body, display } from "./site/fonts";
-import { GrowingTree, MobileCta } from "./site/wow";
+import { Faq, GiftBand, MoneySplit, type SheetPreset } from "./site/sections";
+import { MobileCta } from "./site/wow";
+import { body, display, mono } from "./story/fonts";
+import { SmoothScroll } from "./story/motion";
+import StoryHeader from "./story/story-header";
+import SeamHero from "./story/seam-hero";
+import { Ground, People, Route } from "./story/chapters";
+import Plates from "./story/plates";
 
 /**
- * Home page, rebuilt 12/2026: one promise (a real tree with photo and GPS),
- * one path (choose → pay on Stripe), proof only from real adoptions.
+ * Home page, 12/2026, direction «Aus Staub wird Wald»: a dark, scroll-led story
+ * told with real aerial photos of Zacapa (hero seam → ground → people → route),
+ * then the field-book plates for prices, the money split, gifts and questions
+ * on paper. One path to buy: the adoption sheet → Stripe.
  */
 export default function HomeClient() {
   const { language } = useLanguage();
   const lang = toHomeLang(language);
   const c = HOME_COPY[lang];
+  const s = STORY_COPY[lang];
   const [sheetOpen, setSheetOpen] = useState(false);
   const [preset, setPreset] = useState<SheetPreset>({ mode: "monthly" });
 
@@ -28,23 +35,27 @@ export default function HomeClient() {
   }, []);
 
   return (
-    <div className={`site-root ${display.variable} ${body.variable} bg-paper text-ink`}>
-      <a href="#inhalt" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
-        Zum Inhalt
+    <div className={`story-root ${display.variable} ${body.variable} ${mono.variable}`}>
+      <SmoothScroll />
+      <a href="#boden" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-bone focus:px-4 focus:py-2 focus:text-night">
+        {s.skip}
       </a>
-      <SiteHeader onAdopt={() => openSheet({ mode: "monthly" })} />
+      <StoryHeader onAdopt={() => openSheet({ mode: "monthly" })} />
       <main id="inhalt">
-        <Hero c={c} lang={lang} onOpen={openSheet} />
-        <HowItWorks c={c} />
-        <Proof c={c} />
-        <JourneyMapSection />
-        <Pricing c={c} lang={lang} onOpen={openSheet} />
-        <MoneySplit c={c} />
-        <GiftBand c={c} onOpen={openSheet} />
-        <Faq c={c} />
+        <SeamHero s={s} onOpen={openSheet} />
+        <Ground s={s} />
+        <People s={s} />
+        <Route s={s} lang={lang} />
+        <Plates c={c} s={s} lang={lang} onOpen={openSheet} />
+        <div className="site-root bg-paper text-ink">
+          <MoneySplit c={c} />
+          <GiftBand c={c} onOpen={openSheet} />
+          <Faq c={c} />
+        </div>
       </main>
-      <SiteFooter />
-      <GrowingTree />
+      <div className="site-root">
+        <SiteFooter />
+      </div>
       <MobileCta label={c.nav.cta} sub={c.hero.sticky} onClick={() => openSheet({ mode: "monthly" })} hidden={sheetOpen} />
       <AdoptSheet open={sheetOpen} preset={preset} onOpenChange={setSheetOpen} c={c} lang={lang} />
     </div>

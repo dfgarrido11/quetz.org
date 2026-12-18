@@ -20,11 +20,17 @@ const config: Config = {
         moss: { DEFAULT: '#2F5D3A', light: '#DCE6D3' },
         clay: { DEFAULT: '#A44D1C', dark: '#843C14', light: '#F3DCCB' },
         maize: '#E8B54A',
+        // Story home 12/2026 («Aus Staub wird Wald»): night, bone, lime, forest.
+        night: '#0E0C09',
+        bone: '#F2EAD9',
+        lime: '#C9E27A',
+        forest: '#0D2A1E',
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         display: ['var(--font-display)', 'Georgia', 'serif'],
         body: ['var(--font-body)', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
     },
   },

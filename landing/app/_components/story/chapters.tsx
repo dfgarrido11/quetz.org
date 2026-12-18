@@ -1,0 +1,232 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import type { StoryCopy } from '@/lib/story-copy';
+import { PROOF_PHOTOS } from '../site/sections';
+import { Photo, useReducedMotion, useStickyProgress, useViewProgress } from './motion';
+
+/* ------------------------------------------------------------ Chapter head */
+
+function ChapterHead({ n, kicker, title, id }: { n: string; kicker: string; title: string; id: string }) {
+  return (
+    <header>
+      <p className="flex items-baseline gap-4 text-[0.7rem] uppercase tracking-[0.2em] text-bone/70">
+        <span className="font-display text-[4.5rem] leading-none tracking-normal text-lime sm:text-[7rem]">{n}</span>
+        {kicker}
+      </p>
+      <h2 id={id} className="mt-6 font-display text-[clamp(2.6rem,6vw,5.6rem)] font-normal leading-[0.95] tracking-[-0.02em]">
+        {title}
+      </h2>
+    </header>
+  );
+}
+
+/* ------------------------------------------------------------ 01 · Ground */
+
+export function Ground({ s }: { s: StoryCopy }) {
+  const ref = useViewProgress<HTMLElement>();
+  return (
+    <section id="boden" ref={ref} aria-labelledby="ch1" className="ground relative bg-night px-5 py-28 text-bone sm:px-10 sm:py-40">
+      <div className="mx-auto grid max-w-[88rem] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-24">
+        <div>
+          <ChapterHead n={s.ch1.n} kicker={s.ch1.kicker} title={s.ch1.title} id="ch1" />
+          <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-bone/80">{s.ch1.body}</p>
+          <p className="mt-6 text-xs text-bone/55">
+            <a className="underline decoration-bone/30 underline-offset-4 hover:text-bone" href="https://livinginguatemala.com/es/blog/corredor-seco-guatemala/" target="_blank" rel="noopener noreferrer">
+              {s.ch1.source}
+            </a>
+          </p>
+        </div>
+        <figure>
+          <div className="ground-frame relative aspect-[4/5] overflow-hidden sm:aspect-[4/3]">
+            <Photo name="soil" alt={s.ch1.cap} sizes="(min-width: 1024px) 55vw, 100vw" className="ground-img absolute inset-0 h-[118%] w-full object-cover" />
+          </div>
+          <figcaption className="mt-3 text-[0.68rem] uppercase tracking-[0.16em] text-bone/60">{s.ch1.cap}</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ 02 · People */
+
+const PORTRAITS = [
+  { name: 'farmer-hat', alt: 'hat' },
+  { name: 'farmer-cap', alt: 'cap' },
+  { name: 'farmer-field', alt: 'field' },
+  { name: 'farmer-young', alt: 'young' },
+] as const;
+
+/**
+ * A pinned strip that slides sideways while you scroll down (desktop), or a
+ * swipeable row (touch / reduced motion). Portraits first, then the four photos
+ * from real adoptions.
+ */
+export function People({ s }: { s: StoryCopy }) {
+  const reduced = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
+  const [shift, setShift] = useState(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const measure = () => {
+      const t = track.current;
+      if (t) setShift(Math.max(0, t.scrollWidth - window.innerWidth));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [wide]);
+
+  const pinned = wide && !reduced;
+  const ref = useStickyProgress<HTMLElement>();
+
+  return (
+    <section
+      ref={ref}
+      aria-labelledby="ch2"
+      className="people relative bg-night text-bone"
+      style={pinned ? { height: `calc(100svh + ${shift}px)`, ['--shift' as string]: `${shift}px` } : undefined}
+      data-pinned={pinned || undefined}
+    >
+      <div className={pinned ? 'sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden' : 'py-24'}>
+        <div className="px-5 sm:px-10">
+          <ChapterHead n={s.ch2.n} kicker={s.ch2.kicker} title={s.ch2.title} id="ch2" />
+          <p className="mt-6 max-w-[38rem] text-lg leading-relaxed text-bone/80">{s.ch2.body}</p>
+        </div>
+        <div
+          ref={track}
+          className={`people-track mt-12 flex gap-5 px-5 sm:gap-6 sm:px-10 ${pinned ? 'w-max' : 'snap-x snap-mandatory overflow-x-auto pb-4'}`}
+          tabIndex={pinned ? undefined : 0}
+          aria-label={s.ch2.portraits}
+        >
+          {PORTRAITS.map((p, i) => (
+            <figure key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[42vw] lg:w-[30vw]">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Photo name={p.name} alt={s.ch2.alts[p.alt]} sizes="(min-width:1024px) 30vw, 80vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" />
+              </div>
+              <figcaption className="mt-3 text-[0.66rem] uppercase tracking-[0.16em] text-bone/60">
+                {String(i + 1).padStart(2, '0')} · {s.ch2.portraits}
+              </figcaption>
+            </figure>
+          ))}
+          {PROOF_PHOTOS.map((p, i) => (
+            <figure key={p.src} className="w-[60vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              </div>
+              <figcaption className="mt-3 text-[0.66rem] uppercase tracking-[0.16em] text-lime/80">
+                {String(i + 5).padStart(2, '0')} · {s.ch2.plantings}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------ 03 · Route */
+
+const KM = 9145;
+
+function ZacapaTime() {
+  const [t, setT] = useState('');
+  useEffect(() => {
+    const f = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Guatemala' });
+    const tick = () => setT(f.format(new Date()));
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
+  }, []);
+  return <span suppressHydrationWarning>{t}</span>;
+}
+
+/**
+ * ZACAPA set huge with the canopy inside the letters, and the 9,145 km arc that
+ * draws itself as you scroll. The counter runs with it.
+ */
+export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
+  const reduced = useReducedMotion();
+  const [km, setKm] = useState(KM);
+  const ref = useStickyProgress<HTMLElement>((p) => {
+    if (!reduced) setKm(Math.round(KM * Math.min(1, p / 0.8)));
+  });
+  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'de-DE');
+
+  return (
+    <section ref={ref} aria-labelledby="ch3" className={`route relative bg-forest text-bone ${reduced ? '' : 'h-[200svh]'}`} style={{ ['--p' as string]: reduced ? 1 : 0 }}>
+      <div className={`${reduced ? '' : 'sticky top-0 h-[100svh]'} flex flex-col justify-between overflow-hidden px-5 py-24 sm:px-10 sm:py-28`}>
+        <svg className="topo pointer-events-none absolute inset-0 h-full w-full opacity-[0.22]" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden>
+          <g fill="none" stroke="#d9cba3" strokeWidth="1">
+            {Array.from({ length: 24 }, (_, i) => {
+              let d = `M0 ${40 + i * 38}`;
+              for (let x = 0; x <= 1440; x += 40) {
+                const y = 40 + i * 38 + Math.sin(x / 180 + i * 0.7) * 22 + Math.sin(x / 63 + i) * 6;
+                d += ` L${x} ${y.toFixed(1)}`;
+              }
+              return <path key={i} d={d} />;
+            })}
+          </g>
+        </svg>
+
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="flex items-baseline gap-4 text-[0.7rem] uppercase tracking-[0.2em] text-bone/70">
+              <span className="font-display text-[4.5rem] leading-none tracking-normal text-maize sm:text-[7rem]">{s.ch3.n}</span>
+              {s.ch3.kicker}
+            </p>
+            <h2 id="ch3" className="mt-4 max-w-[46rem] font-display text-[clamp(2.2rem,4.6vw,4.4rem)] font-normal leading-[1] tracking-[-0.02em]">
+              {s.ch3.title} <span className="italic text-maize">{s.ch3.title2}</span>
+            </h2>
+          </div>
+          <p className="text-right text-[0.7rem] uppercase tracking-[0.16em] text-bone/70">
+            {s.ch3.clock}
+            <span className="mt-1 block font-display text-4xl normal-case tracking-normal text-bone">
+              <ZacapaTime />
+            </span>
+          </p>
+        </div>
+
+        <p className="route-word pointer-events-none relative z-10 select-none text-center font-black uppercase leading-[0.8]" aria-hidden>
+          Zacapa
+        </p>
+
+        <div className="relative z-10">
+          <svg className="route-arc h-24 w-full sm:h-32" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden>
+            <path d="M8 112 Q500 -70 992 112" fill="none" stroke="rgba(239,228,200,.25)" strokeWidth="1.5" strokeDasharray="4 8" vectorEffect="non-scaling-stroke" />
+            <path className="route-draw" d="M8 112 Q500 -70 992 112" fill="none" stroke="#E8B54A" strokeWidth="2.5" pathLength={1} vectorEffect="non-scaling-stroke" />
+            <circle cx="8" cy="112" r="6" fill="#efe4c8" />
+            <circle className="route-dot" cx="992" cy="112" r="8" fill="#E8B54A" />
+          </svg>
+          <div className="mt-2 flex items-end justify-between gap-6 text-[0.7rem] uppercase tracking-[0.16em]">
+            <span>
+              ● {s.ch3.from}
+              <br />
+              <span className="text-bone/60">51.2° N · 6.8° E</span>
+            </span>
+            <span className="text-center">
+              <span className="block font-display text-[clamp(3rem,7vw,6.5rem)] leading-none tracking-normal text-maize tabular-nums">{fmt.format(km)}</span>
+              {s.ch3.km}
+            </span>
+            <span className="text-right text-maize">
+              {s.ch3.to} ●
+              <br />
+              <span className="text-bone/60">14.9° N · 89.5° W</span>
+            </span>
+          </div>
+          <p className="mx-auto mt-8 max-w-[34rem] text-center text-base leading-relaxed text-bone/80">{s.ch3.body}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
