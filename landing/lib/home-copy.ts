@@ -57,7 +57,7 @@ const de = {
     plans: {
       cafe: { name: 'Setzling', note: 'Kiefer oder Zypresse – die Bäume der Aufforstung.' },
       bosque_small: { name: 'Kleiner Wald', note: 'Auch Obst- und Edelholzbäume.' },
-      bosque_grande: { name: 'Großer Wald', note: 'Für Familien, Teams und Vereine.' },
+      bosque_grande: { name: 'Großer Wald', note: 'Alle Arten, auch Obst- und Edelholzbäume. Für Familien, Teams und Vereine.' },
     },
     popular: 'Beliebt',
     choose: 'Auswählen',
@@ -78,6 +78,7 @@ const de = {
   },
   gift: {
     eyebrow: 'Verschenken',
+    price: 'Kiefer oder Zypresse 10 €, Obst- oder Edelholzbaum 25 € · einmal bezahlt, kein Abo',
     title: 'Ein Geschenk, das wächst.',
     lead: 'Die beschenkte Person bekommt eine E-Mail mit ihrem Code, aktiviert den Baum und sieht ihn mit Foto und GPS. Die E-Mail kommt direkt nach der Zahlung – auch in letzter Minute.',
     cta: 'Baum verschenken',
@@ -176,7 +177,7 @@ const es: Copy = {
     plans: {
       cafe: { name: 'Plántula', note: 'Pino o ciprés, los árboles de la reforestación.' },
       bosque_small: { name: 'Bosque pequeño', note: 'También frutales y maderas nobles.' },
-      bosque_grande: { name: 'Bosque grande', note: 'Para familias, equipos y asociaciones.' },
+      bosque_grande: { name: 'Bosque grande', note: 'Todas las especies, también frutales y maderables. Para familias, equipos y asociaciones.' },
     },
     popular: 'El más elegido',
     choose: 'Elegir',
@@ -197,6 +198,7 @@ const es: Copy = {
   },
   gift: {
     eyebrow: 'Regalar',
+    price: 'Pino o ciprés 10 €, frutal o maderable 25 € · pago único, sin suscripción',
     title: 'Un regalo que crece.',
     lead: 'La persona recibe un email con su código, activa el árbol y lo ve con foto y GPS. El email sale justo después del pago, también a última hora.',
     cta: 'Regalar un árbol',
@@ -293,7 +295,7 @@ const en: Copy = {
     plans: {
       cafe: { name: 'Seedling', note: 'Pine or cypress, the trees of reforestation.' },
       bosque_small: { name: 'Small forest', note: 'Fruit and hardwood trees too.' },
-      bosque_grande: { name: 'Large forest', note: 'For families, teams and clubs.' },
+      bosque_grande: { name: 'Large forest', note: 'All species, including fruit and hardwood trees. For families, teams and clubs.' },
     },
     popular: 'Most chosen',
     choose: 'Choose',
@@ -314,6 +316,7 @@ const en: Copy = {
   },
   gift: {
     eyebrow: 'Gift',
+    price: 'Pine or cypress €10, fruit or hardwood tree €25 · paid once, no subscription',
     title: 'A present that grows.',
     lead: 'The recipient gets an email with their code, activates the tree and sees it with a photo and GPS. The email goes out right after payment, even at the last minute.',
     cta: 'Give a tree',

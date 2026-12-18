@@ -63,7 +63,6 @@ export default function StoryHeader({ onAdopt }: { onAdopt: () => void }) {
   }, [open]);
 
   const links = [
-    { href: '#boden', label: c.how },
     { href: '#preise', label: c.prices },
     { href: '#verschenken', label: c.gift },
     { href: '/firmengeschenk', label: c.companies },

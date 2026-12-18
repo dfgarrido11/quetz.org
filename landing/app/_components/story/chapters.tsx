@@ -109,7 +109,7 @@ export function People({ s }: { s: StoryCopy }) {
           aria-label={s.ch2.portraits}
         >
           {PORTRAITS.map((p, i) => (
-            <figure key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[42vw] lg:w-[30vw]">
+            <figure key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[42vw] lg:w-[24vw]">
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Photo name={p.name} alt={s.ch2.alts[p.alt]} sizes="(min-width:1024px) 30vw, 80vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" />
               </div>
@@ -122,7 +122,7 @@ export function People({ s }: { s: StoryCopy }) {
             <figure key={p.src} className="w-[60vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
               <div className="relative aspect-[4/5] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.src} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                <img src={p.src} alt={s.ch2.plantings} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
               </div>
               <figcaption className="mt-3 text-[0.66rem] uppercase tracking-[0.16em] text-lime/80">
                 {String(i + 5).padStart(2, '0')} · {s.ch2.plantings}
@@ -191,7 +191,7 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
   const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'de-DE');
 
   return (
-    <section ref={ref} aria-labelledby="ch3" className={`route relative bg-night text-bone ${reduced ? '' : 'h-[360svh]'}`} style={{ ['--p' as string]: reduced ? 1 : 0 }}>
+    <section ref={ref} aria-labelledby="ch3" className={`route relative bg-night text-bone ${reduced ? '' : 'h-[260svh]'}`} style={{ ['--p' as string]: reduced ? 1 : 0 }}>
       <div className={`${reduced ? 'relative min-h-[100svh]' : 'sticky top-0 h-[100svh]'} flex flex-col justify-between overflow-hidden px-5 py-24 sm:px-10 sm:py-28`}>
         {reduced ? (
           // eslint-disable-next-line @next/next/no-img-element

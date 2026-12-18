@@ -9,7 +9,7 @@ import { euro, type SheetPreset } from '../site/sections';
 import { Photo } from './motion';
 
 const PLAN_ORDER: PlanId[] = ['cafe', 'bosque_small', 'bosque_grande'];
-const PLATE_PHOTOS = ['shoot', 'fruit', 'citrus'] as const;
+const PLATE_PHOTOS = ['pines', 'fruit', 'citrus'] as const;
 const ROMAN = ['I', 'II', 'III'];
 
 /**
@@ -50,20 +50,19 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
                   tab === k ? 'bg-night text-bone' : 'hover:bg-night/5'
                 }`}
               >
-                {k === 'monthly' ? s.plates.monthly : s.plates.once}
+                {k === 'monthly' ? `${s.plates.monthly} · ${s.plates.from} ${euro(SUBSCRIPTION_PLANS.cafe.priceMonthly, lang)}` : `${s.plates.once} · ${s.plates.from} ${euro(LOW_COST_TREE_PRICE_EUR, lang)}`}
               </button>
             ))}
           </div>
         </div>
 
-        {tab === 'monthly' ? (
-          <div id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" className="grid gap-10 pt-10 md:grid-cols-3 md:gap-6">
+          <div id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" hidden={tab !== 'monthly'} className={`${tab === 'monthly' ? 'grid' : 'hidden'} gap-10 pt-10 md:grid-cols-3 md:gap-6`}>
             {PLAN_ORDER.map((id, i) => {
               const plan = SUBSCRIPTION_PLANS[id];
               return (
                 <article key={id} className="plate group flex flex-col">
                   <div className="relative aspect-[16/9] overflow-hidden md:aspect-[4/5]">
-                    <Photo name={PLATE_PHOTOS[i]} alt="" sizes="(min-width:768px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
+                    <Photo name={PLATE_PHOTOS[i]} alt={s.plates.caps[i]} sizes="(min-width:768px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
                     <span className="absolute left-3 top-3 bg-bone px-2 py-1 font-mono text-[0.68rem] uppercase tracking-[0.08em]">
                       {s.plates.plate} {ROMAN[i]}
                     </span>
@@ -82,7 +81,7 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
                     {s.plates.perTree(euro(plan.priceMonthly / plan.treesPerMonth, lang))} · {s.plates.year(plan.treesPerMonth * 12)}
                   </p>
                   <p className="mt-3 flex-1 leading-relaxed text-night/75">{p.plans[id].note}</p>
-                  <button type="button" onClick={() => onOpen({ mode: 'monthly', plan: id })} className={`plate-btn mt-6 ${id === 'bosque_small' ? 'plate-btn-solid' : ''}`}>
+                  <button type="button" onClick={() => onOpen({ mode: 'monthly', plan: id })} aria-label={`${s.plates.choose}: ${p.plans[id].name}, ${euro(plan.priceMonthly, lang)} ${s.plates.perMonth}`} className={`plate-btn mt-6 ${id === 'bosque_small' ? 'plate-btn-solid' : ''}`}>
                     {s.plates.choose}
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </button>
@@ -90,12 +89,11 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
               );
             })}
           </div>
-        ) : (
-          <div id="panel-once" role="tabpanel" aria-labelledby="tab-once" className="grid gap-10 pt-10 md:grid-cols-2 md:gap-6">
+          <div id="panel-once" role="tabpanel" aria-labelledby="tab-once" hidden={tab !== 'once'} className={`${tab === 'once' ? 'grid' : 'hidden'} gap-10 pt-10 md:grid-cols-2 md:gap-6`}>
             {once.map((o, i) => (
               <article key={o.key} className="plate group grid gap-6 sm:grid-cols-[0.9fr_1.1fr]">
                 <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[4/5]">
-                  <Photo name={o.photo} alt="" sizes="(min-width:768px) 22vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
+                  <Photo name={o.photo} alt={o.copy.name} sizes="(min-width:768px) 22vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
                   <span className="absolute left-3 top-3 bg-bone px-2 py-1 font-mono text-[0.68rem] uppercase tracking-[0.08em]">
                     {s.plates.plate} {ROMAN[i]}
                   </span>
@@ -108,7 +106,7 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
                   </p>
                   <p className="mt-3 flex-1 leading-relaxed text-night/75">{o.copy.note}</p>
                   <div className="mt-6 flex flex-col gap-3">
-                    <button type="button" onClick={() => onOpen({ mode: 'once', species: o.species })} className="plate-btn plate-btn-solid">
+                    <button type="button" onClick={() => onOpen({ mode: 'once', species: o.species })} aria-label={`${s.plates.choose}: ${o.copy.name}, ${euro(o.price, lang)}`} className="plate-btn plate-btn-solid">
                       {s.plates.choose}
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </button>
@@ -121,7 +119,6 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
               </article>
             ))}
           </div>
-        )}
 
         <div className="mt-14 border-t border-night pt-6">
           <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em]">{s.plates.incTitle}</p>

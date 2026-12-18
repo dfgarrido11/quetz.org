@@ -15,7 +15,7 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-ink/10 bg-paper-deep/70">
+    <footer className="border-t border-ink/10 bg-paper-deep">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Wordmark />
@@ -48,7 +48,7 @@ export default function SiteFooter() {
         </ul>
       </div>
       <div className="border-t border-ink/10">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-ink-faint sm:px-8">© {year} QUETZ</p>
+        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-ink-soft sm:px-8">© {year} QUETZ</p>
       </div>
     </footer>
   );

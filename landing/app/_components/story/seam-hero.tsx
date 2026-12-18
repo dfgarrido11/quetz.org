@@ -20,7 +20,7 @@ export default function SeamHero({ s, onOpen }: { s: StoryCopy; onOpen: (p: Shee
     <section
       ref={ref}
       aria-labelledby="hero-title"
-      className={`seam-hero relative ${reduced ? 'h-[100svh]' : 'h-[240svh]'}`}
+      className={`seam-hero relative ${reduced ? 'h-[100svh]' : 'h-[180svh]'}`}
       style={{ ['--p' as string]: 0 }}
       data-reduced={reduced || undefined}
     >
@@ -33,11 +33,11 @@ export default function SeamHero({ s, onOpen }: { s: StoryCopy; onOpen: (p: Shee
         <div className="seam-layer seam-green absolute inset-0">
           <Photo name="green" alt={s.hero.capRight} eager className="h-full w-full object-cover" />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,12,9,.6)_0%,rgba(14,12,9,0)_28%,rgba(14,12,9,0)_52%,rgba(14,12,9,.88)_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,12,9,.7)_0%,rgba(14,12,9,.45)_30%,rgba(14,12,9,.35)_50%,rgba(14,12,9,.9)_100%)] sm:bg-[linear-gradient(180deg,rgba(14,12,9,.6)_0%,rgba(14,12,9,0)_28%,rgba(14,12,9,0)_52%,rgba(14,12,9,.88)_100%)]" />
         <div className="grain pointer-events-none absolute inset-0" aria-hidden />
 
         {/* the seam itself */}
-        <div className="seam-line pointer-events-none absolute inset-y-0 w-px bg-bone/90" aria-hidden>
+        <div className="seam-line pointer-events-none absolute inset-y-0 hidden w-px bg-bone/90 sm:block" aria-hidden>
           <span className="absolute left-1/2 top-1/2 hidden h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-bone/80 bg-night/30 text-[0.56rem] uppercase tracking-[0.16em] backdrop-blur-md sm:grid sm:h-[72px] sm:w-[72px] sm:text-[0.62rem]" >
             <span className="seam-knob-label">{s.hero.scroll}</span>
           </span>
@@ -62,7 +62,7 @@ export default function SeamHero({ s, onOpen }: { s: StoryCopy; onOpen: (p: Shee
                   {s.hero.gift}
                 </button>
               </div>
-              <p className="mt-3 text-sm text-bone/70">{s.hero.from}</p>
+              <p className="mt-3 text-sm font-medium text-bone">{s.hero.from}</p>
             </div>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-bone/20 pt-4 text-[0.68rem] uppercase tracking-[0.16em] text-bone/75">

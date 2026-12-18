@@ -37,7 +37,7 @@ export default function HomeClient() {
   return (
     <div className={`story-root ${display.variable} ${body.variable} ${mono.variable}`}>
       <SmoothScroll />
-      <a href="#boden" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-bone focus:px-4 focus:py-2 focus:text-night">
+      <a href="#inhalt" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-bone focus:px-4 focus:py-2 focus:text-night">
         {s.skip}
       </a>
       <StoryHeader onAdopt={() => openSheet({ mode: "monthly" })} />

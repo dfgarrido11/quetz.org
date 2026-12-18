@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import HomeClient from "./_components/HomeClient";
 import JsonLd from "./components/json-ld";
-import { SUBSCRIPTION_PLANS } from "@/lib/plans";
+import { GIFT_PLAN, LOW_COST_TREE_PRICE_EUR, SUBSCRIPTION_PLANS } from "@/lib/plans";
 import { HOME_COPY } from "@/lib/home-copy";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://quetz.org";
@@ -40,9 +40,10 @@ const productJsonLd = {
     "Adoptiere einen Baum in Zacapa, Guatemala. Menschen vor Ort pflanzen und pflegen ihn bezahlt; du bekommst Foto, GPS-Position und Urkunde.",
   image: `${SITE_URL}/og-image.png`,
   brand: { "@type": "Brand", name: "QUETZ" },
-  offers: Object.values(SUBSCRIPTION_PLANS).map((plan) => ({
+  offers: [
+  ...Object.values(SUBSCRIPTION_PLANS).map((plan) => ({
     "@type": "Offer",
-    name: plan.nameDe,
+    name: HOME_COPY.de.pricing.plans[plan.id].name,
     price: plan.priceMonthly.toFixed(2),
     priceCurrency: "EUR",
     availability: "https://schema.org/InStock",
@@ -55,6 +56,18 @@ const productJsonLd = {
       unitCode: "MON",
     },
   })),
+  ...[
+    { name: HOME_COPY.de.pricing.onceLow.name, price: LOW_COST_TREE_PRICE_EUR },
+    { name: HOME_COPY.de.pricing.onceHigh.name, price: GIFT_PLAN.priceOnce },
+  ].map((o) => ({
+    "@type": "Offer",
+    name: o.name,
+    price: o.price.toFixed(2),
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    url: `${SITE_URL}/#preise`,
+  })),
+  ],
 };
 
 /** Mirrors the rendered FAQ so the answers are eligible for rich results. */

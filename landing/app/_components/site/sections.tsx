@@ -317,6 +317,7 @@ export function GiftBand({ c, onOpen }: { c: HomeCopy; onOpen: (p: SheetPreset) 
           </p>
           <h2 className="mt-4 font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] sm:text-5xl">{c.gift.title}</h2>
           <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed text-white/85">{c.gift.lead}</p>
+          <p className="mt-4 max-w-md font-semibold text-white">{c.gift.price}</p>
           <button
             type="button"
             onClick={() => onOpen({ mode: 'once', gift: true })}
