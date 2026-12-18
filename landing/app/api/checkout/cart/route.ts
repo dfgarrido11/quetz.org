@@ -96,8 +96,9 @@ export async function POST(req: NextRequest) {
     const session = await stripe.checkout.sessions.create({
       mode: isSubscription ? "subscription" : "payment",
       line_items: lineItems,
-      success_url: `${process.env.NEXTAUTH_URL}/mi-bosque?cart=success`,
-      cancel_url: `${process.env.NEXTAUTH_URL}/carrito`,
+      // /danke works without an account; /mi-bosque sent guests to the login page.
+      success_url: `${process.env.NEXTAUTH_URL}/danke${hasGift ? "?gift=1" : ""}`,
+      cancel_url: `${process.env.NEXTAUTH_URL}${body.returnTo === "home" ? "/#preise" : "/carrito"}`,
       metadata,
       ...(isSubscription
         ? { subscription_data: quetzSubscriptionData() }

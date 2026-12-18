@@ -261,9 +261,9 @@ export default function JourneyMapSection() {
     <section ref={ref} id="viaje" className={`relative overflow-hidden bg-[#06140f] ${isRTL ? 'rtl' : 'ltr'}`}>
       <canvas ref={canvasRef} className="block h-[70vh] min-h-[420px] w-full" aria-hidden />
       <div className="pointer-events-none absolute inset-x-0 top-0 p-6 text-center sm:p-8">
-        <h2 className="text-3xl font-bold text-white sm:text-4xl">{txt.title}</h2>
+        <h2 className="font-display text-3xl font-medium tracking-tight text-white sm:text-5xl">{txt.title}</h2>
         <p className="mt-2 text-white/80">{txt.sub}</p>
-        <p className="mt-4 font-mono text-4xl font-bold tabular-nums text-amber-300 sm:text-5xl" aria-live="off">
+        <p className="mt-4 font-display text-4xl font-light tabular-nums text-[#E8B54A] sm:text-6xl" aria-live="off">
           {km.toLocaleString(language === 'en' ? 'en-US' : 'de-DE')} {txt.km}
         </p>
       </div>
