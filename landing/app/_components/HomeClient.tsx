@@ -6,7 +6,7 @@ import { HOME_COPY, toHomeLang } from "@/lib/home-copy";
 import { STORY_COPY } from "@/lib/story-copy";
 import SiteFooter from "./site/site-footer";
 import AdoptSheet from "./site/adopt-sheet";
-import { Faq, GiftBand, MoneySplit, type SheetPreset } from "./site/sections";
+import { Faq, GiftBand, type SheetPreset } from "./site/sections";
 import { MobileCta } from "./site/wow";
 import { body, display, mono } from "./story/fonts";
 import { SmoothScroll } from "./story/motion";
@@ -48,7 +48,6 @@ export default function HomeClient() {
         <Route s={s} lang={lang} />
         <Plates c={c} s={s} lang={lang} onOpen={openSheet} />
         <div className="site-root bg-paper text-ink">
-          <MoneySplit c={c} />
           <GiftBand c={c} onOpen={openSheet} />
           <Faq c={c} />
         </div>

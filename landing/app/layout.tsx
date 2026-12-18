@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       'Bäume adoptieren', 'Baum adoptieren Deutschland', 'nachhaltige Geschenke',
       'Aufforstung Guatemala', 'Baum verschenken', 'Firmengeschenk Bäume',
-      'soziale Projekte Guatemala', 'Schule bauen spenden', 'Impact Investing'
+      'soziale Projekte Guatemala', 'Impact Investing'
     ],
     metadataBase: new URL(baseUrl),
     alternates: {

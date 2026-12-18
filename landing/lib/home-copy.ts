@@ -71,7 +71,6 @@ const de = {
     lead: 'So teilen wir den Betrag nach Abzug der Zahlungsgebühren auf. Verbindlich für alle Zahlungen seit August 2026.',
     parts: [
       { p: 45, t: 'Löhne für Pflanzung und Pflege', d: 'Tagelöhne der Menschen in Zacapa, Setzlinge und Material.' },
-      { p: 30, t: 'Schulfonds Zacapa', d: 'Material und lokale Arbeitskräfte für eine Schule im Dorf.' },
       { p: 15, t: 'Plattform und Betrieb', d: 'Website, Zahlungsabwicklung, Urkunden und Kommunikation.' },
       { p: 10, t: 'Nachpflanz-Reserve', d: 'Geht ein Baum ein, pflanzen wir auf unsere Kosten nach.' },
     ],
@@ -191,7 +190,6 @@ const es: Copy = {
     lead: 'Así repartimos el importe después de las comisiones de pago. Vinculante para todos los pagos desde agosto de 2026.',
     parts: [
       { p: 45, t: 'Sueldos de siembra y cuidado', d: 'Jornales de la gente de Zacapa, plántulas y material.' },
-      { p: 30, t: 'Fondo escolar Zacapa', d: 'Material y mano de obra local para una escuela en la aldea.' },
       { p: 15, t: 'Plataforma y gestión', d: 'Web, cobros, certificados y comunicación.' },
       { p: 10, t: 'Reserva de replantación', d: 'Si un árbol se seca, lo replantamos a nuestro cargo.' },
     ],
@@ -309,7 +307,6 @@ const en: Copy = {
     lead: 'This is how we split the amount after payment fees. Binding for every payment since August 2026.',
     parts: [
       { p: 45, t: 'Wages for planting and care', d: 'Day wages for people in Zacapa, seedlings and material.' },
-      { p: 30, t: 'Zacapa school fund', d: 'Material and local labour for a village school.' },
       { p: 15, t: 'Platform and operations', d: 'Website, payments, certificates and communication.' },
       { p: 10, t: 'Replanting reserve', d: 'If a tree dies, we replant it at our own cost.' },
     ],
