@@ -30,7 +30,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
 
   const navItems = [
     { name: t('trees.title'), href: '#arboles' },
-    { name: t('school.title').split('.')[0], href: '#escuela' },
+    { name: 'Zacapa', href: '#agricultores' },
     { name: t('transparency.title'), href: '/transparencia' },
   ];
 
@@ -58,7 +58,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
       <div
         className={`transition-all duration-400 ${
           scrolled
-            ? 'bg-white/96 backdrop-blur-2xl shadow-[0_1px_24px_rgba(0,0,0,0.07)] border-b border-gray-100/80'
+            ? 'bg-white/95 backdrop-blur-2xl shadow-[0_1px_24px_rgba(0,0,0,0.07)] border-b border-gray-100/80'
             : 'bg-gradient-to-b from-black/35 via-black/10 to-transparent'
         }`}
       >
@@ -92,7 +92,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
                 <a
                   key={item?.name ?? ''}
                   href={item?.href ?? '#'}
-                  className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 group ${
+                  className={`relative px-2 xl:px-3 py-2 text-sm font-medium whitespace-nowrap rounded-lg transition-all duration-200 group ${
                     scrolled
                       ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -109,7 +109,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
               {/* For Companies */}
               <Link
                 href="/csr-partner"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-medium rounded-lg transition-all duration-200 ${
                   scrolled
                     ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
                     : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -122,7 +122,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
               {/* Firmengeschenk */}
               <Link
                 href="/firmengeschenk"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-medium rounded-lg transition-all duration-200 ${
                   scrolled
                     ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
                     : 'text-white/90 hover:text-white hover:bg-white/10'
@@ -138,7 +138,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
               {/* Shop */}
               <Link
                 href="/shop"
-                className={`flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-semibold rounded-lg transition-all duration-200 ${
                   scrolled
                     ? 'text-quetz-green hover:bg-green-50/70'
                     : 'text-white hover:bg-white/10'
@@ -187,26 +187,26 @@ export default function Header({ onOpenModal }: HeaderProps) {
               ) : session ? (
                 <Link
                   href="/mi-bosque"
-                  className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-medium rounded-lg transition-all duration-200 ${
                     scrolled
                       ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <Leaf className="w-4 h-4 text-quetz-green" />
-                  {t('header.myForest')}
+                  <span className="hidden 2xl:inline">{t('header.myForest')}</span>
                 </Link>
               ) : (
                 <Link
                   href="/auth/login"
-                  className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-medium rounded-lg transition-all duration-200 ${
                     scrolled
                       ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <User className="w-4 h-4" />
-                  {t('header.enter')}
+                  <User className="w-4 h-4" aria-hidden />
+                  <span className="sr-only 2xl:not-sr-only">{t('header.enter')}</span>
                 </Link>
               )}
 
@@ -215,7 +215,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
                 onClick={() => onOpenModal?.()}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
-                className="ml-2 flex items-center gap-2 bg-quetz-green text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-md shadow-green-900/20 hover:bg-green-700 hover:shadow-lg hover:shadow-green-900/25 transition-all duration-200"
+                className="ml-1 mr-2 flex items-center gap-2 whitespace-nowrap bg-quetz-green text-white px-4 py-2.5 rounded-full text-sm font-bold shadow-md shadow-green-900/20 hover:bg-green-700 hover:shadow-lg hover:shadow-green-900/25 transition-all duration-200"
               >
                 <TreePine className="w-4 h-4" />
                 {t('header.adopt')}
@@ -267,7 +267,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
-            className="md:hidden bg-white/98 backdrop-blur-2xl border-b border-gray-100 shadow-2xl"
+            className="md:hidden bg-white/95 backdrop-blur-2xl border-b border-gray-100 shadow-2xl"
           >
             <div className={`px-5 py-4 space-y-0.5 ${isRTL ? 'text-right' : 'text-left'}`}>
 

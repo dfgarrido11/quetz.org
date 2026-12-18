@@ -65,6 +65,9 @@ function CountUpNumber({ target, isCurrency, inView, language }: CountUpNumberPr
   return <span>{formatNumber(Math.floor(count), language)}</span>;
 }
 
+/** Money tiles stay hidden until the totals are reconciled with Stripe. */
+const SHOW_MONEY = false;
+
 export default function TransparencySection({ stats }: { stats: ImpactStats }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
   const { t, isRTL, language } = useLanguage();
@@ -74,7 +77,10 @@ export default function TransparencySection({ stats }: { stats: ImpactStats }) {
     { id: 'fondo', label: t('transparency.socialFund'), value: stats.socialFund, isCurrency: true, icon: PiggyBank },
     { id: 'arboles', label: t('transparency.treesPlanted'), value: stats.treesPlanted, isCurrency: false, icon: TreePine },
     { id: 'familias', label: t('transparency.familiesHelped'), value: stats.familiesHelped, isCurrency: false, icon: Users },
-  ];
+  ].filter((m) => m.value > 0 && (SHOW_MONEY || !m.isCurrency));
+
+  // Nothing provable to show yet → no section rather than zeros or padded numbers.
+  if (metrics.length === 0) return null;
 
   return (
     <section id="transparencia" className={`relative py-20 sm:py-28 overflow-hidden ${isRTL ? 'rtl' : 'ltr'}`}>

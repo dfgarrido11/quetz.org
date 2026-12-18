@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import Stripe from "stripe";
+import { isQuetzMetadata } from "@/lib/stripe-project";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
@@ -1042,6 +1043,22 @@ export async function POST(req: NextRequest) {
 
     console.log("[webhook] Invoice billing_reason:", billingReason, "subscription:", invoice.subscription);
 
+    // Shared Stripe account: only renewals of Quetz subscriptions are ours.
+    let subscriptionMeta: Record<string, string> | undefined =
+      (invoice as any).subscription_details?.metadata ?? undefined;
+    if (!subscriptionMeta?.project && invoice.subscription) {
+      try {
+        const subId = typeof invoice.subscription === "string" ? invoice.subscription : invoice.subscription.id;
+        subscriptionMeta = (await stripe.subscriptions.retrieve(subId)).metadata;
+      } catch (err: unknown) {
+        console.error("[webhook] Could not load subscription for project check:", err);
+      }
+    }
+    if (!isQuetzMetadata(subscriptionMeta)) {
+      console.log("[webhook] Ignoring invoice of another project");
+      return NextResponse.json({ received: true }, { status: 200 });
+    }
+
     // subscription_create is already handled by checkout.session.completed — skip to avoid double email
     if (billingReason === "subscription_create") {
       console.log("[webhook] Skipping invoice.payment_succeeded with billing_reason=subscription_create (handled by checkout event)");
@@ -1173,6 +1190,13 @@ export async function POST(req: NextRequest) {
   const customerEmail = session.customer_email ?? session.customer_details?.email ?? "";
   const customerName = session.customer_details?.name ?? "";
   const metadata = session.metadata ?? {};
+
+  // Shared Stripe account: only sessions tagged project=quetz are ours
+  // (set by our checkout routes, and on Quetz payment links in the Stripe dashboard).
+  if (!isQuetzMetadata(metadata)) {
+    console.log("[webhook] Ignoring checkout session of another project");
+    return NextResponse.json({ received: true }, { status: 200 });
+  }
 
   console.log("[webhook] Session:", {
     email: customerEmail,

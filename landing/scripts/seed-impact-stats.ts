@@ -15,15 +15,17 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 const IMPACT = {
-  totalIncome: 5420.2,
-  socialFund: 1626.06,
-  treesAdopted: 847,
-  treesPlanted: 847,
-  familiesHelped: 23,
-  co2CapturedKg: 847 * 25,
+  totalIncome: 0,
+  socialFund: 0,
+  // Trees and families are NOT seeded: the site counts planted adoptions from the DB.
+  // Only put a number here that can be proven with photos/receipts.
+  treesAdopted: 0,
+  treesPlanted: 0,
+  familiesHelped: 0,
+  co2CapturedKg: 0,
   // The school fund is the 30% social share, not total income.
-  schoolFunding: 1626.06,
-  schoolProgress: 3.25, // 1626.06 / 50000 * 100
+  schoolFunding: 0,
+  schoolProgress: 0, // only from real, documented payments
 };
 
 const SCHOOL = {
@@ -31,7 +33,7 @@ const SCHOOL = {
   description:
     'Construcción de escuela primaria para 120 niños en Zacapa, Guatemala. Financiada con el fondo social de cada adopción.',
   goalEur: 50000,
-  raisedEur: 1626.06,
+  raisedEur: 0,
   phase: 'terreno',
 };
 

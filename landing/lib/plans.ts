@@ -58,6 +58,17 @@ export const SUBSCRIPTION_PLANS: Record<PlanId, SubscriptionPlan> = {
   },
 };
 
+/** Low-cost species sold as a one-off tree at a reduced price. */
+export const LOW_COST_SPECIES = ["pino", "cipres"] as const;
+export const LOW_COST_TREE_PRICE_EUR = 10;
+
+/** One-off (gift) price in EUR for a species: 10 € for pino/ciprés, otherwise GIFT_PLAN.priceOnce. */
+export function giftPriceFor(species: string | undefined | null): number {
+  return species && (LOW_COST_SPECIES as readonly string[]).includes(species)
+    ? LOW_COST_TREE_PRICE_EUR
+    : GIFT_PLAN.priceOnce;
+}
+
 export const GIFT_PLAN: GiftPlan = {
   id: "gift",
   priceOnce: 25,
@@ -181,3 +192,19 @@ export const ACTIVE_SPECIES = [
 ] as const;
 
 export type Species = (typeof ACTIVE_SPECIES)[number];
+
+/** Plan ids the UI sends today (camelCase) mapped to the canonical PlanId. */
+const PLAN_ALIASES: Record<string, PlanId> = {
+  cafe: "cafe",
+  bosque_small: "bosque_small",
+  bosquePequeno: "bosque_small",
+  bosque_grande: "bosque_grande",
+  bosqueGrande: "bosque_grande",
+};
+
+/** The plan for an id the browser sent, or undefined when it is not a real plan. */
+export function resolvePlan(planId: unknown): SubscriptionPlan | undefined {
+  if (typeof planId !== "string") return undefined;
+  const id = PLAN_ALIASES[planId];
+  return id ? SUBSCRIPTION_PLANS[id] : undefined;
+}

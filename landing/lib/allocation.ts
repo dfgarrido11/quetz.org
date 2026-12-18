@@ -62,8 +62,6 @@ export const FARMER_ECONOMICS = {
     min: Math.min(...careEurPerTreePerYear),
     max: Math.max(...careEurPerTreePerYear),
   },
-  /** Published figure, kept in sync with Stats#familiesHelped. */
-  familiesEmployed: 23,
   /** Price of the one-off tree the per-tree figures above are based on. */
   singleTreePriceEur: GIFT_PLAN.priceOnce,
 } as const;

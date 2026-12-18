@@ -205,9 +205,8 @@ export default function BaumAdoptierenDeutschland() {
         Transparenz endet nicht bei der Urkunde. Auf unserer{" "}
         <A href="/transparencia">Transparenzseite</A> veröffentlichen wir den
         aktuellen Stand: gepflanzte Bäume, beteiligte Familien und Einnahmen.
-        Zum Zeitpunkt der letzten Aktualisierung dieses Artikels waren das 847
-        Bäume, 23 Familien mit bezahlter Arbeit und 5.420,20 Euro Einnahmen.
-        Das sind bewusst kleine Zahlen, weil es die echten sind. Das
+        Dort stehen nur Zahlen, die wir belegen können – jeder adoptierte Baum
+        mit Foto und GPS-Position. Das
         Schulprojekt, für das wir Mittel sammeln, hat ein Zielbudget von 50.000
         Euro. Auch dieser Fortschritt ist öffentlich einsehbar.
       </P>

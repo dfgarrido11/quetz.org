@@ -7,6 +7,8 @@ import Image from 'next/image';
 import { Leaf, Plus, Minus, ShoppingCart, Check } from 'lucide-react';
 import { useLanguage } from '@/lib/language-context';
 import { useCartStore } from '@/lib/cart-store';
+import { giftPriceFor } from '@/lib/plans';
+import { formatCurrency } from '@/lib/translations';
 import dynamic from 'next/dynamic';
 import { metaPixel } from '@/app/components/meta-pixel';
 
@@ -37,15 +39,13 @@ interface TreesSectionProps {
 
 export default function TreesSection({ onSelectTree, isGiftMode = false }: TreesSectionProps) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, language } = useLanguage();
   const shouldReduceMotion = useReducedMotion();
   const addItem = useCartStore((state) => state.addItem);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [addedToCart, setAddedToCart] = useState<Record<string, boolean>>({});
   const [celebrating, setCelebrating] = useState<Record<string, boolean>>({});
 
-  // Base price in EUR
-  const BASE_PRICE = 25;
 
   // Tree data with translation keys
   const trees: Tree[] = [
@@ -58,6 +58,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
     { id: 'naranja', name: t('trees.naranja.name'), description: t('trees.naranja.desc'), image: '/trees/naranja.jpg' },
     { id: 'limon', name: t('trees.limon.name'), description: t('trees.limon.desc'), image: '/trees/limon.jpg' },
     { id: 'pino', name: t('trees.cactus.name'), description: t('trees.cactus.desc'), image: '/trees/pino.jpg' },
+    { id: 'cipres', name: t('trees.cipres.name'), description: t('trees.cipres.desc'), image: '/trees/cipres.jpg' },
   ];
 
   // Impact data for each tree
@@ -71,6 +72,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
     naranja: t('trees.naranja.impact'),
     limon: t('trees.limon.impact'),
     pino: t('trees.cactus.impact'),
+    cipres: t('trees.cipres.impact'),
   };
 
   return (
@@ -128,7 +130,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
                 {/* Price */}
                 <div className={`flex items-center gap-1 mb-2 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
                   <span className="text-sm text-gray-500">{t('trees.priceFrom')}</span>
-                  <span className="text-lg font-bold text-quetz-green">{BASE_PRICE} €</span>
+                  <span className="text-lg font-bold text-quetz-green">{formatCurrency(giftPriceFor(tree.id), language, false)}</span>
                   <span className="text-sm text-gray-500">{t('trees.perTree')}</span>
                 </div>
                 
@@ -160,7 +162,7 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
                 {/* Subtotal */}
                 <div className={`flex items-center justify-between mb-4 py-2 px-3 bg-quetz-green/5 rounded-lg ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <span className="text-sm text-gray-600">{t('trees.subtotal')}</span>
-                  <span className="font-bold text-quetz-green">{((quantities[tree.id] || 1) * BASE_PRICE).toFixed(2)} €</span>
+                  <span className="font-bold text-quetz-green">{formatCurrency((quantities[tree.id] || 1) * giftPriceFor(tree.id), language)}</span>
                 </div>
                 
                 {/* Add to Cart Button */}
@@ -189,14 +191,14 @@ export default function TreesSection({ onSelectTree, isGiftMode = false }: Trees
                           treeName: tree.name,
                           treeImage: tree.image,
                           quantity: qty,
-                          pricePerUnit: BASE_PRICE,
+                          pricePerUnit: giftPriceFor(tree.id),
                           isGift: isGiftMode,
                         });
                         metaPixel.trackAddToCart({
                           content_name: tree.name,
                           content_type: 'product',
                           content_ids: [tree.id],
-                          value: BASE_PRICE * qty,
+                          value: giftPriceFor(tree.id) * qty,
                           currency: 'EUR',
                         });
                         setAddedToCart(prev => ({ ...prev, [tree.id]: true }));

@@ -2,7 +2,10 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
-import { SUBSCRIPTION_PLANS } from "@/lib/plans"
+import { PROJECT_METADATA, quetzPaymentIntentData, quetzSubscriptionData } from "@/lib/stripe-project"
+import { giftPriceFor, resolvePlan } from "@/lib/plans"
+
+const MAX_QTY = 50
 
 export async function POST(req: NextRequest) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
@@ -11,6 +14,9 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
     const { items, recipientName, recipientEmail, occasion, message, senderEmail, language } = body
+    if (!Array.isArray(items) || items.length === 0) {
+      return NextResponse.json({ error: "No items provided" }, { status: 400 })
+    }
 
     // Stripe does NOT allow mixing subscription and one-time items in the same session.
     const subscriptionItems = items.filter((i: any) => i.planId || i.type === 'subscription')
@@ -20,12 +26,19 @@ export async function POST(req: NextRequest) {
     const itemsToProcess = isSubscription ? subscriptionItems : oneTimeItems
     const hasGift = itemsToProcess.some((i: any) => i.isGift === true)
 
-    // Validate allowedSpecies per plan
+    // Validate plan, quantity and allowedSpecies per item
     for (const item of itemsToProcess) {
       const planId = item.planId as string | undefined
       const treeId = item.treeId as string | undefined
+      const quantity = Number(item.quantity ?? 1)
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QTY) {
+        return NextResponse.json({ error: "Invalid quantity" }, { status: 400 })
+      }
+      if (isSubscription && !resolvePlan(planId)) {
+        return NextResponse.json({ error: "Unknown plan" }, { status: 400 })
+      }
       if (planId && treeId) {
-        const plan = SUBSCRIPTION_PLANS[planId as keyof typeof SUBSCRIPTION_PLANS]
+        const plan = resolvePlan(planId)
         if (plan?.allowedSpecies && !plan.allowedSpecies.includes(treeId)) {
           return NextResponse.json(
             { error: `Species '${treeId}' is not allowed for plan '${planId}'. Allowed: ${plan.allowedSpecies.join(", ")}` },
@@ -39,15 +52,19 @@ export async function POST(req: NextRequest) {
       const priceData: any = {
         currency: "eur",
         product_data: { name: item.name || item.planName || item.treeName || "Árbol quetz.org" },
-        unit_amount: Math.round((item.pricePerUnit || item.price || 5) * 100),
+        // Every price is set on the server, never from the price the browser sends:
+        // plans from SUBSCRIPTION_PLANS, one-off trees 10 € pino/ciprés, 25 € the rest.
+        unit_amount: Math.round(
+          (isSubscription ? resolvePlan(item.planId)!.priceMonthly : giftPriceFor(item.treeId)) * 100
+        ),
       }
       if (isSubscription) {
         priceData.recurring = { interval: "month" }
       }
-      return { price_data: priceData, quantity: item.quantity || 1 }
+      return { price_data: priceData, quantity: Number(item.quantity ?? 1) }
     })
 
-    const metadata: Record<string, string> = {}
+    const metadata: Record<string, string> = { ...PROJECT_METADATA }
     if (language) metadata.language = language
 
     // Pass purchase details for webhook DB record creation
@@ -82,6 +99,9 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXTAUTH_URL}/mi-bosque?cart=success`,
       cancel_url: `${process.env.NEXTAUTH_URL}/carrito`,
       metadata,
+      ...(isSubscription
+        ? { subscription_data: quetzSubscriptionData() }
+        : { payment_intent_data: quetzPaymentIntentData() }),
     })
 
     return NextResponse.json({ url: session.url })

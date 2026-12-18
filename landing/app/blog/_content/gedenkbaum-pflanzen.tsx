@@ -172,9 +172,9 @@ export default function GedenkbaumPflanzen() {
       </P>
 
       <Note>
-        <strong>Was wir bisher belegen können:</strong> 847 gepflanzte Bäume,
-        23 Familien mit bezahlter Arbeit und 5.420,20 Euro Einnahmen. Ein Teil
-        davon fließt in ein Schulprojekt mit einem Zielbudget von 50.000 Euro.
+        <strong>Was wir belegen:</strong> Jeder adoptierte Baum bekommt ein
+        Foto und eine GPS-Position. Ein Teil jeder Adoption fließt in ein
+        Schulprojekt mit einem Zielbudget von 50.000 Euro.
         Der laufende Stand steht auf der{" "}
         <A href="/transparencia">Transparenzseite</A>.
       </Note>

@@ -198,11 +198,11 @@ export default function CsrBaumpflanzungUnternehmen() {
 
       <P>
         Wir halten uns an dieselbe Regel, die wir hier empfehlen. Der aktuelle
-        Stand unseres Projekts: 847 gepflanzte Bäume in Zacapa, Guatemala, 23
-        Familien mit bezahlter Arbeit und 5.420,20 Euro Einnahmen. Das
-        Schulprojekt, das wir mitfinanzieren, hat ein Zielbudget von 50.000
-        Euro. Das sind bewusst unspektakuläre Zahlen, aber sie sind
-        nachprüfbar und stehen laufend aktualisiert auf der{" "}
+        Stand unseres Projekts: Unser Team forstet in Zacapa, Guatemala, auf;
+        jeder über quetz.org adoptierte Baum wird mit Foto und GPS-Position
+        dokumentiert. Das Schulprojekt, das wir mitfinanzieren, hat ein
+        Zielbudget von 50.000 Euro. Die belegten Zahlen stehen laufend
+        aktualisiert auf der{" "}
         <A href="/transparencia">Transparenzseite</A>.
       </P>
 
