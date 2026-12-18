@@ -27,13 +27,14 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
 
   return (
     <section id="preise" aria-labelledby="plates-title" className="bg-bone text-night">
-      <div className="mx-auto max-w-[88rem] px-5 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto max-w-[88rem] px-5 py-14 sm:px-10 sm:py-32">
         <div className="grid gap-8 border-b border-night pb-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em]">{s.plates.kicker} · Zacapa, Guatemala</p>
             <h2 id="plates-title" className="mt-4 font-display text-[clamp(2.8rem,7vw,7rem)] font-normal leading-[0.9] tracking-[-0.03em]">
               {s.plates.title}
             </h2>
+            <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-night/80">{tab === 'monthly' ? s.plates.lead : s.plates.onceLead}</p>
           </div>
           <div role="tablist" aria-label={p.eyebrow} className="inline-flex self-start border border-night font-mono text-[0.75rem] uppercase tracking-[0.1em]">
             {(['monthly', 'once'] as const).map((k) => (
@@ -61,7 +62,7 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
               const plan = SUBSCRIPTION_PLANS[id];
               return (
                 <article key={id} className="plate group flex flex-col">
-                  <div className="relative aspect-[4/5] overflow-hidden">
+                  <div className="relative aspect-[16/9] overflow-hidden md:aspect-[4/5]">
                     <Photo name={PLATE_PHOTOS[i]} alt="" sizes="(min-width:768px) 30vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
                     <span className="absolute left-3 top-3 bg-bone px-2 py-1 font-mono text-[0.68rem] uppercase tracking-[0.08em]">
                       {s.plates.plate} {ROMAN[i]}
@@ -77,6 +78,9 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
                     <span className="font-display text-[4.2rem] leading-none tracking-[-0.02em]">{euro(plan.priceMonthly, lang)}</span>
                     <span className="text-night/70">{s.plates.perMonth}</span>
                   </p>
+                  <p className="mt-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-clay">
+                    {s.plates.perTree(euro(plan.priceMonthly / plan.treesPerMonth, lang))} · {s.plates.year(plan.treesPerMonth * 12)}
+                  </p>
                   <p className="mt-3 flex-1 leading-relaxed text-night/75">{p.plans[id].note}</p>
                   <button type="button" onClick={() => onOpen({ mode: 'monthly', plan: id })} className={`plate-btn mt-6 ${id === 'bosque_small' ? 'plate-btn-solid' : ''}`}>
                     {s.plates.choose}
@@ -90,7 +94,7 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
           <div id="panel-once" role="tabpanel" aria-labelledby="tab-once" className="grid gap-10 pt-10 md:grid-cols-2 md:gap-6">
             {once.map((o, i) => (
               <article key={o.key} className="plate group grid gap-6 sm:grid-cols-[0.9fr_1.1fr]">
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[4/5]">
                   <Photo name={o.photo} alt="" sizes="(min-width:768px) 22vw, 100vw" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.05]" />
                   <span className="absolute left-3 top-3 bg-bone px-2 py-1 font-mono text-[0.68rem] uppercase tracking-[0.08em]">
                     {s.plates.plate} {ROMAN[i]}
@@ -119,7 +123,19 @@ export default function Plates({ c, s, lang, onOpen }: { c: HomeCopy; s: StoryCo
           </div>
         )}
 
-        <ul className="mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-night pt-6 font-mono text-[0.75rem] uppercase tracking-[0.08em]">
+        <div className="mt-14 border-t border-night pt-6">
+          <p className="font-mono text-[0.75rem] uppercase tracking-[0.1em]">{s.plates.incTitle}</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {s.plates.inc.map((t) => (
+              <li key={t} className="flex items-start gap-2 leading-snug text-night/85">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-clay" aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-3 border-t border-night pt-6 font-mono text-[0.75rem] uppercase tracking-[0.08em]">
           {p.trust.map((t) => (
             <li key={t} className="flex items-center gap-2">
               <Check className="h-4 w-4 text-clay" aria-hidden />

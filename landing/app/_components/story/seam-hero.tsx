@@ -38,7 +38,7 @@ export default function SeamHero({ s, onOpen }: { s: StoryCopy; onOpen: (p: Shee
 
         {/* the seam itself */}
         <div className="seam-line pointer-events-none absolute inset-y-0 w-px bg-bone/90" aria-hidden>
-          <span className="absolute left-1/2 top-[30%] grid h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-bone/80 bg-night/30 text-[0.56rem] uppercase tracking-[0.16em] backdrop-blur-md sm:top-1/2 sm:h-[72px] sm:w-[72px] sm:text-[0.62rem]" >
+          <span className="absolute left-1/2 top-1/2 hidden h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-bone/80 bg-night/30 text-[0.56rem] uppercase tracking-[0.16em] backdrop-blur-md sm:grid sm:h-[72px] sm:w-[72px] sm:text-[0.62rem]" >
             <span className="seam-knob-label">{s.hero.scroll}</span>
           </span>
         </div>

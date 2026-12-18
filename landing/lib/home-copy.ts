@@ -79,7 +79,7 @@ const de = {
   gift: {
     eyebrow: 'Verschenken',
     title: 'Ein Geschenk, das wächst.',
-    lead: 'Die beschenkte Person bekommt eine E-Mail mit ihrem Code, aktiviert den Baum und sieht ihn mit Foto und GPS.',
+    lead: 'Die beschenkte Person bekommt eine E-Mail mit ihrem Code, aktiviert den Baum und sieht ihn mit Foto und GPS. Die E-Mail kommt direkt nach der Zahlung – auch in letzter Minute.',
     cta: 'Baum verschenken',
     memorial: 'Gedenkbaum für einen geliebten Menschen',
     companies: 'Bäume als Firmengeschenk',
@@ -90,7 +90,7 @@ const de = {
     items: [
       { q: 'Ist das ein Abo?', a: 'Nur wenn du „Jeden Monat“ wählst. Das kannst du jederzeit kündigen. Ein einzelner Baum oder ein Geschenk wird einmal bezahlt.' },
       { q: 'Woher weiß ich, dass mein Baum wirklich existiert?', a: 'Du bekommst eine Urkunde und eine Seite für deinen Baum mit Fotos und GPS-Position. Die Fotos weiter oben stammen aus echten Adoptionen.' },
-      { q: 'Wer pflanzt die Bäume?', a: 'Menschen aus Zacapa. Sie werden für Pflanzung und Pflege bezahlt – das ist der größte Teil jedes Beitrags.' },
+      { q: 'Wer pflanzt die Bäume?', a: 'Menschen aus Zacapa. Sie werden für Pflanzung und Pflege bezahlt.' },
       { q: 'Was passiert, wenn ein Baum eingeht?', a: 'Dann pflanzen wir aus der Reserve nach. Dein Beitrag ändert sich dadurch nicht.' },
       { q: 'Kann ich einen Baum verschenken?', a: 'Ja. Du gibst Name und E-Mail der Person an, sie bekommt eine E-Mail mit einem Code und aktiviert ihren Baum selbst.' },
       { q: 'Gibt es etwas für Unternehmen?', a: 'Ja, Firmengeschenke ab 10 Bäumen und Pakete für Mitarbeitende und Kunden.' },
@@ -198,7 +198,7 @@ const es: Copy = {
   gift: {
     eyebrow: 'Regalar',
     title: 'Un regalo que crece.',
-    lead: 'La persona recibe un email con su código, activa el árbol y lo ve con foto y GPS.',
+    lead: 'La persona recibe un email con su código, activa el árbol y lo ve con foto y GPS. El email sale justo después del pago, también a última hora.',
     cta: 'Regalar un árbol',
     memorial: 'Árbol en memoria de un ser querido',
     companies: 'Árboles como regalo de empresa',
@@ -209,7 +209,7 @@ const es: Copy = {
     items: [
       { q: '¿Es una suscripción?', a: 'Solo si eliges «Cada mes», y la cancelas cuando quieras. Un árbol suelto o un regalo se paga una vez.' },
       { q: '¿Cómo sé que mi árbol existe?', a: 'Recibes un certificado y una página de tu árbol con fotos y posición GPS. Las fotos de arriba son de adopciones reales.' },
-      { q: '¿Quién planta los árboles?', a: 'Gente de Zacapa, a la que se le paga la siembra y el cuidado. Es la mayor parte de cada aportación.' },
+      { q: '¿Quién planta los árboles?', a: 'Gente de Zacapa, a la que se le paga la siembra y el cuidado.' },
       { q: '¿Y si un árbol se seca?', a: 'Lo replantamos con la reserva. Tu aportación no cambia.' },
       { q: '¿Puedo regalar un árbol?', a: 'Sí. Indicas nombre y email de la persona; recibe un código y activa su árbol.' },
       { q: '¿Hay algo para empresas?', a: 'Sí, regalos de empresa desde 10 árboles y paquetes para equipos y clientes.' },
@@ -315,7 +315,7 @@ const en: Copy = {
   gift: {
     eyebrow: 'Gift',
     title: 'A present that grows.',
-    lead: 'The recipient gets an email with their code, activates the tree and sees it with a photo and GPS.',
+    lead: 'The recipient gets an email with their code, activates the tree and sees it with a photo and GPS. The email goes out right after payment, even at the last minute.',
     cta: 'Give a tree',
     memorial: 'A memorial tree for someone you love',
     companies: 'Trees as a corporate gift',
@@ -326,7 +326,7 @@ const en: Copy = {
     items: [
       { q: 'Is this a subscription?', a: 'Only if you choose “Every month”, and you can cancel anytime. A single tree or a gift is paid once.' },
       { q: 'How do I know my tree exists?', a: 'You get a certificate and a page for your tree with photos and its GPS position. The photos above come from real adoptions.' },
-      { q: 'Who plants the trees?', a: 'People from Zacapa, who are paid for planting and care. That is the largest share of every contribution.' },
+      { q: 'Who plants the trees?', a: 'People from Zacapa, who are paid for planting and care.' },
       { q: 'What if a tree dies?', a: 'We replant it from the reserve. Your contribution does not change.' },
       { q: 'Can I give a tree as a gift?', a: 'Yes. Enter the person’s name and email; they get a code and activate their tree.' },
       { q: 'Is there something for companies?', a: 'Yes, corporate gifts from 10 trees and packages for teams and clients.' },

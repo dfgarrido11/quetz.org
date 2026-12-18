@@ -168,6 +168,26 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
       if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
     }
   });
+
+  // The zoom video is ~5 MB on phones: fetch it only when the chapter is
+  // about one screen away, so the first visit does not pay for it.
+  useEffect(() => {
+    const v = videoRef.current;
+    const el = ref.current;
+    if (!v || !el || reduced) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          v.preload = 'auto';
+          v.load();
+          io.disconnect();
+        }
+      },
+      { rootMargin: '120% 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, reduced]);
   const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'de-DE');
 
   return (
@@ -182,7 +202,7 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
             className="absolute inset-0 h-full w-full object-cover"
             muted
             playsInline
-            preload="auto"
+            preload="none"
             poster="/zacapa/zoom-start-desktop.jpg"
             aria-hidden
           >
@@ -202,7 +222,7 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
               {s.ch3.title} <span className="italic text-maize">{s.ch3.title2}</span>
             </h2>
           </div>
-          <p className="text-right text-[0.7rem] uppercase tracking-[0.16em] text-bone/70">
+          <p className="hidden text-right text-[0.7rem] uppercase tracking-[0.16em] text-bone/70 sm:block">
             {s.ch3.clock}
             <span className="mt-1 block font-display text-4xl normal-case tracking-normal text-bone">
               <ZacapaTime />
