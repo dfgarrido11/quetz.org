@@ -158,26 +158,39 @@ function ZacapaTime() {
 export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
   const reduced = useReducedMotion();
   const [km, setKm] = useState(KM);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const ref = useStickyProgress<HTMLElement>((p) => {
-    if (!reduced) setKm(Math.round(KM * Math.min(1, p / 0.8)));
+    if (reduced) return;
+    setKm(Math.round(KM * Math.min(1, p / 0.85)));
+    const v = videoRef.current;
+    if (v && v.duration) {
+      const t = Math.min(v.duration - 0.05, p * v.duration);
+      if (Math.abs(v.currentTime - t) > 0.03) v.currentTime = t;
+    }
   });
   const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'de-DE');
 
   return (
-    <section ref={ref} aria-labelledby="ch3" className={`route relative bg-forest text-bone ${reduced ? '' : 'h-[200svh]'}`} style={{ ['--p' as string]: reduced ? 1 : 0 }}>
-      <div className={`${reduced ? '' : 'sticky top-0 h-[100svh]'} flex flex-col justify-between overflow-hidden px-5 py-24 sm:px-10 sm:py-28`}>
-        <svg className="topo pointer-events-none absolute inset-0 h-full w-full opacity-[0.22]" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden>
-          <g fill="none" stroke="#d9cba3" strokeWidth="1">
-            {Array.from({ length: 24 }, (_, i) => {
-              let d = `M0 ${40 + i * 38}`;
-              for (let x = 0; x <= 1440; x += 40) {
-                const y = 40 + i * 38 + Math.sin(x / 180 + i * 0.7) * 22 + Math.sin(x / 63 + i) * 6;
-                d += ` L${x} ${y.toFixed(1)}`;
-              }
-              return <path key={i} d={d} />;
-            })}
-          </g>
-        </svg>
+    <section ref={ref} aria-labelledby="ch3" className={`route relative bg-night text-bone ${reduced ? '' : 'h-[360svh]'}`} style={{ ['--p' as string]: reduced ? 1 : 0 }}>
+      <div className={`${reduced ? 'relative min-h-[100svh]' : 'sticky top-0 h-[100svh]'} flex flex-col justify-between overflow-hidden px-5 py-24 sm:px-10 sm:py-28`}>
+        {reduced ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/zacapa/zoom-end-desktop.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 h-full w-full object-cover"
+            muted
+            playsInline
+            preload="auto"
+            poster="/zacapa/zoom-start-desktop.jpg"
+            aria-hidden
+          >
+            <source src="/zacapa/zoom-mobile.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)" />
+            <source src="/zacapa/zoom-desktop.mp4" type="video/mp4" />
+          </video>
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(14,12,9,.75)_0%,rgba(14,12,9,0)_32%,rgba(14,12,9,0)_60%,rgba(14,12,9,.85)_100%)]" aria-hidden />
 
         <div className="relative z-10 flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -197,18 +210,11 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
           </p>
         </div>
 
-        <p className="route-word pointer-events-none relative z-10 select-none text-center font-black uppercase leading-[0.8]" aria-hidden>
-          Zacapa
-        </p>
-
         <div className="relative z-10">
-          <svg className="route-arc h-24 w-full sm:h-32" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden>
-            <path d="M8 112 Q500 -70 992 112" fill="none" stroke="rgba(239,228,200,.25)" strokeWidth="1.5" strokeDasharray="4 8" vectorEffect="non-scaling-stroke" />
-            <path className="route-draw" d="M8 112 Q500 -70 992 112" fill="none" stroke="#E8B54A" strokeWidth="2.5" pathLength={1} vectorEffect="non-scaling-stroke" />
-            <circle cx="8" cy="112" r="6" fill="#efe4c8" />
-            <circle className="route-dot" cx="992" cy="112" r="8" fill="#E8B54A" />
-          </svg>
-          <div className="mt-2 flex items-end justify-between gap-6 text-[0.7rem] uppercase tracking-[0.16em]">
+          <div className="h-px w-full bg-bone/20">
+            <div className="h-px origin-left bg-maize" style={{ transform: 'scaleX(min(1, calc(var(--p) / .85)))' }} />
+          </div>
+          <div className="mt-4 flex items-end justify-between gap-6 text-[0.7rem] uppercase tracking-[0.16em]">
             <span>
               ● {s.ch3.from}
               <br />
@@ -224,7 +230,8 @@ export function Route({ s, lang }: { s: StoryCopy; lang: string }) {
               <span className="text-bone/60">14.9° N · 89.5° W</span>
             </span>
           </div>
-          <p className="mx-auto mt-8 max-w-[34rem] text-center text-base leading-relaxed text-bone/80">{s.ch3.body}</p>
+          <p className="mx-auto mt-6 max-w-[34rem] text-center text-base leading-relaxed text-bone/85">{s.ch3.body}</p>
+          <p className="mt-4 text-center text-[0.6rem] uppercase tracking-[0.14em] text-bone/45">{s.ch3.credit}</p>
         </div>
       </div>
     </section>

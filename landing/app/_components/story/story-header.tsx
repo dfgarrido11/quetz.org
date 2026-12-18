@@ -77,7 +77,7 @@ export default function StoryHeader({ onAdopt }: { onAdopt: () => void }) {
     >
       <div className="mx-auto flex h-16 items-center justify-between gap-6 px-5 sm:h-20 sm:px-10">
         <Link href="/" className="block" aria-label="Quetz – Startseite">
-          <Logo className="h-9 w-auto sm:h-11" label="quetz" />
+          <Logo className="h-12 sm:h-14" />
         </Link>
         <nav aria-label="Hauptnavigation" className="hidden items-center gap-9 text-[0.8rem] uppercase tracking-[0.12em] lg:flex">
           {links.map((l) => (

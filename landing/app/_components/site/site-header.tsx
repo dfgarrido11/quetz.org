@@ -38,7 +38,7 @@ export function LanguageSwitch({ className = '' }: { className?: string }) {
 export function Wordmark() {
   return (
     <Link href="/" className="flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-clay" aria-label="QUETZ – Startseite">
-      <Logo tone="light" className="h-9 w-auto" />
+      <Logo tone="light" className="h-12" />
     </Link>
   );
 }
