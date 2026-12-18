@@ -2,6 +2,10 @@ export const dynamic = "force-dynamic";
 
 import Stripe from "stripe";
 import { isQuetzMetadata } from "@/lib/stripe-project";
+import { firstName, notifyTeam } from "@/lib/team-notify";
+import { sendFarewell } from "@/lib/story-emails-later";
+import { toLang } from "@/lib/story-emails";
+import { fulfilCheckout, fulfilRenewal } from "@/lib/fulfil";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
@@ -1036,6 +1040,25 @@ export async function POST(req: NextRequest) {
 
   console.log("[webhook] Event verified:", event.type, "id:", event.id);
 
+  // ── subscription cancelled / changed — keep our Subscription status true ──
+  if (event.type === "customer.subscription.deleted" || event.type === "customer.subscription.updated") {
+    const sub = event.data.object as Stripe.Subscription;
+    if (!isQuetzMetadata(sub.metadata as Record<string, string>)) return NextResponse.json({ received: true }, { status: 200 });
+    const status = event.type === "customer.subscription.deleted" ? "cancelled"
+      : sub.cancel_at_period_end ? "cancelling"
+      : sub.status === "active" || sub.status === "trialing" ? "active"
+      : sub.status;
+    try {
+      const r = await prisma.subscription.updateMany({ where: { stripeSubscriptionId: sub.id }, data: { status } });
+      console.log("[webhook] subscription status", { sub: sub.id, status, rows: r.count });
+      if (status === "cancelled") await farewell(sub);
+      return NextResponse.json({ received: true }, { status: 200 });
+    } catch (err: unknown) {
+      console.error("[webhook] subscription status failed", err);
+      return NextResponse.json({ error: "status update failed" }, { status: 500 });
+    }
+  }
+
   // ── invoice.payment_succeeded — subscription renewals ────────────────────
   if (event.type === "invoice.payment_succeeded") {
     const invoice = event.data.object as Stripe.Invoice;
@@ -1059,6 +1082,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true }, { status: 200 });
     }
 
+    // Story flow (Dec 2026): every Quetz renewal becomes N real trees, idempotent per invoice.
+    // subscription_create is skipped there too (the checkout event already created the first trees).
+    try {
+      const r = await fulfilRenewal(invoice, subscriptionMeta ?? {});
+      console.log("[webhook] renewal fulfilled", { invoice: invoice.id, created: r.created, duplicate: r.duplicate, kind: r.kind });
+      if (r.created > 0) {
+        await sendTelegramNotification(invoice.customer_name ?? "", invoice.customer_email ?? "", "Renovación mensual", (invoice.amount_paid ?? 0) / 100, invoice.currency ?? "eur");
+      }
+      return NextResponse.json({ received: true }, { status: 200 });
+    } catch (err: unknown) {
+      console.error("[webhook] renewal fulfilment failed", err);
+      return NextResponse.json({ error: "fulfilment failed" }, { status: 500 });
+    }
+
+    // (legacy path below is no longer reached; kept until the story flow has run in production)
     // subscription_create is already handled by checkout.session.completed — skip to avoid double email
     if (billingReason === "subscription_create") {
       console.log("[webhook] Skipping invoice.payment_succeeded with billing_reason=subscription_create (handled by checkout event)");
@@ -1197,6 +1235,24 @@ export async function POST(req: NextRequest) {
     console.log("[webhook] Ignoring checkout session of another project");
     return NextResponse.json({ received: true }, { status: 200 });
   }
+
+  // Story flow (Dec 2026): checkouts from the home page create real trees / gifts.
+  if (metadata.flow === "story") {
+    try {
+      const r = await fulfilCheckout(stripe, session);
+      console.log("[webhook] checkout fulfilled", { session: session.id, kind: r.kind, created: r.created, duplicate: r.duplicate });
+      if (!r.duplicate) {
+        await sendTelegramNotification(customerName, customerEmail, (metadata.planName as string) || r.kind, session.amount_total != null ? session.amount_total / 100 : 0, session.currency ?? "eur");
+      }
+      return NextResponse.json({ received: true }, { status: 200 });
+    } catch (err: unknown) {
+      console.error("[webhook] checkout fulfilment failed", err);
+      return NextResponse.json({ error: "fulfilment failed" }, { status: 500 });
+    }
+  }
+
+  // Older paths (payment links, legacy checkouts) also go to the planting team.
+  await notifyLegacyCheckout(stripe, session);
 
   console.log("[webhook] Session:", {
     email: customerEmail,
@@ -1774,4 +1830,49 @@ export async function POST(req: NextRequest) {
 
   console.log("[webhook] Done — returning 200");
   return NextResponse.json({ received: true }, { status: 200 });
+}
+
+/** Payment links and older checkouts: tell the planting team. Only species, count, first name, dedication. */
+async function notifyLegacyCheckout(stripe: Stripe, session: Stripe.Checkout.Session): Promise<void> {
+  try {
+    const md = session.metadata ?? {};
+    let quantity = Math.max(1, Number(md.quantity) || 0);
+    if (!md.quantity) {
+      const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 20 }).catch(() => null);
+      quantity = Math.max(1, items?.data.reduce((n, li) => n + (li.quantity ?? 1), 0) ?? 1);
+    }
+    // Payment links may ask for a name and a dedication as custom fields.
+    const fields = (session as unknown as { custom_fields?: { key: string; text?: { value?: string | null } | null }[] }).custom_fields ?? [];
+    const field = (re: RegExp) => fields.find((f) => re.test(f.key))?.text?.value ?? null;
+    const dedication = md.message || field(/dedic|widmung|message|mensaje|nachricht/i);
+    const forName = md.recipientName || field(/name|nombre|para|fuer|für|recipient/i) || session.customer_details?.name || null;
+    await notifyTeam({
+      kind: md.isGift === "true" ? "gift" : session.mode === "subscription" ? "subscription" : "one-off",
+      quantity,
+      species: Array.from({ length: quantity }, () => (md.treeId as string) || null),
+      forName: firstName(forName),
+      dedication: dedication || null,
+      ref: session.id,
+    });
+  } catch (e: unknown) {
+    console.error("[webhook] team notice failed", e);
+  }
+}
+
+/** Goodbye email when a Quetz subscription ends. Once per subscription. */
+async function farewell(sub: Stripe.Subscription): Promise<void> {
+  try {
+    const row = await prisma.subscription.findUnique({ where: { stripeSubscriptionId: sub.id }, include: { user: { select: { id: true, email: true } } } });
+    const to = row?.user?.email;
+    if (!row || !to) return;
+    try {
+      await prisma.emailLog.create({ data: { kind: "farewell", ref: sub.id, to } });
+    } catch {
+      return; // already sent
+    }
+    const trees = await prisma.adoption.count({ where: { userId: row.userId, status: { not: "cancelled" } } });
+    await sendFarewell({ to, lang: toLang((sub.metadata as Record<string, string>)?.language), trees });
+  } catch (e: unknown) {
+    console.error("[webhook] farewell email failed", e);
+  }
 }

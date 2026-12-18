@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       return { price_data: priceData, quantity: Number(item.quantity ?? 1) }
     })
 
-    const metadata: Record<string, string> = { ...PROJECT_METADATA }
+    const metadata: Record<string, string> = { ...PROJECT_METADATA, flow: "story" }
     if (language) metadata.language = language
 
     // Pass purchase details for webhook DB record creation
@@ -96,11 +96,12 @@ export async function POST(req: NextRequest) {
     const session = await stripe.checkout.sessions.create({
       mode: isSubscription ? "subscription" : "payment",
       line_items: lineItems,
-      success_url: `${process.env.NEXTAUTH_URL}/mi-bosque?cart=success`,
-      cancel_url: `${process.env.NEXTAUTH_URL}/carrito`,
+      // /danke works without an account; /mi-bosque sent guests to the login page.
+      success_url: `${process.env.NEXTAUTH_URL}/danke?session_id={CHECKOUT_SESSION_ID}${hasGift ? "&gift=1" : ""}${["de", "es", "en"].includes(String(language)) ? `&lang=${language}` : ""}`,
+      cancel_url: `${process.env.NEXTAUTH_URL}${body.returnTo === "home" ? "/#preise" : "/carrito"}`,
       metadata,
       ...(isSubscription
-        ? { subscription_data: quetzSubscriptionData() }
+        ? { subscription_data: { metadata: { ...quetzSubscriptionData().metadata, flow: "story", planId: String(firstItem?.planId ?? ""), quantity: metadata.quantity ?? "1", ...(language ? { language: String(language) } : {}) } } }
         : { payment_intent_data: quetzPaymentIntentData() }),
     })
 

@@ -65,10 +65,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Initialize language on mount
   useEffect(() => {
-    // Priority: 1. Cookie, 2. Browser preference, 3. Default (es)
+    // Priority: 0. ?lang= in the URL (links in our emails), 1. Cookie, 2. Browser preference, 3. Default
+    const urlLang = new URLSearchParams(window.location.search).get('lang') as Language | null;
     const savedLang = getCookie('quetz_lang') as Language | null;
-    
-    if (savedLang && languages.some(l => l.code === savedLang)) {
+
+    if (urlLang && languages.some(l => l.code === urlLang)) {
+      setLanguageState(urlLang);
+      setCookie('quetz_lang', urlLang);
+    } else if (savedLang && languages.some(l => l.code === savedLang)) {
       setLanguageState(savedLang);
     } else {
       const detectedLang = detectBrowserLanguage();

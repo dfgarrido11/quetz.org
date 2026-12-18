@@ -2,7 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { TreePine, Leaf, ChevronRight, ChevronDown, MapPin, FileText, Heart, Users, Camera } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import Header from "../components/header";
 
 /* ─── Images (same CDN as /firmengeschenk) ─── */
 const IMAGES = {
@@ -74,36 +76,11 @@ export default function GedenkbaumPage() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   NAVIGATION
+   NAVIGATION — the same header as the rest of quetz.org
    ═══════════════════════════════════════════════════════ */
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "bg-[#081C15]/95 backdrop-blur-xl shadow-[0_2px_20px_rgba(0,0,0,0.3)] border-b border-[#52B788]/10" : "bg-gradient-to-b from-black/40 to-transparent"}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-[72px]">
-        <a href="/" className="flex items-center gap-2.5 group">
-          <div className={`flex items-center gap-2 transition-all duration-300 ${scrolled ? "" : "bg-white/10 backdrop-blur-sm rounded-xl px-3 py-1.5"}`}>
-            <Leaf className="w-6 h-6 text-[#52B788] group-hover:scale-110 transition-transform" />
-            <span className="font-[Montserrat] font-bold text-lg text-white tracking-tight">quetz.org</span>
-          </div>
-        </a>
-
-        <a href={STRIPE_LINK} target="_blank" rel="noopener noreferrer">
-          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-[Montserrat] font-bold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-[#52B788]/20 hover:shadow-xl hover:shadow-[#52B788]/30 transition-all">
-            Gedenkbaum pflanzen lassen
-            <ChevronRight className="ml-1 w-4 h-4" />
-          </Button>
-        </a>
-      </div>
-    </nav>
-  );
+  const router = useRouter();
+  return <Header onOpenModal={() => router.push("/#planes")} />;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -120,10 +97,10 @@ function HeroSection() {
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-24 pb-16">
         <div className="inline-flex items-center gap-2 bg-[#52B788]/15 border border-[#52B788]/30 rounded-full px-4 py-1.5 mb-8">
           <Heart className="w-4 h-4 text-[#52B788]" />
-          <span className="text-[#52B788] text-sm font-semibold font-[Montserrat]">Ein Andenken mit Leben</span>
+          <span className="text-[#52B788] text-sm font-semibold">Ein Andenken mit Leben</span>
         </div>
 
-        <h1 className="font-[Montserrat] font-black text-4xl sm:text-5xl md:text-7xl text-white leading-[1.1] mb-6">
+        <h1 className="font-black text-4xl sm:text-5xl md:text-7xl text-white leading-[1.1] mb-6">
           Ein Baum, der weiterlebt. Ein Andenken, das wächst.
         </h1>
 
@@ -132,7 +109,7 @@ function HeroSection() {
         </p>
 
         <a href={STRIPE_LINK} target="_blank" rel="noopener noreferrer">
-          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-[Montserrat] font-bold text-base sm:text-lg px-8 sm:px-10 py-4 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl hover:shadow-[#52B788]/30 hover:scale-105 transition-all duration-300">
+          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-bold text-base sm:text-lg px-8 sm:px-10 py-4 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl hover:shadow-[#52B788]/30 hover:scale-105 transition-all duration-300">
             Gedenkbaum pflanzen lassen · {PRICE}
             <ChevronRight className="ml-2 w-5 h-5" />
           </Button>
@@ -181,15 +158,15 @@ function HowItWorksSection() {
     <section className="relative py-24 md:py-32 bg-[#2D6A4F]" id="ablauf">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <p className="text-[#B7E4C7] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">So funktioniert es</p>
-          <h2 className="font-[Montserrat] font-800 text-3xl md:text-4xl text-white">In drei Schritten zu einem lebendigen Andenken</h2>
+          <p className="text-[#B7E4C7] font-semibold text-sm tracking-[0.15em] uppercase mb-4">So funktioniert es</p>
+          <h2 className="font-extrabold text-3xl md:text-4xl text-white">In drei Schritten zu einem lebendigen Andenken</h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {steps.map((step, i) => (
             <div key={i} className="relative">
-              <span className="font-[Montserrat] font-900 text-6xl text-[#52B788]/20">{step.num}</span>
-              <h3 className="font-[Montserrat] font-bold text-lg text-white mt-2 mb-2">{step.title}</h3>
+              <span className="font-black text-6xl text-[#52B788]/20">{step.num}</span>
+              <h3 className="font-bold text-lg text-white mt-2 mb-2">{step.title}</h3>
               <p className="text-[#B7E4C7]/70 text-sm leading-relaxed">{step.text}</p>
               {i < 2 && (
                 <div className="hidden md:block absolute top-8 -right-4 w-8">
@@ -217,8 +194,8 @@ function DifferentiatorSection() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="max-w-xl">
-            <p className="text-[#52B788] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Der Unterschied</p>
-            <h2 className="font-[Montserrat] font-800 text-3xl md:text-5xl text-white leading-tight mb-6">
+            <p className="text-[#52B788] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Der Unterschied</p>
+            <h2 className="font-extrabold text-3xl md:text-5xl text-white leading-tight mb-6">
               Ein echter, einzelner Baum. Mit Foto und exakten GPS-Koordinaten.
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-8">
@@ -254,8 +231,8 @@ function UrkundeSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="text-[#E9C46A] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Die Urkunde</p>
-            <h2 className="font-[Montserrat] font-800 text-3xl md:text-4xl text-white leading-tight mb-6">
+            <p className="text-[#E9C46A] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Die Urkunde</p>
+            <h2 className="font-extrabold text-3xl md:text-4xl text-white leading-tight mb-6">
               Ein würdevolles Dokument der Erinnerung.
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-6">
@@ -270,9 +247,9 @@ function UrkundeSection() {
           <div className="bg-[#FDFBF5] rounded-2xl p-8 sm:p-10 shadow-2xl text-[#1B4332] max-w-md mx-auto w-full">
             <div className="border-2 border-[#1B4332]/20 rounded-xl p-6 sm:p-8 text-center">
               <Leaf className="w-8 h-8 text-[#2D6A4F] mx-auto mb-3" />
-              <p className="font-[Montserrat] font-bold text-xs tracking-[0.2em] uppercase text-[#2D6A4F] mb-4">Gedenkurkunde</p>
+              <p className="font-bold text-xs tracking-[0.2em] uppercase text-[#2D6A4F] mb-4">Gedenkurkunde</p>
               <p className="text-sm text-[#1B4332]/60 mb-1">In liebevoller Erinnerung an</p>
-              <p className="font-[Montserrat] font-bold text-2xl mb-4">Maria Schmidt</p>
+              <p className="font-bold text-2xl mb-4">Maria Schmidt</p>
               <div className="h-px bg-[#1B4332]/15 my-4" />
               <div className="space-y-2 text-sm text-left">
                 <div className="flex justify-between">
@@ -316,15 +293,12 @@ function ImpactSection() {
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="ml-auto max-w-xl">
-            <p className="text-[#52B788] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Doppelte Wirkung</p>
-            <h2 className="font-[Montserrat] font-800 text-3xl md:text-4xl text-white leading-tight mb-6">
+            <p className="text-[#52B788] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Doppelte Wirkung</p>
+            <h2 className="font-extrabold text-3xl md:text-4xl text-white leading-tight mb-6">
               Ein Andenken, das Gutes bewirkt.
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-6">
-              Ihr Gedenkbaum schafft Arbeit für lokale Familien in Zacapa, die ihn pflanzen und über Jahre pflegen. Er wächst, spendet Schatten und trägt zur CO2-Bindung bei.
-            </p>
-            <p className="text-white/70 text-lg leading-relaxed">
-              Und er bewirkt noch mehr: 30% der Nettoeinnahmen fließen in den Bau einer Schule für 120 Kinder in Zacapa. So wird aus einem Abschied ein Anfang.
+              Ihr Gedenkbaum schafft Arbeit für lokale Familien in Zacapa, die ihn pflanzen und über Jahre pflegen. Er wächst und spendet über Jahre Schatten.
             </p>
           </div>
         </div>
@@ -340,8 +314,8 @@ function KranzSection() {
   return (
     <section className="relative py-24 md:py-32 bg-[#1B4332]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <p className="text-[#E9C46A] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Spende statt Kranz</p>
-        <h2 className="font-[Montserrat] font-800 text-3xl md:text-4xl text-white leading-tight mb-6">
+        <p className="text-[#E9C46A] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Spende statt Kranz</p>
+        <h2 className="font-extrabold text-3xl md:text-4xl text-white leading-tight mb-6">
           Blumen verwelken. Ein Baum wächst über Jahrzehnte.
         </h2>
         <p className="text-[#B7E4C7]/70 text-lg leading-relaxed max-w-2xl mx-auto mb-10">
@@ -355,7 +329,7 @@ function KranzSection() {
           ))}
         </div>
         <a href={STRIPE_LINK} target="_blank" rel="noopener noreferrer">
-          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-[Montserrat] font-bold text-base px-8 py-3.5 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl transition-all">
+          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-bold text-base px-8 py-3.5 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl transition-all">
             Gedenkbaum pflanzen lassen · {PRICE}
             <ChevronRight className="ml-2 w-5 h-5" />
           </Button>
@@ -375,7 +349,7 @@ function FAQSection() {
     <section className="relative py-24 md:py-32 bg-[#0D2818]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="text-[#52B788] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Häufige Fragen</p>
+          <p className="text-[#52B788] font-semibold text-sm tracking-[0.15em] uppercase mb-4">Häufige Fragen</p>
         </div>
 
         <div className="space-y-3">
@@ -385,7 +359,7 @@ function FAQSection() {
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between px-6 py-5 text-left"
               >
-                <span className="font-[Montserrat] font-semibold text-white text-sm sm:text-base pr-4">{faq.q}</span>
+                <span className="font-semibold text-white text-sm sm:text-base pr-4">{faq.q}</span>
                 <ChevronDown className={`w-5 h-5 text-[#52B788] shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-180" : ""}`} />
               </button>
               {openIndex === i && (
@@ -408,14 +382,14 @@ function FinalCTASection() {
   return (
     <section className="relative py-24 md:py-32 bg-[#1B4332]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="font-[Montserrat] font-800 text-3xl md:text-5xl text-white leading-tight mb-6">
+        <h2 className="font-extrabold text-3xl md:text-5xl text-white leading-tight mb-6">
           Manche Erinnerungen verdienen Wurzeln.
         </h2>
         <p className="text-[#B7E4C7]/70 text-lg mb-10">
           Pflanzen Sie heute einen Gedenkbaum. Ihre persönliche Urkunde erhalten Sie per E-Mail.
         </p>
         <a href={STRIPE_LINK} target="_blank" rel="noopener noreferrer">
-          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-[Montserrat] font-bold text-lg px-10 py-4 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl hover:shadow-[#52B788]/30 hover:scale-105 transition-all duration-300">
+          <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-bold text-lg px-10 py-4 rounded-full shadow-xl shadow-[#52B788]/25 hover:shadow-2xl hover:shadow-[#52B788]/30 hover:scale-105 transition-all duration-300">
             Gedenkbaum pflanzen lassen · {PRICE}
             <ChevronRight className="ml-2 w-5 h-5" />
           </Button>
@@ -461,7 +435,7 @@ function StickyBar() {
     <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-[#081C15]/95 backdrop-blur-xl border-t border-[#52B788]/20 px-4 py-3 flex items-center justify-between">
       <span className="text-white/70 text-xs font-medium">Gedenkbaum · {PRICE}</span>
       <a href={STRIPE_LINK} target="_blank" rel="noopener noreferrer">
-        <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-[Montserrat] font-bold text-sm px-5 py-2 rounded-full">
+        <Button className="bg-[#52B788] hover:bg-[#40916C] text-white font-bold text-sm px-5 py-2 rounded-full">
           Jetzt pflanzen lassen
         </Button>
       </a>

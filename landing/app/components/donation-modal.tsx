@@ -248,7 +248,7 @@ export default function DonationModal({ isOpen, onClose }: DonationModalProps) {
 
               {status !== 'authenticated' && (
                 <p className="text-center text-sm text-gray-500 mt-3">
-                  {t('auth.noAccount')} <a href="/auth/registro" className="text-quetz-red hover:underline">{t('auth.registerHere')}</a>
+                  {t('auth.noAccount')} <a href="/auth/login" className="text-quetz-red hover:underline">{t('auth.registerHere')}</a>
                 </p>
               )}
             </div>

@@ -1,8 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Cookie, X, Settings, Check } from 'lucide-react';
 import Link from 'next/link';
 import {
   CONSENT_REOPEN_EVENT,
@@ -11,8 +9,52 @@ import {
   writeConsent,
   type ConsentSettings,
 } from '@/lib/consent';
+import { useLanguage } from '@/lib/language-context';
+import { toHomeLang, type HomeLang } from '@/lib/home-copy';
+
+const TEXT: Record<HomeLang, {
+  title: string; body: string; more: string; all: string; necessary: string; settings: string;
+  save: string; nec: string; necD: string; ana: string; anaD: string; mkt: string; mktD: string; back: string;
+}> = {
+  de: {
+    title: 'Cookies', body: 'Wir nutzen nur notwendige Cookies. Statistik und Werbung laden erst, wenn du zustimmst.', more: 'Datenschutz',
+    all: 'Alle erlauben', necessary: 'Nur notwendige', settings: 'Auswählen', save: 'Auswahl speichern',
+    nec: 'Notwendig', necD: 'Sprache, Login, Zahlung. Immer aktiv.', ana: 'Statistik', anaD: 'Google Analytics, um die Seite zu verbessern.',
+    mkt: 'Marketing', mktD: 'Meta-Pixel für Werbung auf Facebook und Instagram.', back: 'Zurück',
+  },
+  es: {
+    title: 'Cookies', body: 'Solo usamos cookies necesarias. Estadística y publicidad se cargan solo si aceptas.', more: 'Privacidad',
+    all: 'Permitir todas', necessary: 'Solo necesarias', settings: 'Elegir', save: 'Guardar selección',
+    nec: 'Necesarias', necD: 'Idioma, acceso, pago. Siempre activas.', ana: 'Estadística', anaD: 'Google Analytics, para mejorar la web.',
+    mkt: 'Marketing', mktD: 'Píxel de Meta para anuncios en Facebook e Instagram.', back: 'Atrás',
+  },
+  en: {
+    title: 'Cookies', body: 'We only use necessary cookies. Statistics and advertising load only if you agree.', more: 'Privacy',
+    all: 'Allow all', necessary: 'Necessary only', settings: 'Choose', save: 'Save choice',
+    nec: 'Necessary', necD: 'Language, login, payment. Always on.', ana: 'Statistics', anaD: 'Google Analytics, to improve the site.',
+    mkt: 'Marketing', mktD: 'Meta Pixel for ads on Facebook and Instagram.', back: 'Back',
+  },
+};
+
+function Toggle({ on, onClick, label, disabled }: { on: boolean; onClick?: () => void; label: string; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A24] ${on ? 'bg-[#2F5D3A]' : 'bg-[#10261C]/20'} disabled:opacity-70`}
+    >
+      <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+    </button>
+  );
+}
 
 export default function CookieBanner() {
+  const { language } = useLanguage();
+  const t = TEXT[toHomeLang(language)];
   const [showBanner, setShowBanner] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [consent, setConsent] = useState<ConsentSettings>(DENIED_CONSENT);
@@ -22,7 +64,7 @@ export default function CookieBanner() {
     if (saved) {
       setConsent(saved);
     } else {
-      const timer = setTimeout(() => setShowBanner(true), 1500);
+      const timer = setTimeout(() => setShowBanner(true), 1200);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -48,146 +90,57 @@ export default function CookieBanner() {
     writeConsent(settings);
   };
 
-  const acceptAll = () => {
-    saveConsent({ necessary: true, analytics: true, marketing: true });
-  };
-
-  const acceptNecessary = () => {
-    saveConsent({ necessary: true, analytics: false, marketing: false });
-  };
-
-  const saveCustom = () => {
-    saveConsent(consent);
-  };
-
   if (!showBanner) return null;
 
+  const btn = 'min-h-[40px] rounded-full px-4 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B85A24]';
+
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 100, opacity: 0 }}
-        className="fixed bottom-0 left-0 right-0 z-[200] p-4"
-      >
-        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
-          {!showSettings ? (
-            <div className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-quetz-green/10 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Cookie className="w-6 h-6 text-quetz-green" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                    Wir respektieren Ihre Privatsphäre
-                  </h3>
-                  <p className="text-gray-600 text-sm mb-4">
-                    Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und unsere Website zu analysieren. 
-                    Sie können wählen, welche Cookies Sie akzeptieren möchten.{' '}
-                    <Link href="/datenschutz" className="text-quetz-green hover:underline">
-                      Mehr erfahren
-                    </Link>
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <button
-                      onClick={acceptAll}
-                      className="bg-quetz-green text-white px-5 py-2.5 rounded-lg font-medium hover:bg-green-700 transition-colors flex items-center gap-2"
-                    >
-                      <Check className="w-4 h-4" />
-                      Alle akzeptieren
-                    </button>
-                    <button
-                      onClick={acceptNecessary}
-                      className="bg-gray-100 text-gray-700 px-5 py-2.5 rounded-lg font-medium hover:bg-gray-200 transition-colors"
-                    >
-                      Nur notwendige
-                    </button>
-                    <button
-                      onClick={() => setShowSettings(true)}
-                      className="text-gray-600 px-5 py-2.5 rounded-lg font-medium hover:bg-gray-50 transition-colors flex items-center gap-2"
-                    >
-                      <Settings className="w-4 h-4" />
-                      Einstellungen
-                    </button>
-                  </div>
-                </div>
-                <button
-                  onClick={acceptNecessary}
-                  className="text-gray-400 hover:text-gray-600 p-1"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Cookie-Einstellungen</h3>
-                <button onClick={() => setShowSettings(false)} className="text-gray-400 hover:text-gray-600">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              
-              <div className="space-y-4 mb-6">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <p className="font-medium text-gray-900">Notwendige Cookies</p>
-                    <p className="text-sm text-gray-500">Für Login, Warenkorb und grundlegende Funktionen</p>
-                  </div>
-                  <div className="w-12 h-6 bg-quetz-green rounded-full flex items-center justify-end px-1">
-                    <div className="w-4 h-4 bg-white rounded-full" />
-                  </div>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <p className="font-medium text-gray-900">Analyse-Cookies</p>
-                    <p className="text-sm text-gray-500">Google Analytics zur Verbesserung unserer Website</p>
-                  </div>
-                  <button
-                    onClick={() => setConsent(c => ({ ...c, analytics: !c.analytics }))}
-                    className={`w-12 h-6 rounded-full flex items-center px-1 transition-colors ${
-                      consent.analytics ? 'bg-quetz-green justify-end' : 'bg-gray-300 justify-start'
-                    }`}
-                  >
-                    <div className="w-4 h-4 bg-white rounded-full" />
-                  </button>
-                </div>
-                
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <p className="font-medium text-gray-900">Marketing-Cookies</p>
-                    <p className="text-sm text-gray-500">Meta-Pixel für Werbung auf Facebook und Instagram</p>
-                  </div>
-                  <button
-                    onClick={() => setConsent(c => ({ ...c, marketing: !c.marketing }))}
-                    className={`w-12 h-6 rounded-full flex items-center px-1 transition-colors ${
-                      consent.marketing ? 'bg-quetz-green justify-end' : 'bg-gray-300 justify-start'
-                    }`}
-                  >
-                    <div className="w-4 h-4 bg-white rounded-full" />
-                  </button>
-                </div>
-              </div>
-              
-              <div className="flex gap-3">
-                <button
-                  onClick={saveCustom}
-                  className="flex-1 bg-quetz-green text-white px-5 py-2.5 rounded-lg font-medium hover:bg-green-700 transition-colors"
-                >
-                  Auswahl speichern
-                </button>
-                <button
-                  onClick={acceptAll}
-                  className="flex-1 bg-gray-100 text-gray-700 px-5 py-2.5 rounded-lg font-medium hover:bg-gray-200 transition-colors"
-                >
-                  Alle akzeptieren
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </motion.div>
-    </AnimatePresence>
+    <div
+      role="dialog"
+      aria-label={t.title}
+      className="fixed inset-x-3 bottom-3 z-[200] mx-auto max-w-[420px] rounded-2xl border border-[#10261C]/10 bg-[#FBF8F2] p-5 text-[#10261C] shadow-[0_20px_50px_-20px_rgba(16,38,28,0.45)] sm:inset-x-auto sm:left-5 sm:bottom-5"
+    >
+      {!showSettings ? (
+        <>
+          <p className="text-sm leading-relaxed text-[#46594E]">
+            <strong className="font-semibold text-[#10261C]">{t.title}. </strong>
+            {t.body}{' '}
+            <Link href="/datenschutz" className="underline underline-offset-2 hover:text-[#10261C]">{t.more}</Link>
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={() => saveConsent({ necessary: true, analytics: false, marketing: false })} className={`${btn} border border-[#10261C]/20 hover:border-[#10261C]/50`}>
+              {t.necessary}
+            </button>
+            <button type="button" onClick={() => saveConsent({ necessary: true, analytics: true, marketing: true })} className={`${btn} bg-[#10261C] text-[#F4EFE5] hover:bg-[#1d3a2c]`}>
+              {t.all}
+            </button>
+            <button type="button" onClick={() => setShowSettings(true)} className={`${btn} text-[#46594E] underline-offset-2 hover:underline`}>
+              {t.settings}
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <ul className="space-y-4">
+            <li className="flex items-start justify-between gap-4">
+              <div><p className="text-sm font-semibold">{t.nec}</p><p className="text-xs text-[#46594E]">{t.necD}</p></div>
+              <Toggle on label={t.nec} disabled />
+            </li>
+            <li className="flex items-start justify-between gap-4">
+              <div><p className="text-sm font-semibold">{t.ana}</p><p className="text-xs text-[#46594E]">{t.anaD}</p></div>
+              <Toggle on={consent.analytics} label={t.ana} onClick={() => setConsent((c) => ({ ...c, analytics: !c.analytics }))} />
+            </li>
+            <li className="flex items-start justify-between gap-4">
+              <div><p className="text-sm font-semibold">{t.mkt}</p><p className="text-xs text-[#46594E]">{t.mktD}</p></div>
+              <Toggle on={consent.marketing} label={t.mkt} onClick={() => setConsent((c) => ({ ...c, marketing: !c.marketing }))} />
+            </li>
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button type="button" onClick={() => saveConsent(consent)} className={`${btn} bg-[#10261C] text-[#F4EFE5] hover:bg-[#1d3a2c]`}>{t.save}</button>
+            <button type="button" onClick={() => setShowSettings(false)} className={`${btn} border border-[#10261C]/20`}>{t.back}</button>
+          </div>
+        </>
+      )}
+    </div>
   );
 }

@@ -10,6 +10,7 @@ import { signOut } from 'next-auth/react';
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/agricultores', label: 'Agricultores', icon: Users },
+  { href: '/admin/arboles', label: 'Plantar árboles', icon: TreePine },
   { href: '/admin/adopciones', label: 'Adopciones', icon: TreePine },
 ];
 

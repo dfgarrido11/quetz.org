@@ -165,11 +165,39 @@ model Adoption {
   // Stripe idempotency
   stripeSessionId String? @unique
 
+  // Story flow (Dec 2026): one row per real tree. batchRef = Stripe checkout session
+  // or invoice id, batchIndex = n-th tree of that payment → retries never duplicate.
+  batchRef     String?
+  batchIndex   Int       @default(0)
+  language     String?   // de | es | en — for emails and the tree page
+  species      String?   // chosen species, or null = chosen by the team at planting
+  latitude     Float?    // GPS of THIS tree, set when it is planted
+  longitude    Float?
+  giftId       String?   // set when the tree came from a redeemed gift
+  updates      TreeUpdate[]
+
   createdAt   DateTime  @default(now())
 
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   tree        Tree?     @relation(fields: [treeId], references: [id], onDelete: SetNull)
   farmer      Farmer?   @relation(fields: [farmerId], references: [id])
+
+  @@unique([batchRef, batchIndex])
+}
+
+/// A dated note from Zacapa about one tree: the planting, then later visits.
+model TreeUpdate {
+  id          String   @id @default(cuid())
+  adoptionId  String
+  kind        String   @default("update") // planted | update
+  note        String?  @db.Text
+  photoUrl    String?
+  createdAt   DateTime @default(now())
+  emailedAt   DateTime?
+
+  adoption    Adoption @relation(fields: [adoptionId], references: [id], onDelete: Cascade)
+
+  @@index([adoptionId, createdAt])
 }
 
 model Donation {
@@ -240,7 +268,12 @@ model Gift {
   activatedByUserId String?
   
   // Stripe
-  stripeSessionId String?
+  stripeSessionId String?   @unique
+
+  // Story flow (Dec 2026)
+  species         String?   // one-off species bought as a gift (pino, cipres, …)
+  quantity        Int       @default(1)
+  language        String?   // language of the buyer, used for the recipient email
   
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -722,4 +755,16 @@ model SocialQueue {
   // a WHERE clause on an index, so it is invisible here — do not "fix" drift by
   // dropping it, that is the guard against double-publishing.
   @@map("social_queue")
+}
+
+// Story emails sent on a schedule (chapter 2, gift reminder, anniversary, farewell).
+// One row per (kind, ref) → the daily job never sends the same email twice.
+model EmailLog {
+  id        String   @id @default(cuid())
+  kind      String   // chapter2 | gift_reminder | anniversary | farewell
+  ref       String   // adoption batchRef, gift id, adoption id, subscription id
+  to        String
+  sentAt    DateTime @default(now())
+
+  @@unique([kind, ref])
 }
