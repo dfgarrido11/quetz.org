@@ -31,7 +31,6 @@ export default function SiteFooter() {
           </div>
         </div>
         <ul className="space-y-3 text-[0.95rem]">
-          <li><Link className="text-ink-soft hover:text-ink" href="/transparencia">{f.transparency}</Link></li>
           <li><Link className="text-ink-soft hover:text-ink" href="/blog">{f.blog}</Link></li>
           <li><Link className="text-ink-soft hover:text-ink" href="/shop">{f.shop}</Link></li>
           <li><Link className="text-ink-soft hover:text-ink" href="/mi-bosque">{f.login}</Link></li>

@@ -298,10 +298,7 @@ function ImpactSection() {
               Ein Andenken, das Gutes bewirkt.
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-6">
-              Ihr Gedenkbaum schafft Arbeit für lokale Familien in Zacapa, die ihn pflanzen und über Jahre pflegen. Er wächst, spendet Schatten und trägt zur CO2-Bindung bei.
-            </p>
-            <p className="text-white/70 text-lg leading-relaxed">
-              Und er bewirkt noch mehr: 30% der Nettoeinnahmen fließen in den Bau einer Schule für 120 Kinder in Zacapa. So wird aus einem Abschied ein Anfang.
+              Ihr Gedenkbaum schafft Arbeit für lokale Familien in Zacapa, die ihn pflanzen und über Jahre pflegen. Er wächst und spendet über Jahre Schatten.
             </p>
           </div>
         </div>

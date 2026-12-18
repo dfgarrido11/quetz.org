@@ -1,48 +1,97 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Suspense, useEffect, useState } from 'react';
 import { useLanguage } from '@/lib/language-context';
-import { HOME_COPY, toHomeLang } from '@/lib/home-copy';
-import SiteHeader from '../_components/site/site-header';
-import SiteFooter from '../_components/site/site-footer';
-import { PROOF_PHOTOS } from '../_components/site/sections';
-import { body, display } from '../_components/site/fonts';
+import { toHomeLang } from '@/lib/home-copy';
+import { JOURNEY } from '@/lib/journey-copy';
+import StoryPage from '../_components/story/story-page';
+import { Chapters } from '../_components/story/journey';
+import { Photo } from '../_components/story/motion';
+
+type Status = { ready: boolean; trees: { id: string; species: string | null }[]; gift: { recipientName: string; sent: boolean; quantity: number } | null };
 
 function Inner() {
   const { language } = useLanguage();
-  const c = HOME_COPY[toHomeLang(language)];
-  const isGift = useSearchParams().get('gift') === '1';
+  const lang = toHomeLang(language);
+  const t = JOURNEY[lang];
+  const params = useSearchParams();
+  const sessionId = params.get('session_id');
+  const isGift = params.get('gift') === '1';
+  const [st, setSt] = useState<Status | null>(null);
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!sessionId) return;
+    let stop = false;
+    let tries = 0;
+    const tick = async () => {
+      tries += 1;
+      try {
+        const r = await fetch(`/api/story/checkout-status?session_id=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+        if (r.ok) {
+          const j: Status = await r.json();
+          if (!stop) setSt(j);
+          if (j.ready) return;
+        }
+      } catch {
+        /* keep trying */
+      }
+      if (tries > 15) setSlow(true);
+      if (!stop && tries < 40) setTimeout(tick, tries < 10 ? 1500 : 4000);
+    };
+    tick();
+    return () => {
+      stop = true;
+    };
+  }, [sessionId]);
+
+  const n = st?.trees.length ?? 0;
+  const title = isGift || st?.gift ? t.thanks.titleGift : n > 1 ? t.thanks.titleMany(n) : t.thanks.title;
+  const waiting = sessionId && !st?.ready;
+
   return (
-    <main id="inhalt" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 md:py-24">
+    <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-24 sm:px-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
       <div>
-        <CheckCircle2 className="h-10 w-10 text-moss" aria-hidden />
-        <h1 className="mt-6 font-display text-[2.6rem] font-medium leading-[1.02] tracking-[-0.02em] text-ink sm:text-6xl">{c.thanks.title}</h1>
-        <p className="lead mt-6 max-w-md">{c.thanks.lead}</p>
-        {isGift && <p className="lead mt-3 max-w-md">{c.thanks.giftLead}</p>}
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/" className="btn-primary">{c.thanks.home}</Link>
-          <Link href="/mi-bosque" className="btn-secondary">{c.thanks.forest}</Link>
+        <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-lime">{t.thanks.kicker}</p>
+        <h1 className="mt-5 font-display text-[clamp(2.8rem,7vw,6rem)] font-normal leading-[0.95] tracking-[-0.02em]">{title}</h1>
+        <p className="mt-6 max-w-lg text-lg leading-relaxed text-bone/80" aria-live="polite">
+          {st?.gift ? t.thanks.giftSent(st.gift.recipientName) : waiting ? (slow ? t.thanks.slow : t.thanks.waiting) : t.thanks.mail}
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          {n === 1 && (
+            <Link href={`/baum/${st!.trees[0].id}?lang=${lang}`} className="story-cta">
+              {t.thanks.seeTree} →
+            </Link>
+          )}
+          {n > 1 && (
+            <Link href="/mi-bosque" className="story-cta">
+              {t.thanks.seeForest} →
+            </Link>
+          )}
+          <Link href="/" className="story-ghost">
+            {t.thanks.home}
+          </Link>
         </div>
+        <Chapters lang={lang} step={0} className="mt-16" />
       </div>
-      <figure className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-paper-deep">
-        <Image src={PROOF_PHOTOS[1].src} alt={c.proof.alts[1]} fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover" priority />
+      <figure>
+        <div className="aspect-[4/5] overflow-hidden rounded-[4px]">
+          <Photo name="shoot" alt="" className="h-full w-full object-cover" />
+        </div>
+        <figcaption className="mt-3 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-bone/50">{t.thanks.photoCap}</figcaption>
       </figure>
-    </main>
+    </section>
   );
 }
 
 export default function DankeClient() {
   return (
-    <div className={`site-root ${display.variable} ${body.variable} min-h-screen bg-paper text-ink`}>
-      <SiteHeader />
+    <StoryPage>
       <Suspense>
         <Inner />
       </Suspense>
-      <SiteFooter />
-    </div>
+    </StoryPage>
   );
 }

@@ -401,8 +401,6 @@ export default function CartPage() {
                 <p className="text-sm font-medium text-gray-900 mb-2">{t('cart.impact')}</p>
                 <div className="space-y-1 text-sm text-gray-600">
                   <p>🌳 {totalItems} {t('cart.trees')}</p>
-                  <p>🌍 ~{(totalItems * 25).toLocaleString()} kg CO₂/año</p>
-                  <p>👨‍🌾 ~{Math.ceil(totalItems / 10)} familias</p>
                 </div>
               </div>
             </div>
