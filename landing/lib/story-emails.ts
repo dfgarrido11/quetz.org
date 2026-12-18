@@ -20,7 +20,7 @@ export function siteUrl(): string {
   return (process.env.NEXTAUTH_URL || 'https://quetz.org').replace(/\/$/, '');
 }
 
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 /* ------------------------------------------------------------------ layout */
@@ -164,7 +164,7 @@ export async function sendWelcome(a: WelcomeArgs): Promise<void> {
       kicker: T.kicker,
       title: T.title,
       paras: [T.p1, T.p2, T.p3],
-      photoUrl: `${siteUrl()}/zacapa/soil-1200.jpg`,
+      photoUrl: `${siteUrl()}/zacapa/canopy-1200.jpg`,
       photoAlt: 'Zacapa',
       cta: { label: T.cta, href },
       footnote: T.foot,

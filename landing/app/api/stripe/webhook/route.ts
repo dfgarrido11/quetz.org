@@ -3,6 +3,8 @@ export const dynamic = "force-dynamic";
 import Stripe from "stripe";
 import { isQuetzMetadata } from "@/lib/stripe-project";
 import { firstName, notifyTeam } from "@/lib/team-notify";
+import { sendFarewell } from "@/lib/story-emails-later";
+import { toLang } from "@/lib/story-emails";
 import { fulfilCheckout, fulfilRenewal } from "@/lib/fulfil";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail } from "@/lib/email";
@@ -1049,6 +1051,7 @@ export async function POST(req: NextRequest) {
     try {
       const r = await prisma.subscription.updateMany({ where: { stripeSubscriptionId: sub.id }, data: { status } });
       console.log("[webhook] subscription status", { sub: sub.id, status, rows: r.count });
+      if (status === "cancelled") await farewell(sub);
       return NextResponse.json({ received: true }, { status: 200 });
     } catch (err: unknown) {
       console.error("[webhook] subscription status failed", err);
@@ -1853,5 +1856,23 @@ async function notifyLegacyCheckout(stripe: Stripe, session: Stripe.Checkout.Ses
     });
   } catch (e: unknown) {
     console.error("[webhook] team notice failed", e);
+  }
+}
+
+/** Goodbye email when a Quetz subscription ends. Once per subscription. */
+async function farewell(sub: Stripe.Subscription): Promise<void> {
+  try {
+    const row = await prisma.subscription.findUnique({ where: { stripeSubscriptionId: sub.id }, include: { user: { select: { id: true, email: true } } } });
+    const to = row?.user?.email;
+    if (!row || !to) return;
+    try {
+      await prisma.emailLog.create({ data: { kind: "farewell", ref: sub.id, to } });
+    } catch {
+      return; // already sent
+    }
+    const trees = await prisma.adoption.count({ where: { userId: row.userId, status: { not: "cancelled" } } });
+    await sendFarewell({ to, lang: toLang((sub.metadata as Record<string, string>)?.language), trees });
+  } catch (e: unknown) {
+    console.error("[webhook] farewell email failed", e);
   }
 }

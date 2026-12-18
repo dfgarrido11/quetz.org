@@ -756,3 +756,15 @@ model SocialQueue {
   // dropping it, that is the guard against double-publishing.
   @@map("social_queue")
 }
+
+// Story emails sent on a schedule (chapter 2, gift reminder, anniversary, farewell).
+// One row per (kind, ref) → the daily job never sends the same email twice.
+model EmailLog {
+  id        String   @id @default(cuid())
+  kind      String   // chapter2 | gift_reminder | anniversary | farewell
+  ref       String   // adoption batchRef, gift id, adoption id, subscription id
+  to        String
+  sentAt    DateTime @default(now())
+
+  @@unique([kind, ref])
+}
