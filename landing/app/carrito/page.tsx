@@ -26,7 +26,6 @@ import {
 import { useCartStore, CartItem, SpeciesSelection } from '@/lib/cart-store';
 import { useLanguage } from '@/lib/language-context';
 import { metaPixel } from '@/app/components/meta-pixel';
-import { useCartAbandonment } from '@/lib/use-cart-abandonment';
 
 const ALL_TREE_SPECIES = [
   { id: 'pino', name: 'Pino', image: '/trees/pino.jpg' },
@@ -58,7 +57,6 @@ export default function CartPage() {
   const { t, isRTL, language } = useLanguage();
   
   // Track cart abandonment — sends email after 1 hour if user doesn't checkout
-  useCartAbandonment(language);
   const {
     items,
     addItem,

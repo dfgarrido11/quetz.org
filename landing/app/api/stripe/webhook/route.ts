@@ -63,14 +63,14 @@ function buildWelcomeEmail(
 
   const heroParagraph =
     lang === "en"
-      ? `You are now part of something extraordinary. Right now, in Zacapa, Guatemala, a local family is preparing the soil where <strong>YOUR tree</strong> will grow. This is not just a tree — it's a job for a family, oxygen for the planet, and one more step toward the school that 120 children are waiting for.`
+      ? `You are now part of something extraordinary. Right now, in Zacapa, Guatemala, a local family is preparing the soil where <strong>YOUR tree</strong> will grow. Your tree means paid work for the people who plant and care for it.`
     : lang === "de"
-      ? `Du bist jetzt Teil von etwas Außergewöhnlichem. In diesem Moment bereitet in Zacapa, Guatemala, eine lokale Familie die Erde vor, in der <strong>DEIN Baum</strong> wachsen wird. Das ist kein gewöhnlicher Baum — es ist ein Arbeitsplatz für eine Familie, Sauerstoff für den Planeten und ein weiterer Schritt in Richtung der Schule, auf die 120 Kinder warten.`
+      ? `Du bist jetzt Teil von etwas Außergewöhnlichem. In diesem Moment bereitet in Zacapa, Guatemala, eine lokale Familie die Erde vor, in der <strong>DEIN Baum</strong> wachsen wird. Dein Baum bedeutet bezahlte Arbeit für die Menschen, die ihn pflanzen und pflegen.`
     : lang === "fr"
-      ? `Vous faites désormais partie de quelque chose d'extraordinaire. En ce moment même, à Zacapa, au Guatemala, une famille locale prépare la terre où <strong>VOTRE arbre</strong> grandira. Ce n'est pas qu'un arbre — c'est un emploi pour une famille, de l'oxygène pour la planète, et un pas de plus vers l'école qu'attendent 120 enfants.`
+      ? `Vous faites désormais partie de quelque chose d'extraordinaire. En ce moment même, à Zacapa, au Guatemala, une famille locale prépare la terre où <strong>VOTRE arbre</strong> grandira. Votre arbre, c'est du travail rémunéré pour les personnes qui le plantent et l'entretiennent.`
     : lang === "ar"
-      ? `أنت الآن جزء من شيء استثنائي. في هذه اللحظة، في زاكاپا، غواتيمالا، تُهيّئ عائلة محلية التربة حيث ستنمو <strong>شجرتك</strong>. إنها ليست مجرد شجرة — إنها وظيفة لعائلة، وأكسجين للكوكب، وخطوة أخرى نحو المدرسة التي ينتظرها 120 طفلاً.`
-      : `Ahora eres parte de algo extraordinario. En este momento, en Zacapa, Guatemala, una familia local está preparando la tierra donde crecerá <strong>TU árbol</strong>. No es solo un árbol — es un empleo para una familia, oxígeno para el planeta, y un paso más hacia la escuela que 120 niños esperan.`;
+      ? `أنت الآن جزء من شيء استثنائي. في هذه اللحظة، في زاكاپا، غواتيمالا، تُهيّئ عائلة محلية التربة حيث ستنمو <strong>شجرتك</strong>. شجرتك تعني عملاً مدفوع الأجر لمن يزرعونها ويعتنون بها.`
+      : `Ahora eres parte de algo extraordinario. En este momento, en Zacapa, Guatemala, una familia local está preparando la tierra donde crecerá <strong>TU árbol</strong>. Tu árbol es trabajo pagado para las personas que lo plantan y lo cuidan.`;
 
   // ── Quetzito box ───────────────────────────────────────────────────────────
   const quetzitoText =
@@ -125,11 +125,11 @@ function buildWelcomeEmail(
     : lang === "ar" ? "📊 لوحة تأثير شخصية"
     : "📊 Panel de impacto personal",
 
-    lang === "en" ? "🏫 30% goes to build a school for 120 children"
-    : lang === "de" ? "🏫 30% gehen in den Bau einer Schule für 120 Kinder"
-    : lang === "fr" ? "🏫 30 % financent la construction d'une école pour 120 enfants"
-    : lang === "ar" ? "🏫 30% تذهب لبناء مدرسة لـ 120 طفلاً"
-    : "🏫 30% va para construir una escuela para 120 niños",
+    lang === "en" ? "📜 Personal certificate"
+    : lang === "de" ? "📜 Persönliche Urkunde"
+    : lang === "fr" ? "📜 Certificat personnel"
+    : lang === "ar" ? "📜 شهادة شخصية"
+    : "📜 Certificado personal",
   ];
 
   const displayAmount = `${amount.toFixed(2)} ${currency.toUpperCase()}`;
@@ -154,9 +154,9 @@ function buildWelcomeEmail(
       label: lang === "en" ? "employed" : lang === "de" ? "beschäftigt" : lang === "fr" ? "employée" : lang === "ar" ? "موظفة" : "empleada",
     },
     {
-      icon: "🏫",
-      num: "30%",
-      label: lang === "en" ? "for the school" : lang === "de" ? "für die Schule" : lang === "fr" ? "pour l'école" : lang === "ar" ? "للمدرسة" : "para la escuela",
+      icon: "📍",
+      num: "GPS",
+      label: lang === "en" ? "once planted" : lang === "de" ? "sobald gepflanzt" : lang === "fr" ? "après plantation" : lang === "ar" ? "بعد الزراعة" : "al plantarlo",
     },
   ];
 
@@ -240,14 +240,14 @@ function buildWelcomeEmail(
 
   const waText = encodeURIComponent(
     lang === "en"
-      ? `I just adopted a tree in Guatemala with Quetz.org 🌳 Every tree creates a job and helps build a school for 120 children. Check it out! https://quetz.org`
+      ? `I just adopted a tree in Guatemala with Quetz.org 🌳 Every tree creates a job. Check it out! https://quetz.org`
     : lang === "de"
-      ? `Ich habe gerade einen Baum in Guatemala mit Quetz.org adoptiert 🌳 Jeder Baum schafft einen Arbeitsplatz und hilft beim Bau einer Schule für 120 Kinder. Schaut mal! https://quetz.org`
+      ? `Ich habe gerade einen Baum in Guatemala mit Quetz.org adoptiert 🌳 Jeder Baum schafft einen Arbeitsplatz. Schaut mal! https://quetz.org`
     : lang === "fr"
-      ? `Je viens d'adopter un arbre au Guatemala avec Quetz.org 🌳 Chaque arbre crée un emploi et aide à construire une école pour 120 enfants. Regardez ! https://quetz.org`
+      ? `Je viens d'adopter un arbre au Guatemala avec Quetz.org 🌳 Chaque arbre crée un emploi. Regardez ! https://quetz.org`
     : lang === "ar"
-      ? `لقد تبنيت للتو شجرة في غواتيمالا مع Quetz.org 🌳 كل شجرة توفر وظيفة وتساعد في بناء مدرسة لـ 120 طفلاً. تفضل! https://quetz.org`
-      : `Acabo de adoptar un árbol en Guatemala con Quetz.org 🌳 Cada árbol crea un empleo y ayuda a construir una escuela para 120 niños. ¡Mira! https://quetz.org`
+      ? `لقد تبنيت للتو شجرة في غواتيمالا مع Quetz.org 🌳 كل شجرة توفر وظيفة. تفضل! https://quetz.org`
+      : `Acabo de adoptar un árbol en Guatemala con Quetz.org 🌳 Cada árbol crea un empleo. ¡Mira! https://quetz.org`
   );
 
   const waLinkText = lang === "en" ? "WhatsApp" : lang === "de" ? "WhatsApp" : lang === "fr" ? "WhatsApp" : lang === "ar" ? "واتساب" : "WhatsApp";
@@ -262,14 +262,14 @@ function buildWelcomeEmail(
 
   const emailBodyShare = encodeURIComponent(
     lang === "en"
-      ? `Hi! I just adopted a tree in Guatemala with Quetz.org and I wanted to share it with you. Every tree creates a job for a local family and helps build a school for 120 children. Check it out: https://quetz.org`
+      ? `Hi! I just adopted a tree in Guatemala with Quetz.org and I wanted to share it with you. Every tree creates a job for a local family. Check it out: https://quetz.org`
     : lang === "de"
-      ? `Hallo! Ich habe gerade einen Baum in Guatemala mit Quetz.org adoptiert und wollte es mit dir teilen. Jeder Baum schafft Arbeit für eine lokale Familie und hilft beim Bau einer Schule für 120 Kinder. Schau mal: https://quetz.org`
+      ? `Hallo! Ich habe gerade einen Baum in Guatemala mit Quetz.org adoptiert und wollte es mit dir teilen. Jeder Baum schafft Arbeit für eine lokale Familie. Schau mal: https://quetz.org`
     : lang === "fr"
-      ? `Salut ! Je viens d'adopter un arbre au Guatemala avec Quetz.org et je voulais le partager avec toi. Chaque arbre crée un emploi pour une famille locale et aide à construire une école pour 120 enfants. Regarde : https://quetz.org`
+      ? `Salut ! Je viens d'adopter un arbre au Guatemala avec Quetz.org et je voulais le partager avec toi. Chaque arbre crée un emploi pour une famille locale. Regarde : https://quetz.org`
     : lang === "ar"
-      ? `مرحباً! لقد تبنيت للتو شجرة في غواتيمالا مع Quetz.org وأردت مشاركتك ذلك. كل شجرة توفر وظيفة لعائلة محلية وتساعد في بناء مدرسة لـ 120 طفلاً. اطلع: https://quetz.org`
-      : `¡Hola! Acabo de adoptar un árbol en Guatemala con Quetz.org y quería compartirlo contigo. Cada árbol crea un empleo para una familia local y ayuda a construir una escuela para 120 niños. ¡Mira: https://quetz.org`
+      ? `مرحباً! لقد تبنيت للتو شجرة في غواتيمالا مع Quetz.org وأردت مشاركتك ذلك. كل شجرة توفر وظيفة لعائلة محلية. اطلع: https://quetz.org`
+      : `¡Hola! Acabo de adoptar un árbol en Guatemala con Quetz.org y quería compartirlo contigo. Cada árbol crea un empleo para una familia local. ¡Mira: https://quetz.org`
   );
 
   const emailLinkText = lang === "en" ? "Email" : lang === "de" ? "E-Mail" : lang === "fr" ? "E-mail" : lang === "ar" ? "بريد إلكتروني" : "Email";
@@ -569,14 +569,14 @@ function buildGiftRecipientEmail(
   const headerSub = lang === "en" ? "A very special gift" : lang === "de" ? "Ein ganz besonderes Geschenk" : lang === "fr" ? "Un cadeau très spécial" : lang === "ar" ? "هدية مميزة جداً" : "Un regalo muy especial";
   const heroTitle = lang === "en" ? `Hello, ${recipientName}! 🌟` : lang === "de" ? `Hallo, ${recipientName}! 🌟` : lang === "fr" ? `Bonjour, ${recipientName} ! 🌟` : lang === "ar" ? `!${recipientName} ،مرحباً 🌟` : `¡Hola, ${recipientName}! 🌟`;
   const heroCopy = lang === "en"
-    ? `<strong>${senderName}</strong> thought of you and gifted you something unique: <strong>a real tree in Guatemala</strong>. This is no ordinary gift — it's life, a job for a family, and part of the school that 120 children are waiting for.`
+    ? `<strong>${senderName}</strong> thought of you and gifted you something unique: <strong>a real tree in Guatemala</strong>. This is no ordinary gift — it means paid work for the people who plant and care for it.`
     : lang === "de"
-    ? `<strong>${senderName}</strong> hat an dich gedacht und dir etwas Einzigartiges geschenkt: <strong>einen echten Baum in Guatemala</strong>. Das ist kein gewöhnliches Geschenk — es ist Leben, ein Arbeitsplatz für eine Familie und Teil der Schule, auf die 120 Kinder warten.`
+    ? `<strong>${senderName}</strong> hat an dich gedacht und dir etwas Einzigartiges geschenkt: <strong>einen echten Baum in Guatemala</strong>. Das ist kein gewöhnliches Geschenk — es bedeutet bezahlte Arbeit für die Menschen, die ihn pflanzen und pflegen.`
     : lang === "fr"
-    ? `<strong>${senderName}</strong> a pensé à vous et vous a offert quelque chose d'unique : <strong>un vrai arbre au Guatemala</strong>. Ce n'est pas un cadeau ordinaire — c'est la vie, un emploi pour une famille, et une partie de l'école qu'attendent 120 enfants.`
+    ? `<strong>${senderName}</strong> a pensé à vous et vous a offert quelque chose d'unique : <strong>un vrai arbre au Guatemala</strong>. Ce n'est pas un cadeau ordinaire — c'est du travail rémunéré pour ceux qui le plantent et l'entretiennent.`
     : lang === "ar"
-    ? `<strong>${senderName}</strong> فكّر فيك وأهداك شيئاً فريداً: <strong>شجرة حقيقية في غواتيمالا</strong>. إنها ليست هدية عادية — إنها حياة، ووظيفة لعائلة، وجزء من المدرسة التي ينتظرها 120 طفلاً.`
-    : `<strong>${senderName}</strong> ha pensado en ti y te ha regalado algo único: <strong>un árbol real en Guatemala</strong>. No es un regalo cualquiera — es vida, es empleo para una familia, y es parte de una escuela que 120 niños esperan.`;
+    ? `<strong>${senderName}</strong> فكّر فيك وأهداك شيئاً فريداً: <strong>شجرة حقيقية في غواتيمالا</strong>. إنها ليست هدية عادية — إنها عمل مدفوع الأجر لمن يزرعونها ويعتنون بها.`
+    : `<strong>${senderName}</strong> ha pensado en ti y te ha regalado algo único: <strong>un árbol real en Guatemala</strong>. No es un regalo cualquiera — es trabajo pagado para las personas que lo plantan y lo cuidan.`;
   const codeLabel = lang === "en" ? "Your gift code" : lang === "de" ? "Dein Geschenkcode" : lang === "fr" ? "Votre code cadeau" : lang === "ar" ? "رمز هديتك" : "Tu código de regalo";
   const activateBtnText = lang === "en" ? "🌿 Activate my tree" : lang === "de" ? "🌿 Meinen Baum aktivieren" : lang === "fr" ? "🌿 Activer mon arbre" : lang === "ar" ? "🌿 فعّل شجرتي" : "🌿 Activar mi árbol";
   const orVisit = lang === "en" ? "Or visit:" : lang === "de" ? "Oder besuche:" : lang === "fr" ? "Ou rendez-vous sur :" : lang === "ar" ? ":أو زر" : "O visita:";
@@ -593,7 +593,7 @@ function buildGiftRecipientEmail(
   const impactLocation = lang === "en" ? "in Guatemala" : lang === "de" ? "in Guatemala" : lang === "fr" ? "au Guatemala" : lang === "ar" ? "في غواتيمالا" : "en Guatemala";
   const impactFamily = lang === "en" ? "1 family" : lang === "de" ? "1 Familie" : lang === "fr" ? "1 famille" : lang === "ar" ? "عائلة 1" : "1 familia";
   const impactEmployed = lang === "en" ? "employed" : lang === "de" ? "beschäftigt" : lang === "fr" ? "employée" : lang === "ar" ? "موظفة" : "empleada";
-  const impactSchool = lang === "en" ? "for the school" : lang === "de" ? "für die Schule" : lang === "fr" ? "pour l'école" : lang === "ar" ? "للمدرسة" : "para la escuela";
+  const impactGps = lang === "en" ? "once planted" : lang === "de" ? "sobald gepflanzt" : lang === "fr" ? "après plantation" : lang === "ar" ? "بعد الزراعة" : "al plantarlo";
 
   // Discount section
   const discountTitle = lang === "en" ? "💚 Love your tree? Adopt your own!" : lang === "de" ? "💚 Gefällt dir dein Baum? Adoptiere deinen eigenen!" : lang === "fr" ? "💚 Vous aimez votre arbre ? Adoptez le vôtre !" : lang === "ar" ? "💚 أعجبتك شجرتك؟ تبنَّ شجرتك الخاصة!" : "💚 ¿Te gustó tu árbol? ¡Adopta el tuyo!";
@@ -603,14 +603,14 @@ function buildGiftRecipientEmail(
   // Share section
   const shareLabel = lang === "en" ? "Share your gift with the world:" : lang === "de" ? "Teile dein Geschenk mit der Welt:" : lang === "fr" ? "Partagez votre cadeau avec le monde :" : lang === "ar" ? ":شارك هديتك مع العالم" : "Comparte tu regalo con el mundo:";
   const waTextRecipient = encodeURIComponent(
-    lang === "en" ? "I just received a tree in Guatemala as a gift from Quetz.org 🌳🎁 Every tree creates a job and helps build a school for 120 children! https://quetz.org"
-    : lang === "de" ? "Ich habe gerade einen Baum in Guatemala als Geschenk von Quetz.org erhalten 🌳🎁 Jeder Baum schafft einen Arbeitsplatz und hilft beim Bau einer Schule für 120 Kinder! https://quetz.org"
-    : lang === "fr" ? "Je viens de recevoir un arbre au Guatemala en cadeau via Quetz.org 🌳🎁 Chaque arbre crée un emploi et aide à construire une école pour 120 enfants ! https://quetz.org"
-    : lang === "ar" ? "لقد تلقيت للتو شجرة في غواتيمالا كهدية من Quetz.org 🌳🎁 كل شجرة توفر وظيفة وتساعد في بناء مدرسة لـ 120 طفلاً! https://quetz.org"
-    : "Me acaban de regalar un árbol en Guatemala con Quetz.org 🌳🎁 ¡Cada árbol crea un empleo y ayuda a construir una escuela! https://quetz.org"
+    lang === "en" ? "I just received a tree in Guatemala as a gift from Quetz.org 🌳🎁 Every tree creates a job! https://quetz.org"
+    : lang === "de" ? "Ich habe gerade einen Baum in Guatemala als Geschenk von Quetz.org erhalten 🌳🎁 Jeder Baum schafft einen Arbeitsplatz! https://quetz.org"
+    : lang === "fr" ? "Je viens de recevoir un arbre au Guatemala en cadeau via Quetz.org 🌳🎁 Chaque arbre crée un emploi ! https://quetz.org"
+    : lang === "ar" ? "لقد تلقيت للتو شجرة في غواتيمالا كهدية من Quetz.org 🌳🎁 كل شجرة توفر وظيفة! https://quetz.org"
+    : "Me acaban de regalar un árbol en Guatemala con Quetz.org 🌳🎁 ¡Cada árbol crea un empleo! https://quetz.org"
   );
   const emailSubjectRecipient = encodeURIComponent(lang === "en" ? "I received a tree gift! 🌳" : lang === "de" ? "Ich habe ein Baum-Geschenk erhalten! 🌳" : lang === "fr" ? "J'ai reçu un cadeau arbre ! 🌳" : lang === "ar" ? "تلقيت هدية شجرة! 🌳" : "¡Me regalaron un árbol! 🌳");
-  const emailBodyRecipient = encodeURIComponent(lang === "en" ? "Hi! I just received a real tree in Guatemala as a gift with Quetz.org. It's amazing — every tree creates jobs and helps build a school. https://quetz.org" : lang === "de" ? "Hallo! Ich habe gerade einen echten Baum in Guatemala als Geschenk mit Quetz.org erhalten. Es ist toll — jeder Baum schafft Arbeitsplätze und hilft beim Schulbau. https://quetz.org" : lang === "fr" ? "Salut ! Je viens de recevoir un vrai arbre au Guatemala en cadeau avec Quetz.org. C'est incroyable — chaque arbre crée des emplois et aide à construire une école. https://quetz.org" : lang === "ar" ? "مرحباً! لقد تلقيت للتو شجرة حقيقية في غواتيمالا كهدية مع Quetz.org. إنه رائع — كل شجرة توفر وظائف وتساعد في بناء مدرسة. https://quetz.org" : "¡Hola! Me acaban de regalar un árbol real en Guatemala con Quetz.org. Es increíble — cada árbol crea empleos y ayuda a construir una escuela. https://quetz.org");
+  const emailBodyRecipient = encodeURIComponent(lang === "en" ? "Hi! I just received a real tree in Guatemala as a gift with Quetz.org. It's amazing — every tree creates jobs. https://quetz.org" : lang === "de" ? "Hallo! Ich habe gerade einen echten Baum in Guatemala als Geschenk mit Quetz.org erhalten. Es ist toll — jeder Baum schafft Arbeitsplätze. https://quetz.org" : lang === "fr" ? "Salut ! Je viens de recevoir un vrai arbre au Guatemala en cadeau avec Quetz.org. C'est incroyable — chaque arbre crée des emplois. https://quetz.org" : lang === "ar" ? "مرحباً! لقد تلقيت للتو شجرة حقيقية في غواتيمالا كهدية مع Quetz.org. إنه رائع — كل شجرة توفر وظائف. https://quetz.org" : "¡Hola! Me acaban de regalar un árbol real en Guatemala con Quetz.org. Es increíble — cada árbol crea empleos. https://quetz.org");
   const waLinkLabel = "WhatsApp";
   const emailLinkLabel = lang === "en" ? "Email" : lang === "de" ? "E-Mail" : lang === "fr" ? "E-mail" : lang === "ar" ? "بريد إلكتروني" : "Email";
   const footerLove = lang === "en" ? "With love from Guatemala 🇬🇹" : lang === "de" ? "Mit Liebe aus Guatemala 🇬🇹" : lang === "fr" ? "Avec amour depuis le Guatemala 🇬🇹" : lang === "ar" ? "🇬🇹 بمحبة من غواتيمالا" : "Con amor desde Guatemala 🇬🇹";
@@ -701,9 +701,9 @@ function buildGiftRecipientEmail(
                   </td>
                   <td width="33%" style="text-align:center;padding:0 6px;">
                     <div style="background:linear-gradient(135deg,#2D6A4F,#52B788);border-radius:12px;padding:20px 8px;box-shadow:0 4px 12px rgba(45,106,79,0.25);">
-                      <div style="font-size:28px;margin-bottom:4px;">🏫</div>
-                      <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:2px;">30%</div>
-                      <div style="font-size:12px;color:#B7E4C7;">${impactSchool}</div>
+                      <div style="font-size:28px;margin-bottom:4px;">📍</div>
+                      <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:2px;">GPS</div>
+                      <div style="font-size:12px;color:#B7E4C7;">${impactGps}</div>
                     </div>
                   </td>
                 </tr>
@@ -830,14 +830,14 @@ function buildGiftConfirmationEmail(
   // Share section
   const shareLabel = lang === "en" ? "Share your good deed:" : lang === "de" ? "Teile deine gute Tat:" : lang === "fr" ? "Partagez votre bonne action :" : lang === "ar" ? ":شارك فعلك الطيب" : "Comparte tu impacto:";
   const waTextBuyer = encodeURIComponent(
-    lang === "en" ? "I just gifted a tree in Guatemala with Quetz.org 🌳🎁 The perfect gift that creates jobs and helps 120 children! https://quetz.org/regalar"
-    : lang === "de" ? "Ich habe gerade einen Baum in Guatemala mit Quetz.org verschenkt 🌳🎁 Das perfekte Geschenk, das Arbeitsplätze schafft und 120 Kindern hilft! https://quetz.org/regalar"
-    : lang === "fr" ? "Je viens d'offrir un arbre au Guatemala avec Quetz.org 🌳🎁 Le cadeau parfait qui crée des emplois et aide 120 enfants ! https://quetz.org/regalar"
-    : lang === "ar" ? "لقد أهديت للتو شجرة في غواتيمالا مع Quetz.org 🌳🎁 الهدية المثالية التي توفر وظائف وتساعد 120 طفلاً! https://quetz.org/regalar"
-    : "Acabo de regalar un árbol en Guatemala con Quetz.org 🌳🎁 ¡El regalo perfecto que crea empleo y ayuda a 120 niños! https://quetz.org/regalar"
+    lang === "en" ? "I just gifted a tree in Guatemala with Quetz.org 🌳🎁 The perfect gift that creates jobs! https://quetz.org/regalar"
+    : lang === "de" ? "Ich habe gerade einen Baum in Guatemala mit Quetz.org verschenkt 🌳🎁 Das perfekte Geschenk, das Arbeitsplätze schafft! https://quetz.org/regalar"
+    : lang === "fr" ? "Je viens d'offrir un arbre au Guatemala avec Quetz.org 🌳🎁 Le cadeau parfait qui crée des emplois ! https://quetz.org/regalar"
+    : lang === "ar" ? "لقد أهديت للتو شجرة في غواتيمالا مع Quetz.org 🌳🎁 الهدية المثالية التي توفر وظائف! https://quetz.org/regalar"
+    : "Acabo de regalar un árbol en Guatemala con Quetz.org 🌳🎁 ¡El regalo perfecto que crea empleo! https://quetz.org/regalar"
   );
   const emailSubjectBuyer = encodeURIComponent(lang === "en" ? "I gifted a tree with Quetz.org 🌳" : lang === "de" ? "Ich habe einen Baum mit Quetz.org verschenkt 🌳" : lang === "fr" ? "J'ai offert un arbre avec Quetz.org 🌳" : lang === "ar" ? "أهديت شجرة مع Quetz.org 🌳" : "Acabo de regalar un árbol con Quetz.org 🌳");
-  const emailBodyBuyer = encodeURIComponent(lang === "en" ? "Hi! I just gifted a real tree in Guatemala with Quetz.org. It's an amazing gift — every tree creates a job for a local family and helps build a school for 120 children. https://quetz.org/regalar" : lang === "de" ? "Hallo! Ich habe gerade einen echten Baum in Guatemala mit Quetz.org verschenkt. Es ist ein tolles Geschenk — jeder Baum schafft einen Arbeitsplatz für eine lokale Familie und hilft beim Bau einer Schule für 120 Kinder. https://quetz.org/regalar" : lang === "fr" ? "Salut ! Je viens d'offrir un vrai arbre au Guatemala avec Quetz.org. C'est un cadeau incroyable — chaque arbre crée un emploi pour une famille locale et aide à construire une école pour 120 enfants. https://quetz.org/regalar" : lang === "ar" ? "مرحباً! لقد أهديت للتو شجرة حقيقية في غواتيمالا مع Quetz.org. إنها هدية رائعة — كل شجرة توفر وظيفة لعائلة محلية وتساعد في بناء مدرسة لـ 120 طفلاً. https://quetz.org/regalar" : "¡Hola! Acabo de regalar un árbol real en Guatemala con Quetz.org. Es un regalo increíble — cada árbol crea un empleo para una familia local y ayuda a construir una escuela para 120 niños. https://quetz.org/regalar");
+  const emailBodyBuyer = encodeURIComponent(lang === "en" ? "Hi! I just gifted a real tree in Guatemala with Quetz.org. It's an amazing gift — every tree creates a job for a local family. https://quetz.org/regalar" : lang === "de" ? "Hallo! Ich habe gerade einen echten Baum in Guatemala mit Quetz.org verschenkt. Es ist ein tolles Geschenk — jeder Baum schafft einen Arbeitsplatz für eine lokale Familie. https://quetz.org/regalar" : lang === "fr" ? "Salut ! Je viens d'offrir un vrai arbre au Guatemala avec Quetz.org. C'est un cadeau incroyable — chaque arbre crée un emploi pour une famille locale. https://quetz.org/regalar" : lang === "ar" ? "مرحباً! لقد أهديت للتو شجرة حقيقية في غواتيمالا مع Quetz.org. إنها هدية رائعة — كل شجرة توفر وظيفة لعائلة محلية. https://quetz.org/regalar" : "¡Hola! Acabo de regalar un árbol real en Guatemala con Quetz.org. Es un regalo increíble — cada árbol crea un empleo para una familia local. https://quetz.org/regalar");
   const emailLinkLabel = lang === "en" ? "Email" : lang === "de" ? "E-Mail" : lang === "fr" ? "E-mail" : lang === "ar" ? "بريد إلكتروني" : "Email";
   const footerLove = lang === "en" ? "With love from Guatemala 🇬🇹" : lang === "de" ? "Mit Liebe aus Guatemala 🇬🇹" : lang === "fr" ? "Avec amour depuis le Guatemala 🇬🇹" : lang === "ar" ? "🇬🇹 بمحبة من غواتيمالا" : "Con amor desde Guatemala 🇬🇹";
 

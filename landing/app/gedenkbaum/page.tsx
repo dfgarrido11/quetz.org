@@ -6,11 +6,10 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Header from "../components/header";
 
-/* ─── Images (same CDN as /firmengeschenk) ─── */
+/* ─── Images: Zacapa, own photos from 2022 ─── */
 const IMAGES = {
-  hero: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030501357/hWt6Qa2JAiXm9muvwfCGAp/hero-canopy-KsLbgKCZWapLbdtMVAC26c.webp",
-  roots: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030501357/hWt6Qa2JAiXm9muvwfCGAp/forest-floor-roots-4HVX5t3CGzqRnqYzdrThsP.webp",
-  children: "https://d2xsxph8kpxj0f.cloudfront.net/310419663030501357/hWt6Qa2JAiXm9muvwfCGAp/school-children-FiGg2g9cBma6G5ArjEs5Gy.webp",
+  hero: "/zacapa/ridges-2400.webp",
+  roots: "/zacapa/lonetree-2400.webp",
 };
 
 const STRIPE_LINK =
@@ -42,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Wie schnell wird der Baum gepflanzt?",
-    a: "Die Pflanzung erfolgt zeitnah nach Ihrer Bestellung durch lokale Familien in Zacapa. Sobald der Baum gepflanzt ist, erhalten Sie Ihre persönliche Urkunde mit Foto und GPS-Koordinaten per E-Mail, in der Regel innerhalb von 48 Stunden.",
+    a: "Das Team vor Ort pflanzt in Zacapa, wenn Wetter und Boden es zulassen. Einen festen Tag können wir deshalb nicht versprechen. Sobald Ihr Baum gepflanzt ist, erhalten Sie Foto und GPS-Punkt per E-Mail.",
   },
   {
     q: "Kann ich den Baum besuchen?",
@@ -50,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Welche Baumarten gibt es?",
-    a: "Wir pflanzen heimische Arten in Zacapa, Guatemala: unter anderem Kiefer, Zypresse, Zeder, Mahagoni, Kaffee, Kakao, Avocado, Mango und Zitrone. Jeder Baum wird von lokalen Familien gepflanzt und gepflegt und trägt zur CO2-Bindung bei.",
+    a: "Wir pflanzen heimische Arten in Zacapa, Guatemala: unter anderem Kiefer, Zypresse, Zeder, Mahagoni, Kaffee, Kakao, Avocado, Mango und Zitrone. Jeder Baum wird von Menschen vor Ort gepflanzt und gepflegt.",
   },
 ];
 
@@ -119,7 +118,7 @@ function HeroSection() {
           {[
             { icon: TreePine, text: "Echter Einzelbaum" },
             { icon: FileText, text: "Urkunde mit Foto und GPS" },
-            { icon: Users, text: "Gepflanzt von lokalen Familien" },
+            { icon: Users, text: "Gepflanzt von Menschen vor Ort" },
           ].map((badge, i) => (
             <div key={i} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2">
               <badge.icon className="w-4 h-4 text-[#52B788]" />
@@ -145,7 +144,7 @@ function HowItWorksSection() {
     {
       num: "02",
       title: "Wir pflanzen ihn in Zacapa, Guatemala",
-      text: "Lokale Familien pflanzen Ihren Baum und kümmern sich um seine Pflege. Eine heimische Art, die dort über Jahrzehnte wächst.",
+      text: "Ein Team vor Ort pflanzt Ihren Baum und kümmert sich um seine Pflege. Eine heimische Art, die dort über Jahrzehnte wächst.",
     },
     {
       num: "03",
@@ -205,7 +204,7 @@ function DifferentiatorSection() {
               {[
                 { icon: MapPin, text: "Exakte GPS-Koordinaten Ihres Baumes" },
                 { icon: Camera, text: "Foto des gepflanzten Baumes" },
-                { icon: TreePine, text: "Heimische Art, gepflegt von lokalen Familien" },
+                { icon: TreePine, text: "Heimische Art, gepflegt von Menschen vor Ort" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[#52B788]/20 flex items-center justify-center shrink-0">
@@ -288,7 +287,7 @@ function ImpactSection() {
     <section className="relative overflow-hidden">
       <div className="relative min-h-[60vh] flex items-center">
         <div className="absolute inset-0">
-          <img src={IMAGES.children} alt="Kinder der Schule in Zacapa" className="w-full h-full object-cover" />
+          <img src="/zacapa/valley-2400.webp" alt="Tal in Zacapa, Guatemala" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-l from-[#081C15]/90 via-[#081C15]/70 to-transparent" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -298,7 +297,7 @@ function ImpactSection() {
               Ein Andenken, das Gutes bewirkt.
             </h2>
             <p className="text-white/70 text-lg leading-relaxed mb-6">
-              Ihr Gedenkbaum schafft Arbeit für lokale Familien in Zacapa, die ihn pflanzen und über Jahre pflegen. Er wächst und spendet über Jahre Schatten.
+              Ihr Gedenkbaum schafft Arbeit für Menschen in Zacapa, die ihn pflanzen und pflegen. Er wächst und spendet über Jahre Schatten.
             </p>
           </div>
         </div>

@@ -162,16 +162,13 @@ export default function BaumVerschenken() {
         Was Sie stattdessen guten Gewissens sagen können: Es wurde ein echter
         Baum gepflanzt, an einem benannten Ort, zu einem bestimmten Datum, von
         Menschen, die für diese Arbeit bezahlt wurden. Das lässt sich mit Foto
-        und Koordinaten belegen. Ein Teil der Einnahmen fließt außerdem in ein
-        Schulprojekt vor Ort. Diese Aussagen sind kleiner, aber sie halten
+        und Koordinaten belegen. Diese Aussagen sind kleiner, aber sie halten
         jeder Nachfrage stand.
       </P>
 
       <Note>
-        <strong>Aktueller Stand:</strong> Unser Team in Zacapa forstet seit
-        Jahren auf; dazu kommt ein Schulprojekt mit einem Zielbudget von
-        50.000 Euro. Den belegten, fortlaufend aktualisierten Stand
-        finden Sie auf der <A href="/transparencia">Transparenzseite</A>.
+        <strong>Aktueller Stand:</strong> Jeder verschenkte Baum bekommt eine eigene
+        Seite. Foto und GPS-Position stehen dort, sobald er gepflanzt ist.
       </Note>
 
       <H2>Häufige Fragen zum Baum als Geschenk</H2>

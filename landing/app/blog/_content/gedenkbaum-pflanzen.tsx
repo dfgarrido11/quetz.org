@@ -173,10 +173,7 @@ export default function GedenkbaumPflanzen() {
 
       <Note>
         <strong>Was wir belegen:</strong> Jeder adoptierte Baum bekommt ein
-        Foto und eine GPS-Position. Ein Teil jeder Adoption fließt in ein
-        Schulprojekt mit einem Zielbudget von 50.000 Euro.
-        Der laufende Stand steht auf der{" "}
-        <A href="/transparencia">Transparenzseite</A>.
+        Foto und eine GPS-Position, sobald er gepflanzt ist.
       </Note>
 
       <H2>Häufige Fragen</H2>
