@@ -64,6 +64,8 @@ const txt = {
     how4Text: "Die Urkunden kommen als PDF. Foto und GPS-Punkt schicken wir, sobald gepflanzt ist.",
     proofTag: "Ehrlich gesagt",
     proofTitle: "Was wir versprechen, und was nicht",
+    proofCustomerLabel: "Unser erster Firmenkunde in Deutschland",
+    proofCompany: "Leyton Deutschland",
     proofClaim1: "Foto und GPS-Punkt, sobald gepflanzt ist",
     proofClaim2: "Keine CO2-Zertifikate und keine Kompensation",
     founderTag: "Unsere Wurzeln",
@@ -141,6 +143,8 @@ const txt = {
     how4Text: "Certificates arrive as PDF. We send photo and GPS point once the trees are planted.",
     proofTag: "To be clear",
     proofTitle: "What we promise, and what we don't",
+    proofCustomerLabel: "Our first corporate customer in Germany",
+    proofCompany: "Leyton Deutschland",
     proofClaim1: "Photo and GPS point once planted",
     proofClaim2: "No CO2 certificates and no offsetting",
     founderTag: "Our Roots",
@@ -218,6 +222,8 @@ const txt = {
     how4Text: "Los certificados llegan en PDF. La foto y el punto GPS, cuando estén plantados.",
     proofTag: "Con franqueza",
     proofTitle: "Lo que prometemos y lo que no",
+    proofCustomerLabel: "Nuestro primer cliente de empresa en Alemania",
+    proofCompany: "Leyton Deutschland",
     proofClaim1: "Foto y punto GPS cuando estén plantados",
     proofClaim2: "Sin certificados de CO2 ni compensación",
     founderTag: "Nuestras Raíces",
@@ -590,6 +596,12 @@ function SocialProofSection({ tx }: { tx: typeof txt.de }) {
         <div className="text-center mb-12">
           <p className="text-[#52B788] font-[Montserrat] font-semibold text-sm tracking-[0.15em] uppercase mb-4">{tx.proofTag}</p>
           <h2 className="font-[Montserrat] font-800 text-3xl md:text-4xl text-white">{tx.proofTitle}</h2>
+        </div>
+
+        {/* First corporate customer */}
+        <div className="text-center bg-[#0D2818]/60 border border-[#52B788]/10 rounded-2xl px-6 py-8 mb-6">
+          <p className="text-white/80 text-base md:text-lg mb-2">{tx.proofCustomerLabel}</p>
+          <p className="text-[#52B788] font-[Montserrat] font-semibold text-xl md:text-2xl">{tx.proofCompany}</p>
         </div>
 
         {/* Verifiable claims */}
