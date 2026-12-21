@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
-import { Menu, X, User, Leaf, ShoppingCart, ShoppingBag, Building2, TreePine, Gift } from 'lucide-react';
+import { Menu, X, User, Leaf, ShoppingCart, ShoppingBag, TreePine, Gift } from 'lucide-react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/lib/language-context';
@@ -105,19 +105,6 @@ export default function Header({ onOpenModal }: HeaderProps) {
 
               {/* Separator */}
               <div className={`w-px h-4 mx-1.5 rounded-full ${scrolled ? 'bg-gray-200' : 'bg-white/25'}`} />
-
-              {/* For Companies */}
-              <Link
-                href="/csr-partner"
-                className={`flex items-center gap-1.5 px-2 xl:px-3 py-2 whitespace-nowrap text-sm font-medium rounded-lg transition-all duration-200 ${
-                  scrolled
-                    ? 'text-gray-600 hover:text-quetz-green hover:bg-green-50/70'
-                    : 'text-white/90 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                {t('header.forCompanies')}
-              </Link>
 
               {/* Firmengeschenk */}
               <Link
@@ -283,15 +270,6 @@ export default function Header({ onOpenModal }: HeaderProps) {
               )) ?? null}
 
               <div className="h-px bg-gray-100 !my-3" />
-
-              <Link
-                href="/csr-partner"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 text-gray-700 font-medium py-2.5 px-3 rounded-xl hover:bg-green-50 hover:text-quetz-green transition-colors"
-              >
-                <Building2 className="w-4 h-4 text-quetz-green" />
-                {t('header.forCompanies')}
-              </Link>
 
               <Link
                 href="/firmengeschenk"

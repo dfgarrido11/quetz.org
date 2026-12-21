@@ -3,13 +3,16 @@ const nextConfig = {
   output: 'standalone',
   async redirects() {
     return [
-      { source: '/empresas', destination: '/csr-partner', permanent: true },
+      { source: '/empresas', destination: '/firmengeschenk', permanent: false },
       { source: '/empresas/:path*', destination: '/csr-partner/:path*', permanent: true },
       // Dec 2026 story flow: legacy pages with unconfirmed figures (CO₂, school) point to the new flow.
       // Temporary (307) so they can come back once the figures are confirmed.
       { source: '/regalar', destination: '/#verschenken', permanent: false },
       { source: '/carrito', destination: '/#preise', permanent: false },
       { source: '/transparencia', destination: '/', permanent: false },
+      // Both showed a school, a live dashboard and CO₂ figures without evidence.
+      { source: '/csr-partner', destination: '/firmengeschenk', permanent: false },
+      { source: '/unternehmen', destination: '/firmengeschenk', permanent: false },
       { source: '/certificado/:id', destination: '/baum/:id/urkunde', permanent: false },
     ];
   },

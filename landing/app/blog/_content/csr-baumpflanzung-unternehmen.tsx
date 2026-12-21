@@ -57,11 +57,7 @@ export default function CsrBaumpflanzungUnternehmen() {
           Familien durchgeführt, die dafür bezahlt werden.“ Belegbar über die
           Projektstruktur.
         </LI>
-        <LI>
-          <strong>Mittelverwendung.</strong> „Ein Teil der Einnahmen fließt in
-          ein Schulprojekt vor Ort.“ Belegbar über die öffentliche{" "}
-          <A href="/transparencia">Transparenzseite</A>.
-        </LI>
+        
         <LI>
           <strong>Nachvollziehbarkeit.</strong> „Jeder Baum hat GPS-Koordinaten
           und ein Foto.“ Belegbar über die Zertifikate selbst.
@@ -200,10 +196,8 @@ export default function CsrBaumpflanzungUnternehmen() {
         Wir halten uns an dieselbe Regel, die wir hier empfehlen. Der aktuelle
         Stand unseres Projekts: Unser Team forstet in Zacapa, Guatemala, auf;
         jeder über quetz.org adoptierte Baum wird mit Foto und GPS-Position
-        dokumentiert. Das Schulprojekt, das wir mitfinanzieren, hat ein
-        Zielbudget von 50.000 Euro. Die belegten Zahlen stehen laufend
-        aktualisiert auf der{" "}
-        <A href="/transparencia">Transparenzseite</A>.
+        dokumentiert, sobald er gepflanzt ist. Gesamtzahlen nennen wir erst,
+        wenn wir sie belegen können.
       </P>
 
       {/* TODO-DANIEL: Falls vorhanden, hier eine belegbare Angabe zur
@@ -213,13 +207,9 @@ export default function CsrBaumpflanzungUnternehmen() {
 
       <P>
         Wenn Sie ein Baumprojekt für Ihr Unternehmen prüfen möchten, finden Sie
-        die Ansprechpartner, den Ablauf und die Möglichkeiten einer längeren
-        Zusammenarbeit auf unserer Seite für{" "}
-        <A href="/unternehmen">Unternehmen</A>. Geht es Ihnen konkret um ein
-        Mitarbeiter- oder Kundengeschenk zum Jahresende, sind die Pakete unter{" "}
-        <A href="/firmengeschenk">Firmengeschenk</A> der schnellere Weg. Für
-        kleinere Mengen oder einen ersten Test funktioniert auch der{" "}
-        <A href="/shop">Shop</A>.
+        Pakete und Ablauf unter{" "}
+        <A href="/firmengeschenk">Firmengeschenk</A>. Für kleinere Mengen oder
+        einen ersten Test funktioniert auch der <A href="/shop">Shop</A>.
       </P>
 
       <H2>Fazit</H2>

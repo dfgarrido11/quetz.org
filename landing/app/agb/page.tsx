@@ -27,9 +27,9 @@ export default function AGBPage() {
           
           <section>
             <h2 className="text-xl font-semibold text-gray-900 mb-3">§2 Vertragsgegenstand</h2>
-            <p><strong>Baum-Adoption:</strong> Symbolische Adoption inkl. Pflanzung, Pflege, Dashboard-Zugang und Beitrag zum Schulbauprojekt in Zacapa.</p>
+            <p><strong>Baum-Adoption:</strong> Symbolische Adoption inkl. Pflanzung und Pflege in Zacapa, Urkunde sowie Foto und GPS-Position nach der Pflanzung.</p>
             <p className="mt-2"><strong>Abonnements:</strong> Monatliche Baumpflanzungen gemäß gewähltem Plan.</p>
-            <p className="mt-2"><strong>Spenden:</strong> Direkte Unterstützung des Schulbau-Projekts.</p>
+            
           </section>
           
           <section>
@@ -51,7 +51,7 @@ export default function AGBPage() {
           
           <section>
             <h2 className="text-xl font-semibold text-gray-900 mb-3">§6 Mittelverwendung</h2>
-            <p>Ein Teil jeder Adoption fließt direkt an die lokalen Bauernfamilien, ein weiterer Teil in den Schulbaufonds für 120 Kinder in Zacapa. Transparent dokumentiert auf quetz.org/transparencia.</p>
+            <p>Die Einnahmen finanzieren Setzlinge, die bezahlte Arbeit für Pflanzung und Pflege vor Ort sowie den Betrieb der Plattform.</p>
           </section>
           
           <section>

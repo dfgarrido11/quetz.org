@@ -193,8 +193,7 @@ export default function BaumAdoptierenDeutschland() {
 
       <P>
         Was eine Adoption dagegen sehr wohl leistet: Sie finanziert konkrete
-        Arbeit, sie erhöht die Zahl der Bäume auf einer bestimmten Fläche, und
-        sie speist einen Teil der Einnahmen in ein Schulprojekt. Das sind
+        Arbeit, und sie erhöht die Zahl der Bäume auf einer bestimmten Fläche. Das sind
         kleinere Versprechen als „klimaneutral“, aber es sind Versprechen, die
         man einlösen kann.
       </P>
@@ -202,13 +201,10 @@ export default function BaumAdoptierenDeutschland() {
       <H2>Was mit dem Geld passiert</H2>
 
       <P>
-        Transparenz endet nicht bei der Urkunde. Auf unserer{" "}
-        <A href="/transparencia">Transparenzseite</A> veröffentlichen wir den
-        aktuellen Stand: gepflanzte Bäume, beteiligte Familien und Einnahmen.
-        Dort stehen nur Zahlen, die wir belegen können – jeder adoptierte Baum
-        mit Foto und GPS-Position. Das
-        Schulprojekt, für das wir Mittel sammeln, hat ein Zielbudget von 50.000
-        Euro. Auch dieser Fortschritt ist öffentlich einsehbar.
+        Transparenz endet nicht bei der Urkunde. Jeder adoptierte Baum
+        bekommt eine eigene Seite. Sobald er gepflanzt ist, stehen dort Foto
+        und GPS-Position. Gesamtzahlen veröffentlichen wir erst, wenn wir sie
+        belegen können.
       </P>
 
       <Note>

@@ -158,8 +158,8 @@ export default function BlogIndexPage() {
                 Lieber gleich einen Baum adoptieren?
               </h2>
               <p className="mx-auto mb-6 max-w-xl text-[17px] leading-8 text-gray-700">
-                Jeder Baum wird in Zacapa, Guatemala von lokalen Familien
-                gepflanzt und mit Foto, Baumart, Pflanzdatum und
+                Jeder Baum wird in Zacapa, Guatemala von Menschen vor Ort
+                gepflanzt und dann mit Foto, Baumart, Pflanzdatum und
                 GPS-Koordinaten dokumentiert.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
@@ -168,12 +168,6 @@ export default function BlogIndexPage() {
                   className="rounded-full bg-quetz-green px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-green-700"
                 >
                   Bäume adoptieren
-                </Link>
-                <Link
-                  href="/transparencia"
-                  className="rounded-full border border-quetz-green px-6 py-3 text-sm font-bold text-quetz-green transition-colors hover:bg-white"
-                >
-                  Zahlen ansehen
                 </Link>
               </div>
             </div>

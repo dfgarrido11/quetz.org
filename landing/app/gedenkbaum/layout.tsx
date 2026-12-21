@@ -77,7 +77,7 @@ const faqJsonLd = {
       name: "Wie schnell wird der Baum gepflanzt?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Die Pflanzung erfolgt zeitnah nach Ihrer Bestellung durch lokale Familien in Zacapa. Sobald der Baum gepflanzt ist, erhalten Sie Ihre persönliche Urkunde mit Foto und GPS-Koordinaten per E-Mail, in der Regel innerhalb von 48 Stunden.",
+        text: "Das Team vor Ort pflanzt in Zacapa, wenn Wetter und Boden es zulassen. Einen festen Tag können wir deshalb nicht versprechen. Sobald Ihr Baum gepflanzt ist, erhalten Sie Foto und GPS-Punkt per E-Mail.",
       },
     },
     {
@@ -93,7 +93,7 @@ const faqJsonLd = {
       name: "Welche Baumarten gibt es?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Wir pflanzen heimische Arten in Zacapa, Guatemala: unter anderem Kiefer, Zypresse, Zeder, Mahagoni, Kaffee, Kakao, Avocado, Mango und Zitrone. Jeder Baum wird von lokalen Familien gepflanzt und gepflegt und trägt zur CO2-Bindung bei.",
+        text: "Wir pflanzen heimische Arten in Zacapa, Guatemala: unter anderem Kiefer, Zypresse, Zeder, Mahagoni, Kaffee, Kakao, Avocado, Mango und Zitrone. Jeder Baum wird von Menschen vor Ort gepflanzt und gepflegt.",
       },
     },
   ],

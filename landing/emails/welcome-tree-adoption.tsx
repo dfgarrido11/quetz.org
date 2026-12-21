@@ -265,11 +265,11 @@ export function WelcomeTreeAdoption({
                 <Text style={{ color: "#B7E4C7", fontSize: "15px", lineHeight: "1.7", margin: 0 }}>
                   {t(
                     lang,
-                    "In diesem Moment bereitet in Zacapa, Guatemala, eine lokale Familie die Erde vor. Das ist kein gewöhnlicher Baum — es ist ein Arbeitsplatz für eine Familie, Sauerstoff für den Planeten und ein Schritt in Richtung Schule für 120 Kinder.",
-                    "Right now, in Zacapa, Guatemala, a local family is preparing the soil. This is not just a tree — it's a job for a family, oxygen for the planet, and a step toward the school that 120 children are waiting for.",
-                    "En ce moment même, à Zacapa, au Guatemala, une famille locale prépare la terre. Ce n'est pas qu'un arbre — c'est un emploi pour une famille, de l'oxygène pour la planète et un pas vers l'école qu'attendent 120 enfants.",
-                    "في هذه اللحظة، في زاكاپا، غواتيمالا، تُهيّئ عائلة محلية التربة. إنها ليست مجرد شجرة — إنها وظيفة لعائلة، وأكسجين للكوكب، وخطوة نحو المدرسة التي ينتظرها 120 طفلاً.",
-                    "En este momento, en Zacapa, Guatemala, una familia local está preparando la tierra. No es solo un árbol — es un empleo para una familia, oxígeno para el planeta, y un paso hacia la escuela que 120 niños esperan."
+                    "In diesem Moment bereitet in Zacapa, Guatemala, eine lokale Familie die Erde vor. Dein Baum bedeutet bezahlte Arbeit für die Menschen, die ihn pflanzen und pflegen.",
+                    "Right now, in Zacapa, Guatemala, a local family is preparing the soil. Your tree means paid work for the people who plant and care for it.",
+                    "En ce moment même, à Zacapa, au Guatemala, une famille locale prépare la terre. Votre arbre, c'est du travail rémunéré pour les personnes qui le plantent et l'entretiennent.",
+                    "في هذه اللحظة، في زاكاپا، غواتيمالا، تُهيّئ عائلة محلية التربة. شجرتك تعني عملاً مدفوع الأجر لمن يزرعونها ويعتنون بها.",
+                    "En este momento, en Zacapa, Guatemala, una familia local está preparando la tierra. Tu árbol es trabajo pagado para las personas que lo plantan y lo cuidan."
                   )}
                 </Text>
               </Column>
@@ -450,9 +450,9 @@ export function WelcomeTreeAdoption({
             <Section style={{ marginTop: "20px" }}>
               {[
                 `📍 ${t(lang, "GPS-Standort deines Baumes", "GPS location of your tree", "Localisation GPS de votre arbre", "موقع GPS لشجرتك", "Coordenadas GPS de tu árbol")}`,
-                `📸 ${t(lang, "Monatliche Wachstumsfotos", "Monthly growth photos", "Photos mensuelles de croissance", "صور نمو شهرية", "Fotos mensuales de crecimiento")}`,
+                `📸 ${t(lang, "Foto, sobald dein Baum gepflanzt ist", "Photo once your tree is planted", "Photo dès que votre arbre est planté", "صورة بعد زراعة شجرتك", "Foto cuando tu árbol esté plantado")}`,
                 `📊 ${t(lang, "Persönliches Impact-Dashboard", "Personal impact dashboard", "Tableau de bord d'impact personnel", "لوحة تأثير شخصية", "Panel de impacto personal")}`,
-                `🏫 ${t(lang, "30% für Schulbau (120 Kinder)", "30% toward school construction (120 kids)", "30% pour construction scolaire (120 enfants)", "30% لبناء مدرسة (120 طفل)", "30% para escuela (120 niños)")}`,
+                `📜 ${t(lang, "Persönliche Urkunde", "Personal certificate", "Certificat personnel", "شهادة شخصية", "Certificado personal")}`,
               ].map((item, i) => (
                 <Row key={i} style={{ marginBottom: "8px" }}>
                   <Column>
@@ -575,9 +575,9 @@ export function WelcomeTreeAdoption({
             </Heading>
             <Row>
               {[
-                { icon: "🌳", num: t(lang, "1 Baum", "1 tree", "1 arbre", "شجرة 1", "1 árbol"), label: t(lang, "gepflanzt", "planted", "planté", "مزروعة", "plantado") },
-                { icon: "👨‍👩‍👧", num: t(lang, "1 Familie", "1 family", "1 famille", "عائلة 1", "1 familia"), label: t(lang, "beschäftigt", "employed", "employée", "موظفة", "empleada") },
-                { icon: "🏫", num: "30%", label: t(lang, "für die Schule", "for the school", "pour l'école", "للمدرسة", "para la escuela") },
+                { icon: "🌳", num: t(lang, "1 Baum", "1 tree", "1 arbre", "شجرة 1", "1 árbol"), label: t(lang, "für dich", "for you", "pour vous", "لك", "para ti") },
+                { icon: "👨‍👩‍👧", num: t(lang, "Arbeit", "Work", "Travail", "عمل", "Trabajo"), label: t(lang, "bezahlt, vor Ort", "paid, local", "rémunéré, local", "مدفوع ومحلي", "pagado y local") },
+                { icon: "📍", num: "GPS", label: t(lang, "sobald gepflanzt", "once planted", "après plantation", "بعد الزراعة", "al plantarlo") },
               ].map((stat, i) => (
                 <Column key={i} style={{ textAlign: "center", padding: "0 8px" }}>
                   <Text style={{ fontSize: "28px", margin: "0 0 4px" }}>{stat.icon}</Text>
@@ -654,11 +654,11 @@ export function WelcomeTreeAdoption({
             <Text style={{ color: GREEN_MED, fontSize: "14px", lineHeight: "1.8", marginTop: "16px" }}>
               {t(
                 lang,
-                `Liebe/r ${displayName},\n\nDanke — du hast heute nicht nur einen Baum gepflanzt. Du hast eine Geschichte begonnen, die eine Familie, 120 Kinder und unseren Planeten berühren wird. Ich freue mich darauf, dir jeden Schritt davon zu zeigen.\n\nMit grünen Grüßen,\nDaniel`,
-                `Dear ${displayName},\n\nThank you — today you didn't just plant a tree. You started a story that will touch a family, 120 children and our planet. I look forward to showing you every step of it.\n\nWith green greetings,\nDaniel`,
-                `Cher/Chère ${displayName},\n\nMerci — aujourd'hui, vous n'avez pas seulement planté un arbre. Vous avez commencé une histoire qui touchera une famille, 120 enfants et notre planète. J'ai hâte de vous montrer chaque étape.\n\nCordialement,\nDaniel`,
-                `عزيزي/عزيزتي ${displayName}،\n\nشكراً لك — اليوم لم تزرع شجرة فحسب. بل بدأت قصة ستلمس عائلة و120 طفلاً وكوكبنا. أتطلع إلى إريك كل خطوة منها.\n\nمع تحياتي الخضراء،\nDaniel`,
-                `Querido/a ${displayName},\n\nGracias — hoy no solo plantaste un árbol. Comenzaste una historia que tocará a una familia, 120 niños y nuestro planeta. Espero con ansias mostrarte cada paso.\n\nCon cariño verde,\nDaniel`
+                `Liebe/r ${displayName},\n\nDanke — du hast heute nicht nur einen Baum gepflanzt. Du hast eine Geschichte begonnen, die in Zacapa weiterwächst. Ich freue mich darauf, dir jeden Schritt davon zu zeigen.\n\nMit grünen Grüßen,\nDaniel`,
+                `Dear ${displayName},\n\nThank you — today you didn't just plant a tree. You started a story that keeps growing in Zacapa. I look forward to showing you every step of it.\n\nWith green greetings,\nDaniel`,
+                `Cher/Chère ${displayName},\n\nMerci — aujourd'hui, vous n'avez pas seulement planté un arbre. Vous avez commencé une histoire qui continue de grandir à Zacapa. J'ai hâte de vous montrer chaque étape.\n\nCordialement,\nDaniel`,
+                `عزيزي/عزيزتي ${displayName}،\n\nشكراً لك — اليوم لم تزرع شجرة فحسب. بل بدأت قصة تستمر في النمو في زاكاپا. أتطلع إلى إريك كل خطوة منها.\n\nمع تحياتي الخضراء،\nDaniel`,
+                `Querido/a ${displayName},\n\nGracias — hoy no solo plantaste un árbol. Comenzaste una historia que sigue creciendo en Zacapa. Espero con ansias mostrarte cada paso.\n\nCon cariño verde,\nDaniel`
               )}
             </Text>
           </Container>

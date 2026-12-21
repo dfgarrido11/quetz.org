@@ -174,15 +174,6 @@ export default function BlogArticlePage({
 
             <p className="mt-12 border-t border-gray-200 pt-6 text-sm text-gray-500">
               Zuletzt aktualisiert am {formatGermanDate(article.updatedAt)}.
-              Alle Angaben zu Bäumen, Familien und Einnahmen entsprechen dem
-              öffentlich einsehbaren Stand auf unserer{" "}
-              <Link
-                href="/transparencia"
-                className="font-semibold text-quetz-green underline underline-offset-4"
-              >
-                Transparenzseite
-              </Link>
-              .
             </p>
 
             {/* CTA */}
